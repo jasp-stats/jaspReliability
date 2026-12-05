@@ -23,7 +23,8 @@ raterAgreement(
   seed = 1,
   setSeed = FALSE,
   variables = list(types = list(), value = list()),
-  weightType = "quadratic"
+  weightType = "quadratic",
+  ...
 )
 }
 \arguments{
@@ -70,6 +71,9 @@ Defaults to \code{FALSE}.}
 \item \code{"quadratic"}: Penalises larger disagreements quadratically; sensitive to large discrepancies.
 \item \code{"linear"}: Penalises disagreements proportionally to their size.
 }}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
 Rater Agreement

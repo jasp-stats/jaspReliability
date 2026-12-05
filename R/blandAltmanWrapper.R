@@ -28,6 +28,8 @@
 #' @param ciShadingWithColour, Use colour (rather than grey) to fill the shaded confidence regions.
 #'    Defaults to \code{FALSE}.
 #' @param pairs, Pairs of scale variables to compare. Each pair produces a Bland-Altman plot of the mean versus the difference between measurements.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 blandAltman <- function(
           data = NULL,
           version = "1",
@@ -38,9 +40,15 @@ blandAltman <- function(
           ciShadingWithColour = FALSE,
           pairs = list(),
           plotHeight = 320,
-          plotWidth = 480) {
+          plotWidth = 480,
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to blandAltman must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("blandAltman has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

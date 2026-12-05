@@ -14,7 +14,8 @@ blandAltman(
   ciShadingWithColour = FALSE,
   pairs = list(),
   plotHeight = 320,
-  plotWidth = 480
+  plotWidth = 480,
+  ...
 )
 }
 \arguments{
@@ -31,6 +32,9 @@ Defaults to \code{FALSE}.}
 Defaults to \code{FALSE}.}
 
 \item{pairs, }{Pairs of scale variables to compare. Each pair produces a Bland-Altman plot of the mean versus the difference between measurements.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
 Bland-Altman Plots

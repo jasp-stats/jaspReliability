@@ -51,6 +51,8 @@
 #'    Defaults to \code{FALSE}.
 #' @param standardizedLoadings, Table of standardized loadings of the items on their group factors. For the bi-factor model the loadings on the general factor are added as a column; for the second-order model the loadings of the group factors on the general factor are shown in a separate table.
 #'    Defaults to \code{FALSE}.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 reliabilityMultidimensionalFrequentist <- function(
           data = NULL,
           version = "1",
@@ -71,9 +73,15 @@ reliabilityMultidimensionalFrequentist <- function(
           samplesSavingDisabled = FALSE,
           seed = 1234,
           setSeed = FALSE,
-          standardizedLoadings = FALSE) {
+          standardizedLoadings = FALSE,
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to reliabilityMultidimensionalFrequentist must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("reliabilityMultidimensionalFrequentist has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

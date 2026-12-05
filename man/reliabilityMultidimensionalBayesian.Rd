@@ -50,7 +50,8 @@ reliabilityMultidimensionalBayesian(
   seed = 1234,
   setSeed = FALSE,
   thinning = 1,
-  tracePlot = FALSE
+  tracePlot = FALSE,
+  ...
 )
 }
 \arguments{
@@ -159,6 +160,9 @@ Defaults to \code{FALSE}.}
 
 \item{tracePlot, }{Plot of sampled values per chain over iterations. Well-mixed chains indicate convergence.
 Defaults to \code{FALSE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
 Bayesian Multidimensional Reliability
