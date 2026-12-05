@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspReliability 0.15.0\n"
 "POT-Creation-Date: 2026-11-07 03:27\n"
-"PO-Revision-Date: 2026-10-18 03:51+0000\n"
+"PO-Revision-Date: 2026-12-03 02:10+0000\n"
 "Last-Translator: 陳正昌 <chencc99@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/jasp/jaspreliability-r/zh_Hant/>\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 msgid "Bland-Altman Plots"
 msgstr "Bland-Altman圖"
@@ -150,9 +150,8 @@ msgstr ""
 "在以評分者為列的資料格式下，所有受試者／題目欄位必須具有相同的測量型態。目前"
 "資料同時包含類別型與連續型欄位，請調整欄位型態使其一致。"
 
-#, fuzzy
 msgid "Krippendorff's alpha requires at least 2 raters/measurements."
-msgstr "Fleiss' kappa 至少需要 2 個評分者/測量。"
+msgstr "Krippendorff's alpha 至少需要 2 位評分者 / 測量。"
 
 msgid ""
 "Krippendorff's alpha with an interval or ratio method requires numeric "
@@ -209,9 +208,8 @@ msgid ""
 "or change their type."
 msgstr "加權 Cohen's kappa 需要次序變數。請移除名義變數，或變更其測量型態。"
 
-#, fuzzy
 msgid "Cohen's kappa requires at least 2 raters/measurements."
-msgstr "Fleiss' kappa 至少需要 2 個評分者/測量。"
+msgstr "Cohen's kappa 至少需要 2 位評分者 / 測量。"
 
 msgid "Weighted Cohen's kappa"
 msgstr "加權 Cohen's kappa"
@@ -274,11 +272,12 @@ msgstr "Fleiss' kappa 需要名義或次序變數。請移除尺度型變數，�
 msgid "Fleiss' kappa requires at least 2 raters/measurements."
 msgstr "Fleiss' kappa 至少需要 2 個評分者/測量。"
 
-#, fuzzy
 msgid ""
 "Fleiss' kappa requires at least 3 complete subjects/items (rows without "
 "missing ratings). Check whether raters are in columns or rows."
-msgstr "Fleiss' kappa 至少需要 3 個受試者/題項。請檢查評分者是在行還是在列。"
+msgstr ""
+"Fleiss' kappa 至少需要 3 個完整的受試者 / 題項 (無缺失評分的列)。請檢查評分者"
+"是位於欄或列。"
 
 msgid ""
 "Fleiss' kappa is not estimable: all ratings fall into a single category."
@@ -332,9 +331,8 @@ msgid ""
 "Kendall's W requires ordinal or scale variables. Remove nominal variables."
 msgstr "Kendall's W 需要次序或尺度型變數。請移除名義變數。"
 
-#, fuzzy
 msgid "Kendall's W requires at least 2 raters/measurements."
-msgstr "Fleiss' kappa 至少需要 2 個評分者/測量。"
+msgstr "Kendall's W 至少需要 2 位評分者 / 測量。"
 
 msgid ""
 "Kendall's W requires at least 2 complete subjects/items (rows without "
@@ -354,9 +352,8 @@ msgstr ""
 "Bootstrap 信賴區間僅在啟用同分修正時可使用：有放回重抽樣會產生同分情形，進而"
 "扭曲未修正的係數。"
 
-#, fuzzy
 msgid "Confidence intervals are based on bootstrap."
-msgstr "置信區間為漸近式。"
+msgstr "信賴區間係基於自助法。"
 
 msgid "Chi-square test is valid for large samples only."
 msgstr "卡方檢定僅適用於大樣本情況。"
@@ -379,13 +376,11 @@ msgstr "評分資料中存在同分情形，因此未修正的係數可能不準
 msgid "Warning:"
 msgstr "警告："
 
-#, fuzzy
 msgid "Posterior mean"
-msgstr "事前平均數"
+msgstr "後驗平均數"
 
-#, fuzzy
 msgid "%s requires at least 2 raters/measurements."
-msgstr "Fleiss' kappa 至少需要 2 個評分者/測量。"
+msgstr "%s 至少需要 2 位評分者 / 測量。"
 
 msgid ""
 "Fleiss' kappa: chance-corrected agreement with the category proportions "
@@ -393,53 +388,54 @@ msgid ""
 "(e.g., different raters per subject). Summarized by the posterior mean and "
 "credible interval."
 msgstr ""
+"Fleiss' kappa：以配對中兩位評分者合併後的類別比例進行機遇校正一致性，適用於可"
+"互換的評分者 (例如每位受試者由不同評分者評定)。以後驗平均數與可信區間摘要。"
 
-#, fuzzy
 msgid ""
 "Cohen's kappa: chance-corrected agreement between two raters, with each "
 "rater's own category proportions. Summarized by the posterior mean and "
 "credible interval."
 msgstr ""
-"Cohen's kappa：用於評估 2 位評分者之間經機率校正後的一致性。其範圍由 -1（低於"
-"隨機一致程度）至 1（完全一致）。"
+"Cohen's kappa：兩位評分者之間的機遇校正一致性，各評分者採用其自身的類別比例。"
+"以後驗平均數與可信區間摘要。"
 
-#, fuzzy
 msgid "%1$s could not be computed for any rater pair: %2$s."
-msgstr "所有評分者配對均無法計算 Cohen's kappa：%s。"
+msgstr "無法為任何評分者配對計算 %1$s： %2$s。"
 
 msgid "%s%% Credible Interval"
-msgstr ""
+msgstr "%s%% 可信區間"
 
 msgid "Observed agreement"
-msgstr ""
+msgstr "觀察一致性"
 
 msgid "Chance agreement"
-msgstr ""
+msgstr "機遇一致性"
 
 msgid ""
 "Dirichlet prior with concentration %1$s on each cell of a pair's agreement "
 "table; %2$i posterior samples."
-msgstr ""
+msgstr "Dirichlet 先驗，配對一致性表每個格子的集中度為 %1$s；後驗樣本數 %2$i。"
 
 msgid "Credible intervals are highest posterior density intervals."
-msgstr ""
+msgstr "可信區間為最高後驗密度區間。"
 
 msgid ""
 "Chance agreement uses the category proportions pooled over both raters; for "
 "two raters this equals Fleiss' kappa and Scott's pi."
 msgstr ""
+"機遇一致性採用兩位評分者合併後的類別比例；若有兩位評分者，其值等於 Fleiss' "
+"kappa 與 Scott's pi。"
 
 msgid ""
 "%i posterior samples with undefined kappa (all probability on a single "
 "category) were excluded."
-msgstr ""
+msgstr "已排除 %i 個 kappa 未定義的後驗樣本 (所有機率集中於單一類別)。"
 
-#, fuzzy
 msgid "Posterior Distribution: %s"
-msgstr "事後機率 %s"
+msgstr "後驗分布：%s"
 
 msgid "The posterior samples do not vary, so their density cannot be plotted."
-msgstr ""
+msgstr "後驗樣本沒有變異，因此無法繪製其密度。"
 
 msgid "Density"
 msgstr "密度"
@@ -462,6 +458,9 @@ msgid ""
 "to at least three group factors, or choose the bi-factor model. McDonald's "
 "ωₜ is unaffected."
 msgstr ""
+"未報告 McDonald's ωₕ，因為在僅有兩個群組因素時無法識別：一般因素的負荷量僅能"
+"確定至其乘積，因此資料對其不帶任何資訊。請將題項指派至至少三個群組因素，或選"
+"擇雙因子模型。McDonald's ωₜ 不受影響。"
 
 msgid ""
 "The bi-factor model does not support items that load on more than one "
@@ -471,16 +470,14 @@ msgstr ""
 "此雙因子模型不支援同時載荷於多個因子的題項。請將每個題項指派到單一因子，或選"
 "取二階或相關因子模型。"
 
-#, fuzzy
 msgid "Sampling the posterior distribution of the omega coefficients"
-msgstr "顯示刪除各題項後各信度係數後驗分布的山脊圖。"
+msgstr "抽樣 omega 係數的後驗分布"
 
 msgid "Bayesian Scale Reliability Statistics"
 msgstr "貝氏量表信度統計量"
 
-#, fuzzy
 msgid "Posterior median"
-msgstr "事前平均數"
+msgstr "後驗中位數"
 
 msgid "R-hat"
 msgstr "R-hat"
@@ -503,13 +500,11 @@ msgstr "貝氏個別題項信度統計量"
 msgid "Item"
 msgstr "題項"
 
-#, fuzzy
 msgid "McDonald's ωₜ (if item dropped)"
-msgstr "%s (若刪除此題項)"
+msgstr "McDonald's ωₜ (若刪除題項)"
 
-#, fuzzy
 msgid "McDonald's ωₕ (if item dropped)"
-msgstr "%s (若刪除此題項)"
+msgstr "McDonald's ωₕ (若刪除題項)"
 
 msgid "Item-rest correlation"
 msgstr "此題項與其它所有題項之相關"
@@ -538,9 +533,8 @@ msgstr "後驗"
 msgid "Probability"
 msgstr "機率"
 
-#, fuzzy
 msgid "Fit Measures of the Factor Model"
-msgstr "單因子模型的配適指標"
+msgstr "因素模型的適配指標"
 
 msgid "Point estimate"
 msgstr "點估計"
@@ -565,9 +559,8 @@ msgstr "事後機率圖"
 msgid "Convergence Traceplot"
 msgstr "聚合跡數圖"
 
-#, fuzzy
 msgid "Posterior Predictive Check"
-msgstr "Omega 後驗預測檢查"
+msgstr "後驗預測檢核"
 
 msgid "Eigenvalue"
 msgstr "特徵值"
@@ -578,55 +571,55 @@ msgstr "特徵值編號"
 msgid ""
 "Standard errors could not be computed for this model, so no confidence "
 "intervals are reported."
-msgstr ""
+msgstr "無法為此模型計算標準誤，因此未報告信賴區間。"
 
 msgid ""
 "Standard errors could not be computed, so no confidence intervals are "
 "reported. The factor model is probably not identified."
-msgstr ""
+msgstr "無法計算標準誤，因此未報告信賴區間。因素模型可能未被識別。"
 
 msgid ""
 "The factor model solution is inadmissible, for example because of a negative "
 "variance estimate. The coefficients may fall outside the interval [0, 1]."
 msgstr ""
+"因素模型解不可接受，例如因出現負的變異數估計。這些係數可能落在 [0, 1] 區間之"
+"外。"
 
 msgid ""
 "The factor model did not converge, so the coefficients cannot be "
 "interpreted. Consider a different model, or check the items assigned to each "
 "factor."
 msgstr ""
+"因素模型未收斂，因此無法解讀這些係數。請考慮改用其他模型，或檢查指派至各因素"
+"的題項。"
 
-#, fuzzy
 msgid "Bootstrapping the omega coefficients"
-msgstr "顯示刪除各題項後各信度係數後驗分布的山脊圖。"
+msgstr "對 omega 係數進行自助法"
 
 msgid "Frequentist Scale Reliability Statistics"
 msgstr "頻率派量表信度統計量"
 
-#, fuzzy
 msgid ""
 "%1$i of %2$i bootstrap samples did not converge and were excluded from the "
 "interval."
-msgstr "%2$i 個 bootstrap 樣本中有 %1$i 個無法計算，並已從信賴區間中排除。"
+msgstr "%2$i 個自助法樣本中有%1$i 個未收斂，已從區間中排除。"
 
 msgid "Frequentist Individual Item Reliability Statistics"
 msgstr "頻率派個別題項信度統計量"
 
-#, fuzzy
 msgid ""
 "Empty cells indicate that the model could not be estimated without this "
 "item, for instance because a factor would be left with fewer than two items."
-msgstr "空白儲存格表示刪除該題項後，因子將少於兩個題項。"
+msgstr "空白格子表示若缺少此題項，模型便無法估計，例如某個因素會剩下少於兩個題項。"
 
-#, fuzzy
 msgid ""
 "No confidence intervals are reported for the if-item-dropped coefficients."
-msgstr "無法為此題項與其它所有題項的相關係數，提供其信賴區間。"
+msgstr "若刪除題項的係數未報告信賴區間。"
 
 msgid ""
 "The factor model solution was inadmissible when dropping the following "
 "items: %s. These coefficients may fall outside the interval [0, 1]."
-msgstr ""
+msgstr "刪除下列題項時，因素模型解不可接受：%s。這些係數可能落在 [0, 1] 區間之外。"
 
 msgid "Fit measure"
 msgstr "配適指標"
@@ -634,9 +627,8 @@ msgstr "配適指標"
 msgid "Value"
 msgstr "數值"
 
-#, fuzzy
 msgid "The fit measures could not be computed for this factor model."
-msgstr "所有評分者配對均無法計算 Cohen's kappa：%s。"
+msgstr "無法為此因素模型計算適配指標。"
 
 msgid "χ²"
 msgstr ""
@@ -657,13 +649,13 @@ msgid "RMSEA"
 msgstr ""
 
 msgid "RMSEA 90%% CI lower"
-msgstr ""
+msgstr "RMSEA 90%% 信賴區間下限"
 
 msgid "RMSEA 90%% CI upper"
-msgstr ""
+msgstr "RMSEA 90%% 信賴區間上限"
 
 msgid "RMSEA p-value"
-msgstr ""
+msgstr "RMSEA p 值"
 
 msgid "AIC"
 msgstr ""
@@ -675,32 +667,31 @@ msgid "SRMR"
 msgstr ""
 
 msgid "SRMR 90%% CI lower"
-msgstr ""
+msgstr "SRMR 90%% 信賴區間下限"
 
 msgid "SRMR 90%% CI upper"
-msgstr ""
+msgstr "SRMR 90%% 信賴區間上限"
 
 msgid "SRMR p-value"
-msgstr ""
+msgstr "SRMR p 值"
 
-#, fuzzy
 msgid "Standardized Factor Loadings"
 msgstr "標準化因素負荷量"
 
 msgid "Item Loadings"
-msgstr ""
+msgstr "題項負荷量"
 
 msgid "General"
-msgstr ""
+msgstr "一般因素"
 
 msgid "Group Factor Loadings on the General Factor"
-msgstr ""
+msgstr "群組因素在一般因素上的負荷量"
 
 msgid "Factor"
-msgstr ""
+msgstr "因素"
 
 msgid "Loading"
-msgstr ""
+msgstr "負荷量"
 
 msgid "Split-half coefficient"
 msgstr "折半係數"
@@ -792,11 +783,10 @@ msgstr ""
 msgid "Standardized Loadings of the Single-Factor Model"
 msgstr "單因子模型的標準化因素負荷量"
 
-#, fuzzy
 msgid ""
 "Posterior estimates of standardized factor loadings from the single-factor "
 "model."
-msgstr "單因子模型的標準化因素負荷量"
+msgstr "單因子模型的標準化因素負荷量後驗估計值。"
 
 msgid "Standardized loading"
 msgstr "標準化因素負荷量"
@@ -933,11 +923,10 @@ msgid ""
 "including chi-square, RMSEA, and SRMR."
 msgstr "McDonald's ω 所依據之單因子模型的適配度指標，包括卡方、RMSEA 與 SRMR。"
 
-#, fuzzy
 msgid ""
 "Standardized factor loadings from the single-factor model used to estimate "
 "McDonald's omega."
-msgstr "單因子模型的標準化因素負荷量"
+msgstr "用於估計 McDonald's omega 之單因子模型的標準化因素負荷量。"
 
 msgid ""
 "Too few MCMC samples will remain after the removal of the burnin samples and "
@@ -961,14 +950,13 @@ msgstr ""
 "下列變數的標籤不是數字：%1$s。這些項目必須以數字編碼 (例如 0/1 或 1-5)。請在"
 "「資料」索引標籤的標籤編輯器中將標籤改為數字，或重新編碼這些變數。"
 
-#, fuzzy
 msgid ""
 "For the Lord generalized method, the test could not be split in equally "
 "sized parts with more than 1 item per part. Consider adding or removing "
 "items."
 msgstr ""
-"對於Lord的複合方法，測試無法分割成大小相等且每個部分包含超過1個項目的部分。請"
-"考慮增加或刪除項目。"
+"使用 Lord 廣義方法時，無法將測驗分割為多個大小相等且每部分超過 1 個題項的部分"
+"。請考慮新增或移除題項。"
 
 msgid "%1$s (values %2$s)"
 msgstr "%1$s (數值 %2$s)"
@@ -999,13 +987,11 @@ msgstr "總分是根據題項的原始編碼值計算而得（觀察值介於 %1
 msgid "Standard error of measurement results for the selected methods."
 msgstr "所選方法的測量標準誤結果。"
 
-#, fuzzy
 msgid ""
 "The Lord, Keats, and Lord generalized method are only available for binary "
 "data."
-msgstr "Lord、Keats 和 Lord 的複合方法僅適用於二元資料。"
+msgstr "Lord、Keats 與 Lord 廣義方法僅適用於二元資料。"
 
-#, fuzzy
 msgid "Standard Error of Measurement"
 msgstr "測量的標準誤"
 
@@ -1037,6 +1023,8 @@ msgid ""
 "that score group, which typically happens at the lowest and highest possible "
 "sum score; it does not indicate perfect measurement precision."
 msgstr ""
+"%1$s 條件 SEM 為零表示在該分數組內未觀察到任何變異，這通常發生在最低與最高可"
+"能總分；此情形並不代表測量精確度完美。"
 
 msgid "Sum Score CI Table"
 msgstr "總分信賴區間表"
@@ -1053,9 +1041,8 @@ msgstr "估計 %s 方法失敗。如果可能，您可以嘗試更改方法的�
 
 msgid ""
 "No confidence interval is reported where the conditional SEM equals zero."
-msgstr ""
+msgstr "當條件 SEM 等於零時，不報告信賴區間。"
 
-#, fuzzy
 msgid "Histogram of Counts per Sum Score Group"
 msgstr "各總分組的計數直方圖"
 
@@ -1069,9 +1056,8 @@ msgid ""
 "Conditional SEM plotted as a function of sum score for each selected method."
 msgstr "依據各所選方法繪製條件測量標準誤與總分之關係圖。"
 
-#, fuzzy
 msgid "SEM"
-msgstr "標準誤"
+msgstr "測量的標準誤"
 
 msgid "Combined Plot"
 msgstr "合併圖"
