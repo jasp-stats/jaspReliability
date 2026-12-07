@@ -2618,11 +2618,11 @@
     },
     "jaspSyntax": {
       "Package": "jaspSyntax",
-      "Version": "1.4.1",
+      "Version": "1.4.8",
       "Source": "GitHub",
       "Type": "Package",
       "Title": "Makes JASP analyses available in R",
-      "Date": "2026-10-13",
+      "Date": "2026-11-18",
       "Author": "JASP Team",
       "Website": "jasp-stats.org",
       "Maintainer": "JASP Team <info@jasp-stats.org>",
@@ -2649,12 +2649,12 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "jasp-stats",
       "RemoteRepo": "jaspSyntax",
-      "RemoteRef": "cfd4e21bd59aea3ac6e7b804d78832f52a98280d",
-      "RemoteSha": "cfd4e21bd59aea3ac6e7b804d78832f52a98280d"
+      "RemoteRef": "3b5bfc8c76ea72edc12cd5b12d5f743043c394d9",
+      "RemoteSha": "3b5bfc8c76ea72edc12cd5b12d5f743043c394d9"
     },
     "jaspTools": {
       "Package": "jaspTools",
-      "Version": "0.20.1",
+      "Version": "0.21.0",
       "Source": "GitHub",
       "Type": "Package",
       "Title": "Helps Preview and Debug JASP Analyses",
@@ -2668,7 +2668,7 @@
         "cli",
         "data.table",
         "httr",
-        "jaspSyntax (>= 1.4.1)",
+        "jaspSyntax (>= 1.4.2)",
         "jsonlite",
         "lifecycle",
         "pkgload",
@@ -2680,17 +2680,19 @@
         "vdiffr (>= 1.0.7)"
       ],
       "Suggests": [
-        "ggplot2"
+        "ggplot2",
+        "jaspBase",
+        "withr"
       ],
-      "Remotes": "jasp-stats/jaspSyntax",
+      "Remotes": "jasp-stats/jaspBase, jasp-stats/jaspSyntax@development",
       "Roxygen": "list(markdown = TRUE)",
-      "Config/roxygen2/version": "8.0.0",
+      "Config/roxygen2/version": "8.1.0",
       "RemoteType": "github",
       "RemoteHost": "api.github.com",
       "RemoteUsername": "jasp-stats",
       "RemoteRepo": "jaspTools",
-      "RemoteRef": "b3dbc971d21c31f29be9e97d7f0089b06f246ccc",
-      "RemoteSha": "b3dbc971d21c31f29be9e97d7f0089b06f246ccc"
+      "RemoteRef": "9c63d8941554423c5c7f7eb62a6cc00966fdc824",
+      "RemoteSha": "9c63d8941554423c5c7f7eb62a6cc00966fdc824"
     },
     "jquerylib": {
       "Package": "jquerylib",
