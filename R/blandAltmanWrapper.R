@@ -30,6 +30,7 @@
 #' @param pairs, Pairs of scale variables to compare. Each pair produces a Bland-Altman plot of the mean versus the difference between measurements.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 blandAltman <- function(
           data = NULL,
           version = "1",

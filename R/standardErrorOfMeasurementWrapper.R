@@ -59,6 +59,7 @@
 #' @param variables, Items to include in the SEM analysis. Must be numerically coded (e.g., 0/1 or 1-5), dichotomous or polytomous. Binary items must all use the same two numbers. Variables with text labels must be relabeled with numbers in the label editor of the Data tab.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 standardErrorOfMeasurement <- function(
           data = NULL,
           version = "1",

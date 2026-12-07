@@ -32,6 +32,7 @@
 #' @param variables, Rating variables to include. Each variable is one rater; each row is a subject being rated.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 intraclassCorrelation <- function(
           data = NULL,
           version = "1",
