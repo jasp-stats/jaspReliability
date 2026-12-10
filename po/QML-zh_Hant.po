@@ -2284,10 +2284,13 @@ msgid ""
 "numbers. Variables with text labels must be relabeled with numbers in the "
 "label editor of the Data tab."
 msgstr ""
+"納入 SEM 分析的題項。必須以數值編碼 (例如 0/1 或 1-5)，可為二分或多元類別。二"
+"元題項必須全部使用相同的兩個數值。具文字標籤的變數必須在「資料」標籤的標籤編"
+"輯器中重新編碼為數值。"
 
 msgctxt "Description|"
 msgid "Bayesian Rater Agreement"
-msgstr ""
+msgstr "貝氏評分者一致性"
 
 msgctxt "RaterAgreementBayesian|"
 msgid ""
@@ -2297,6 +2300,10 @@ msgid ""
 "posterior, and Cohen's kappa or Fleiss' kappa is computed from every "
 "posterior draw (Calle-Alonso & Pérez Sánchez, 2015; Pfadt et al., 2026)."
 msgstr ""
+"貝氏評分者一致性用於估計評分者之間將受試者指派至名義或次序類別時的機遇校正一"
+"致性。對每個評分者配對，該配對一致性表的格子機率會取得 Dirichlet 後驗，並由每"
+"次後驗抽樣計算 Cohen's kappa 或 Fleiss' kappa (Calle-Alonso & Pérez Sánchez, "
+"2015; Pfadt 等，2026)。"
 
 msgctxt "RaterAgreementBayesian|"
 msgid "References"
@@ -2373,6 +2380,8 @@ msgid ""
 "category proportions. Use it when the same raters rated every subject. With "
 "more than two raters, every rater pair gets its own posterior."
 msgstr ""
+"兩位評分者之間的機遇校正一致性，各評分者採用其自身的類別比例。當同一位評分者"
+"評定每位受試者時適用。若超過兩位評分者，則每個評分者配對各有其後驗。"
 
 #, fuzzy
 msgctxt "RaterAgreementBayesian|"
@@ -2445,10 +2454,13 @@ msgid ""
 "kappa and Scott's pi; with more than two raters, every rater pair gets its "
 "own posterior."
 msgstr ""
+"以該配對兩位評分者合併後的類別比例進行機遇校正一致性，因此評分者被視為可互"
+"換。當不同評分者評定不同受試者時適用。若有兩位評分者，其值等於 Fleiss' kappa "
+"與 Scott's pi；若超過兩位評分者，則每個評分者配對各有其後驗。"
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Output"
-msgstr ""
+msgstr "輸出"
 
 #, fuzzy
 msgctxt "RaterAgreementBayesian|"
@@ -2458,43 +2470,43 @@ msgstr "可信區間"
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Report the highest posterior density interval for each agreement coefficient."
-msgstr ""
+msgstr "報告各一致性係數的最高後驗密度區間。"
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Width of the credible interval."
-msgstr ""
+msgstr "可信區間的寬度。"
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Observed and chance agreement"
-msgstr ""
+msgstr "觀察一致性與機遇一致性"
 
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Report the posterior means of the observed agreement and of the agreement "
 "expected by chance, from which kappa is computed."
-msgstr ""
+msgstr "報告觀察一致性與機遇期望一致性的後驗平均數，kappa 即由此計算而得。"
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Posterior plots"
-msgstr ""
+msgstr "後驗圖"
 
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Plot the posterior density of each coefficient for every rater pair, with "
 "the credible interval shaded."
-msgstr ""
+msgstr "為每個評分者配對繪製各係數的後驗密度圖，並以陰影標示可信區間。"
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Prior"
-msgstr ""
+msgstr "先驗"
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Prior on the cell probabilities of each rater pair's agreement table."
-msgstr ""
+msgstr "各評分者配對一致性表中格子機率的先驗。"
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Dirichlet prior concentration"
-msgstr ""
+msgstr "Dirichlet 先驗集中度"
 
 msgctxt "RaterAgreementBayesian|"
 msgid ""
@@ -2504,6 +2516,9 @@ msgid ""
 "especially with many categories, because the pseudo-observations also fall "
 "into the disagreement cells."
 msgstr ""
+"各評分者配對一致性表中每個格子的 Dirichlet 先驗集中度，亦即每個格子的先驗虛擬"
+"觀察值數量。數值越小，資料的影響越占主導。數值越大，kappa 會被拉向 0，尤其在"
+"類別數多時更是如此，因為虛擬觀察值也會落入不一致的格子中。"
 
 #, fuzzy
 msgctxt "RaterAgreementBayesian|"
@@ -2512,17 +2527,17 @@ msgstr "進階選項"
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Options for the posterior sampling."
-msgstr ""
+msgstr "後驗抽樣的選項。"
 
 msgctxt "RaterAgreementBayesian|"
 msgid "No. of posterior samples"
-msgstr ""
+msgstr "後驗樣本數"
 
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Number of draws from the posterior distribution of the cell probabilities. "
 "Higher values give more stable estimates."
-msgstr ""
+msgstr "從格子機率的後驗分布中抽取的次數。數值越高，估計越穩定。"
 
 #, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
@@ -2577,7 +2592,7 @@ msgstr "信賴區間"
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Coverage of the confidence interval for the reliability coefficients."
-msgstr ""
+msgstr "信度係數信賴區間的涵蓋率。"
 
 #, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
@@ -2616,6 +2631,7 @@ msgid ""
 "McDonald's omega_t for the remaining items when this item is dropped. The "
 "model is refit once per item."
 msgstr ""
+"刪除此題項後，其餘題項的 McDonald's omega_t。每個題項會重新擬合模型一次。"
 
 #, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
@@ -2626,7 +2642,7 @@ msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
 "McDonald's omega_h for the remaining items when this item is dropped. Not "
 "available for the correlated-factors model."
-msgstr ""
+msgstr "刪除此題項後，其餘題項的 McDonald's omega_h。不適用於相關因素模型。"
 
 #, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
@@ -2653,7 +2669,7 @@ msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
 "Fit measures of the factor model: chi-square, CFI, TLI, RMSEA, SRMR, AIC and "
 "BIC."
-msgstr ""
+msgstr "因素模型的適配指標：卡方、CFI、TLI、RMSEA、SRMR、AIC 與 BIC。"
 
 #, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
@@ -2667,6 +2683,8 @@ msgid ""
 "for the second-order model the loadings of the group factors on the general "
 "factor are shown in a separate table."
 msgstr ""
+"各題項在其群組因素上的標準化負荷量表。若為雙因子模型，會將一般因素上的負荷量"
+"新增為一欄；若為二階模型，則會在另一表格中顯示群組因素在一般因素上的負荷量。"
 
 #, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
@@ -2690,7 +2708,7 @@ msgstr "進階選項"
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Confidence interval method"
-msgstr ""
+msgstr "信賴區間方法"
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
@@ -2699,6 +2717,9 @@ msgid ""
 "or one; the bootstrapped interval resamples the data and refits the model, "
 "which is slower but does not make that assumption."
 msgstr ""
+"解析區間為因素模型的 Wald 型區間。由於 omega 是比值，這些區間對稱，且可能超"
+"出 0 或 1 的範圍；自助法區間則會重新抽樣資料並重新擬合模型，速度較慢，但不作"
+"此假設。"
 
 #, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
@@ -2712,13 +2733,15 @@ msgstr "拔靴區間"
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Bootstrap samples"
-msgstr ""
+msgstr "自助法樣本"
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
 "Number of bootstrap replications. The factor model is refit for every "
 "replication, so higher values take proportionally longer."
 msgstr ""
+"自助法重複次數。因素模型會針對每次重複重新擬合，因此數值越高耗時越久 (成比例"
+"增加)。"
 
 #, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
@@ -2730,10 +2753,11 @@ msgid ""
 "Full information maximum likelihood uses all available observations; "
 "listwise deletion removes any row with a missing value."
 msgstr ""
+"完整資訊最大概似法使用所有可用的觀察值；完全排除法則移除任何含缺失值的列。"
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Full information maximum likelihood"
-msgstr ""
+msgstr "完整資訊最大概似法"
 
 #, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
@@ -2770,3 +2794,5 @@ msgid ""
 "When checked, bootstrap samples are not stored in the output file. Reduces "
 "file size but changing the confidence level requires resampling."
 msgstr ""
+"勾選時，自助法樣本不會儲存於輸出檔案中。可縮小檔案大小，但變更信賴水準時需重"
+"新抽樣。"

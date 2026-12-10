@@ -30,6 +30,9 @@
 #'   \item \code{"icc3"}
 #' }
 #' @param variables, Rating variables to include. Each variable is one rater; each row is a subject being rated.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 intraclassCorrelation <- function(
           data = NULL,
           version = "1",
@@ -39,9 +42,15 @@ intraclassCorrelation <- function(
           iccType = "icc1",
           plotHeight = 320,
           plotWidth = 480,
-          variables = list(types = list(), value = list())) {
+          variables = list(types = list(), value = list()),
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to intraclassCorrelation must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("intraclassCorrelation has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

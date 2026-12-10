@@ -13,7 +13,8 @@ intraclassCorrelation(
   iccType = "icc1",
   plotHeight = 320,
   plotWidth = 480,
-  variables = list(types = list(), value = list())
+  variables = list(types = list(), value = list()),
+  ...
 )
 }
 \arguments{
@@ -31,6 +32,9 @@ Defaults to \code{TRUE}.}
 }}
 
 \item{variables, }{Rating variables to include. Each variable is one rater; each row is a subject being rated.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
 Intraclass Correlation

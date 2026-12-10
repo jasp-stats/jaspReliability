@@ -45,7 +45,8 @@ reliabilityUnidimensionalFrequentist(
   seed = 1234,
   setSeed = FALSE,
   standardizedLoadings = FALSE,
-  variables = list(types = list(), value = list())
+  variables = list(types = list(), value = list()),
+  ...
 )
 }
 \arguments{
@@ -141,6 +142,9 @@ Defaults to \code{FALSE}.}
 Defaults to \code{FALSE}.}
 
 \item{variables, }{Items/variables to include in the reliability analysis. Must be scale variables.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
 Reliability

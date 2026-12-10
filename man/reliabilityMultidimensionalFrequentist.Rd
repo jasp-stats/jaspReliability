@@ -26,7 +26,8 @@ reliabilityMultidimensionalFrequentist(
   samplesSavingDisabled = FALSE,
   seed = 1234,
   setSeed = FALSE,
-  standardizedLoadings = FALSE
+  standardizedLoadings = FALSE,
+  ...
 )
 }
 \arguments{
@@ -75,6 +76,9 @@ Defaults to \code{FALSE}.}
 
 \item{standardizedLoadings, }{Table of standardized loadings of the items on their group factors. For the bi-factor model the loadings on the general factor are added as a column; for the second-order model the loadings of the group factors on the general factor are shown in a separate table.
 Defaults to \code{FALSE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with \code{version}. They are upgraded to the options of this version.}
 }
 \description{
 Multidimensional Reliability

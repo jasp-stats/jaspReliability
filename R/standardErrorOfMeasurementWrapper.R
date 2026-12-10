@@ -57,6 +57,9 @@
 #' @param userReliability, Override the reliability estimate used for the unconditional SEM and the Keats method.
 #'    Defaults to \code{FALSE}.
 #' @param variables, Items to include in the SEM analysis. Must be numerically coded (e.g., 0/1 or 1-5), dichotomous or polytomous. Binary items must all use the same two numbers. Variables with text labels must be relabeled with numbers in the label editor of the Data tab.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 standardErrorOfMeasurement <- function(
           data = NULL,
           version = "1",
@@ -87,9 +90,15 @@ standardErrorOfMeasurement <- function(
           sumScoreCiTable = FALSE,
           thorndike = FALSE,
           userReliability = FALSE,
-          variables = list(types = list(), value = list())) {
+          variables = list(types = list(), value = list()),
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to standardErrorOfMeasurement must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("standardErrorOfMeasurement has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 
