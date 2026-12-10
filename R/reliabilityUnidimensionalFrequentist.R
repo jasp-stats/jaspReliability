@@ -8,7 +8,9 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
   dataset <- .handleData(datasetOld, options)
 
   if (length(options[["reverseScaledItems"]]) > 0L) {
-    dataset <- .reverseScoreItems(dataset, options)
+    bounds <- if (options[["reverseScoreRange"]] == "fixed")
+      c(options[["reverseScoreMinimum"]], options[["reverseScoreMaximum"]])
+    dataset <- .reverseScoreItems(dataset, options, bounds)
   }
 
   .checkErrors(dataset, options)
@@ -71,6 +73,7 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
     return(jaspResults[["stateContainer"]])
 
   jaspResults[["stateContainer"]] <- createJaspContainer(dependencies = c("variables", "reverseScaledItems", "bootstrapSamples",
+                                                                          "reverseScoreRange", "reverseScoreMinimum", "reverseScoreMaximum",
                                                                           "naAction", "bootstrapType", "setSeed",
                                                                           "seed", "ciLevel", "samplesSavingDisabled", "intervalMethod")
   )
@@ -150,9 +153,13 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
 
   jaspBase::.setSeedJASP(options)
 
-  # check if interval is checked and bootstrapped covariance sample has to be generated
-  if (is.null(model[["bootSamp"]]) &&
-      (options[["intervalMethod"]] == "bootstrapped")) {
+  # With missing items, split-half bootstraps complete rows separately for each set of items.
+  covBootstrapOptions <- c("scaleOmega", "itemDeletedOmega", "scaleAlpha", "itemDeletedAlpha",
+                           "scaleLambda2", "itemDeletedLambda2", "averageInterItemCorrelation")
+  if (!model[["pairwise"]])
+    covBootstrapOptions <- c(covBootstrapOptions, "scaleSplithalf", "itemDeletedSplithalf")
+  if (is.null(model[["bootSamp"]]) && options[["intervalMethod"]] == "bootstrapped" &&
+      any(unlist(options[covBootstrapOptions]))) {
 
     boot_cov <- array(0, c(options[["bootstrapSamples"]], k, k))
 
@@ -435,36 +442,26 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
 
 .frequentistSplithalfScale <- function(jaspResults, dataset, options, model) {
 
-  if (!is.null(.getStateContainerF(jaspResults)[["scaleSplithalfObj"]]$object))
-    return(model)
+  stateContainer <- .getStateContainerF(jaspResults)
+  if (!is.null(stateContainer[["scaleSplithalfObj"]]$object))
+    return(stateContainer[["scaleSplithalfObj"]]$object)
 
-  out <- model[["scaleSplithalf"]]
-  if (is.null(out))
-    out <- list()
-  # is coefficient even checked?
-  if (options[["scaleSplithalf"]]  && is.null(model[["empty"]])) {
+  if (!options[["scaleSplithalf"]] || !is.null(model[["empty"]]) || options[["intervalMethod"]] != "bootstrapped")
+    return(list())
 
-    if (options[["intervalMethod"]] == "bootstrapped") {
-
-      if (is.null(out[["samp"]])) {
-        startProgressbar(options[["bootstrapSamples"]])
-
-        nit <- ncol(dataset)
-        splits <- split(seq_len(nit), 1:2)
-        isStd <- options[["coefficientType"]] == "standardized"
-        # split-half bootstrap always uses covariance matrices (bootSamp)
-        for (i in seq_len(options[["bootstrapSamples"]])) {
-          out[["samp"]][i] <- .splithalfCor(model[["bootSamp"]][i, , ], splits, standardized = isStd, callback = progressbarTick)
-        }
-      }
-    }
-
-    if (options[["samplesSavingDisabled"]])
-      return(out)
-
-    stateContainer <- .getStateContainerF(jaspResults)
-    stateContainer[["scaleSplithalfObj"]] <- createJaspState(out, dependencies = c("scaleSplithalf", "coefficientType"))
+  startProgressbar(options[["bootstrapSamples"]])
+  splits <- split(seq_len(ncol(dataset)), 1:2)
+  isStd <- options[["coefficientType"]] == "standardized"
+  if (model[["pairwise"]]) {
+    jaspBase::.setSeedJASP(options)
+    samples <- .bootstrapCompleteSplitHalf(dataset, splits, isStd, options)
+  } else {
+    samples <- apply(model[["bootSamp"]], 1, .splithalfCor, splits = splits, standardized = isStd,
+                     callback = progressbarTick)
   }
+  out <- list(samp = samples)
+  if (!options[["samplesSavingDisabled"]])
+    stateContainer[["scaleSplithalfObj"]] <- createJaspState(out, dependencies = c("scaleSplithalf", "coefficientType"))
   return(out)
 }
 
@@ -476,7 +473,8 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
   if (is.null(out))
     out <- list()
 
-  if (options[["itemDeletedSplithalf"]] && is.null(model[["empty"]]) && options[["intervalMethod"]] == "bootstrapped") {
+  if (options[["itemDeletedSplithalf"]] && is.null(model[["empty"]]) && ncol(dataset) > 2 &&
+      options[["intervalMethod"]] == "bootstrapped") {
 
     startProgressbar(options[["bootstrapSamples"]] * ncol(dataset))
     jaspBase::.setSeedJASP(options)
@@ -485,12 +483,17 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
     nit <- ncol(dataset) - 1
     splits <- split(seq_len(nit), 1:2)
 
-    # split-half bootstrap always uses covariance matrices (bootSamp)
-    out[["itemSamp"]] <- .frequentistItemDroppedStats(covSamp = model[["bootSamp"]],
-                                                      f1 = .splithalfCor,
-                                                      callback = progressbarTick,
-                                                      splits = splits,
-                                                      standardized = isStd)
+    if (model[["pairwise"]]) {
+      out[["itemSamp"]] <- vapply(seq_len(ncol(dataset)), function(i) {
+        .bootstrapCompleteSplitHalf(dataset[, -i, drop = FALSE], splits, isStd, options)
+      }, numeric(options[["bootstrapSamples"]]))
+    } else {
+      out[["itemSamp"]] <- .frequentistItemDroppedStats(covSamp = model[["bootSamp"]],
+                                                        f1 = .splithalfCor,
+                                                        callback = progressbarTick,
+                                                        splits = splits,
+                                                        standardized = isStd)
+    }
 
     if (options[["samplesSavingDisabled"]])
       return(out)
@@ -502,6 +505,25 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
                                                                                   "coefficientType"))
   }
   return(out)
+}
+
+.bootstrapCompleteSplitHalf <- function(dataset, splits, standardized, options) {
+  complete <- dataset[complete.cases(dataset), , drop = FALSE]
+  n <- nrow(complete)
+  if (n < .minCompleteRows)
+    return(rep(NA_real_, options[["bootstrapSamples"]]))
+
+  if (options[["bootstrapType"]] == "parametric") {
+    means <- colMeans(complete)
+    covariance <- cov(complete)
+    draw <- function() MASS::mvrnorm(n, means, covariance)
+  } else {
+    draw <- function() complete[sample.int(n, n, replace = TRUE), , drop = FALSE]
+  }
+
+  replicate(options[["bootstrapSamples"]], {
+    .splithalfCor(cov(draw()), splits, standardized = standardized, callback = progressbarTick)
+  })
 }
 
 
@@ -958,20 +980,11 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
 
     # split-half
     if (options[["scaleSplithalf"]]) {
-      nit <- ncol(dataset)
-      splits <- split(seq_len(nit), 1:2)
-      isStd <- options[["coefficientType"]] == "standardized"
-      # split-half always uses raw data; standardized = Spearman-Brown, unstandardized = Flanagan-Rulon
-      out[["est"]][["scaleSplithalf"]] <- .splithalfData(dataset, splits = splits, useCase = model[["use.cases"]], standardized = isStd)
-      if (options[["intervalMethod"]] == "bootstrapped") {
-        samp <- model[["scaleSplithalf"]][["samp"]]
-        out[["conf"]][["scaleSplithalf"]] <- quantile(samp, probs = c((1 - ciValue) / 2, 1 - (1 - ciValue) / 2), na.rm = TRUE)
-        out[["se"]][["scaleSplithalf"]] <- sd(samp, na.rm = TRUE)
-      } else { # interval analytic
-
-        out[["se"]][["scaleSplithalf"]] <- .seSplithalf(dataset, splits, standardized = isStd, scaleThreshold = options[["hiddenScaleThreshold"]])
-        out[["conf"]][["scaleSplithalf"]] <- out[["est"]][["scaleSplithalf"]] + c(-1, 1) * out[["se"]][["scaleSplithalf"]] * qnorm(1 - (1 - ciValue) / 2)
-      }
+      splitHalf <- .completeSplitHalfResults(dataset, options, ciValue, model[["scaleSplithalf"]][["samp"]])
+      out[["est"]][["scaleSplithalf"]] <- splitHalf$estimate
+      out[["se"]][["scaleSplithalf"]] <- splitHalf$se
+      out[["conf"]][["scaleSplithalf"]] <- splitHalf$interval
+      out[["error"]][["scaleSplithalf"]] <- splitHalf$note
     }
 
     # average interitem correlation
@@ -1088,20 +1101,27 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
 
         } else { # pfa
 
+          analytic <- options[["intervalMethod"]] == "analytic"
           for (i in seq_len(ncol(dataset))) {
 
             out[["est"]][["itemDeletedOmega"]][i] <- .applyOmegaPFA(cc[-i, -i], loadings = FALSE)
 
-            itemSamp <- model[["itemDeletedOmega"]][["itemSamp"]]
-            conf <- quantile(itemSamp[, i], probs = c((1 - ciValue) / 2, 1 - (1 - ciValue) / 2), na.rm = TRUE)
+            conf <- c(NA_real_, NA_real_)
+            if (!analytic) {
+              itemSamp <- model[["itemDeletedOmega"]][["itemSamp"]]
+              conf <- quantile(itemSamp[, i], probs = c((1 - ciValue) / 2, 1 - (1 - ciValue) / 2), na.rm = TRUE)
+            }
             out[["lower"]][["itemDeletedOmega"]][i] <- conf[1]
             out[["upper"]][["itemDeletedOmega"]][i] <- conf[2]
 
           }
-          if (anyNA(c(out[["est"]][["itemDeletedOmega"]],
-                      out[["lower"]][["itemDeletedOmega"]],
-                      out[["upper"]][["itemDeletedOmega"]])))
-            out[["error"]][["itemDeletedOmega"]] <- gettext("Omega item dropped statistics with PFA failed.")
+          if (anyNA(out[["est"]][["itemDeletedOmega"]])) {
+            out[["error"]][["itemDeletedOmega"]] <- gettext("Omega with PFA could not be estimated after dropping some items.")
+          } else if (analytic) {
+            out[["error"]][["itemDeletedOmega"]] <- gettext("Analytic confidence intervals are unavailable for omega with PFA when an item is dropped. Select 'Bootstrapped interval' in Advanced Options.")
+          } else if (anyNA(c(out[["lower"]][["itemDeletedOmega"]], out[["upper"]][["itemDeletedOmega"]]))) {
+            out[["error"]][["itemDeletedOmega"]] <- gettext("Bootstrap confidence intervals for omega with PFA could not be calculated after dropping some items.")
+          }
         }
       }
     }
@@ -1186,26 +1206,13 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
         out[["lower"]][["itemDeletedSplithalf"]] <- c(NA, NA)
         out[["upper"]][["itemDeletedSplithalf"]] <- c(NA, NA)
       } else {
-        isStd <- options[["coefficientType"]] == "standardized"
         for (i in seq_len(ncol(dataset))) {
-          dtCut <- dataset[, -i, drop = FALSE]
-          nit <- ncol(dtCut)
-          splits <- split(seq_len(nit), 1:2)
-          est <- .splithalfData(dtCut, splits = splits, useCase = model[["use.cases"]], standardized = isStd)
-          out[["est"]][["itemDeletedSplithalf"]][i] <- est
-
-          if (options[["intervalMethod"]] == "analytic") {
-
-            se <- .seSplithalf(dtCut, splits, standardized = isStd, scaleThreshold = options[["hiddenScaleThreshold"]])
-            conf <- est + c(-1, 1) * se * qnorm(1 - (1 - ciValue) / 2)
-            out[["lower"]][["itemDeletedSplithalf"]][i] <- conf[1]
-            out[["upper"]][["itemDeletedSplithalf"]][i] <- conf[2]
-          } else {
-            itemSamp <- model[["itemDeletedSplithalf"]][["itemSamp"]]
-            conf <- quantile(itemSamp[, i], probs = c((1 - ciValue) / 2, 1 - (1 - ciValue) / 2), na.rm = TRUE)
-            out[["lower"]][["itemDeletedSplithalf"]][i] <- conf[1]
-            out[["upper"]][["itemDeletedSplithalf"]][i] <- conf[2]
-          }
+          samples <- model[["itemDeletedSplithalf"]][["itemSamp"]]
+          splitHalf <- .completeSplitHalfResults(dataset[, -i, drop = FALSE], options, ciValue, samples[, i])
+          out[["est"]][["itemDeletedSplithalf"]][i] <- splitHalf$estimate
+          out[["lower"]][["itemDeletedSplithalf"]][i] <- splitHalf$interval[1]
+          out[["upper"]][["itemDeletedSplithalf"]][i] <- splitHalf$interval[2]
+          out[["error"]][["itemDeletedSplithalf"]] <- unique(c(out[["error"]][["itemDeletedSplithalf"]], splitHalf$note))
         }
       }
 
@@ -1292,7 +1299,7 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
   scaleTable$dependOn(options = c("scaleOmega", "scaleAlpha", "scaleLambda2", "scaleSplithalf",
                                   "averageInterItemCorrelation", "scaleMean", "scaleVar", "scaleSd", "meanSdScoresMethod",
                                   "omegaEstimationMethod", "intervalMethod", "intervalMethodVar",
-                                  "ciLevel"))
+                                  "ciLevel", "coefficientType"))
   scaleTable$addColumnInfo(name = "coefficient", title = gettext("Coefficient"), type = "string")
   scaleTable$addColumnInfo(name = "estimate", title = gettext("Estimate"), type = "number")
   scaleTable$addColumnInfo(name = "se", title = gettext("Std. Error"), type = "number")
@@ -1323,11 +1330,6 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
     dt$lower <- sapply(model[["scaleResults"]][["conf"]], function(x) x[1])
     dt$upper <- sapply(model[["scaleResults"]][["conf"]], function(x) x[2])
 
-    errors <- unlist(model[["scaleResults"]][["error"]])
-    if (length(errors) > 0) {
-      model[["footnote"]] <- paste(model[["footnote"]], paste0(errors, collapse = ""))
-    }
-
   }
 
 
@@ -1336,8 +1338,17 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
   if (model[["footnote"]] != "") {
     scaleTable$addFootnote(model[["footnote"]])
   }
+  for (error in unlist(model[["scaleResults"]][["error"]]))
+    scaleTable$addFootnote(error)
   if (any(unlist(options[c("scaleMean", "scaleVar", "scaleSd")])) && isTRUE(model[["scoresFootnote"]] != ""))
     scaleTable$addFootnote(model[["scoresFootnote"]])
+  if (length(options[["reverseScaledItems"]]) > 0L) {
+    if (options[["reverseScoreRange"]] == "fixed")
+      scaleTable$addFootnote(gettextf("Reverse scoring used the fixed range %1$s to %2$s.",
+                                    options[["reverseScoreMinimum"]], options[["reverseScoreMaximum"]]))
+    else
+      scaleTable$addFootnote(gettext("Reverse scoring used each reverse-scored item's observed minimum and maximum."))
+  }
 
   return()
 }
@@ -1357,7 +1368,8 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
   itemTable$dependOn(options = c("itemDeletedOmega", "itemDeletedAlpha", "itemDeletedLambda2", "itemDeletedSplithalf",
                                  "itemMean", "itemRestCorrelation", "itemSd", "itemVar",
                                  "scaleOmega", "scaleAlpha", "scaleLambda2", "scaleSplithalf",
-                                 "itemCiLevel", "intervalMethodVar", "intervalMethod"))
+                                 "itemCiLevel", "intervalMethodVar", "intervalMethod", "omegaEstimationMethod",
+                                 "coefficientType"))
   # adding the scale options fixes a bug, where the item table would remain displayed
   # after one had checked a scale coefficient box and the item coefficient box and then unchecked the scale coeff box
 
@@ -1419,11 +1431,6 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
 
     itemTable$setData(tb)
 
-    errors <- unlist(model[["itemResults"]][["error"]])
-    if (length(errors) > 0) {
-      footnote <- paste(model[["footnote"]], paste0(errors, collapse = ""))
-    }
-
     if (length(options[["variables"]]) < 3 && fewItemProblem) {
       footnote <- gettextf("%s Please enter at least 3 variables for the if item dropped statistics.", footnote)
     }
@@ -1433,6 +1440,8 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
   if (footnote != "") {
     itemTable$addFootnote(footnote)
   }
+  for (error in unlist(model[["itemResults"]][["error"]]))
+    itemTable$addFootnote(error)
   if (options[["itemRestCorrelation"]] && isTRUE(model[["scoresFootnote"]] != ""))
     itemTable$addFootnote(model[["scoresFootnote"]])
 
@@ -1625,13 +1634,20 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
   }
 }
 
-.reverseScoreItems <- function(dataset, options) {
+.reverseScoreItems <- function(dataset, options, bounds = NULL) {
   dataset_rev <- as.matrix(dataset) # fails for string factors!
   cols <- match(unlist(options[["reverseScaledItems"]]), colnames(dataset))
-  total <- apply(as.matrix(dataset[, cols]), 2, min, na.rm = TRUE) +
-    apply(as.matrix(dataset[, cols]), 2, max, na.rm = TRUE)
-  dataset_rev[, cols] <- matrix(rep(total, nrow(dataset)), nrow(dataset), length(cols), byrow = TRUE) -
-    as.matrix(dataset[, cols])
+  items <- as.matrix(dataset[, cols, drop = FALSE])
+  if (is.null(bounds)) {
+    total <- apply(items, 2, min, na.rm = TRUE) + apply(items, 2, max, na.rm = TRUE)
+  } else {
+    outside <- colSums(items < bounds[1] | items > bounds[2], na.rm = TRUE) > 0
+    if (any(outside))
+      .quitAnalysis(gettextf("The following items have values outside the fixed reverse-scoring range: %1$s.",
+                            paste(colnames(items)[outside], collapse = ", ")))
+    total <- rep(sum(bounds), length(cols))
+  }
+  dataset_rev[, cols] <- sweep(-items, 2, total, `+`)
   return(as.data.frame(dataset_rev))
 }
 
@@ -2154,21 +2170,35 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
 }
 
 
-.splithalfData <- function(X, splits, useCase, standardized = FALSE) {
-
-  partSums1 <- rowSums(X[, splits[[1]], drop = FALSE])
-  partSums2 <- rowSums(X[, splits[[2]], drop = FALSE])
-
-  if (standardized) {
-    # Spearman-Brown coefficient: 2r/(1+r) on raw data correlation
-    r <- cor(partSums1, partSums2, use = useCase)
-    rsh <- (2 * r) / (1 + r)
-  } else {
-    # Flanagan-Rulon / Guttman split-half: 4 * Cov(X1, X2) / Var(X)
-    totalScore <- partSums1 + partSums2
-    rsh <- 4 * cov(partSums1, partSums2, use = useCase) / var(totalScore, na.rm = TRUE)
+.completeSplitHalfResults <- function(dataset, options, ciLevel, samples) {
+  complete <- dataset[complete.cases(dataset), , drop = FALSE]
+  out <- list(estimate = NA_real_, se = NA_real_, interval = c(NA_real_, NA_real_), note = NULL)
+  if (nrow(complete) < .minCompleteRows) {
+    out$note <- gettextf("Split-half requires at least %1$i complete observations for the items in the split.", .minCompleteRows)
+    return(out)
   }
-  return(rsh)
+
+  splits <- split(seq_len(ncol(complete)), 1:2)
+  standardized <- options[["coefficientType"]] == "standardized"
+  estimate <- .splithalfCor(cov(complete), splits, standardized = standardized)
+  if (!is.finite(estimate)) {
+    out$note <- gettext("Split-half could not be estimated from the two half scores.")
+    return(out)
+  }
+
+  out$estimate <- estimate
+  probs <- (1 + c(-1, 1) * ciLevel) / 2
+  if (options[["intervalMethod"]] == "analytic") {
+    out$se <- .seSplithalf(complete, splits, standardized = standardized, scaleThreshold = options[["hiddenScaleThreshold"]])
+    out$interval <- estimate + out$se * qnorm(probs)
+  } else {
+    samples <- samples[is.finite(samples)]
+    if (length(samples) >= 2) {
+      out$se <- sd(samples)
+      out$interval <- quantile(samples, probs)
+    }
+  }
+  return(out)
 }
 
 .splithalfCor <- function(R, splits, standardized = FALSE, callback = function(){}) {
@@ -2210,7 +2240,7 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
   # and combines with the variance of the sample covariance matrix.
   J <- ncol(X)
 
-  C <- var(X, use = "pairwise.complete.obs")
+  C <- cov(X)
   vecC <- as.vector(C) # J^2 elements, column-major
 
   # Indicator vectors (length J^2) for block membership
@@ -2247,7 +2277,7 @@ reliabilityUnidimensionalFrequentistInternal <- function(jaspResults, dataset, o
     G <- matrix(4 * (mAB * S - C_AB * u) / S^2, nrow = 1)
   }
 
-  V <- .quadFormVC(G, X, scaleThreshold = scaleThreshold, use = "pairwise.complete.obs")
+  V <- .quadFormVC(G, X, scaleThreshold = scaleThreshold)
   return(sqrt(V))
 }
 
