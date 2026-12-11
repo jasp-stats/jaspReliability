@@ -96,11 +96,15 @@ reliabilityMultidimensionalFrequentistInternal <- function(jaspResults, dataset,
   )), silent = TRUE)
 }
 
+.multiDimFreqMinimumGroupSize <- function(options) {
+  if (options[["modelType"]] == "biFactor") 3L else 2L
+}
+
 # builds the model syntax for the reduced item set used by the if-item-dropped statistics
-.multiDimFreqReducedSyntax <- function(factors, item) {
+.multiDimFreqReducedSyntax <- function(factors, item, minimumSize) {
   reduced <- lapply(factors, function(f) setdiff(unlist(f[["indicators"]]), item))
-  sizes   <- vapply(reduced, length, integer(1))
-  if (any(sizes[sizes > 0L] < 2L))        # would under-identify a factor
+  sizes   <- lengths(reduced)
+  if (any(sizes[sizes > 0L] < minimumSize))
     return(NULL)
   lines <- character(0)
   fi    <- 0L
@@ -158,6 +162,15 @@ reliabilityMultidimensionalFrequentistInternal <- function(jaspResults, dataset,
   # caught here rather than by Bayesrel's own stop(), so the message is translated and actionable
   if (options[["modelType"]] == "biFactor" && .multiDimHasCrossLoadings(options)) {
     model[["error"]] <- gettext("The bi-factor model does not support items that load on more than one factor. Assign each item to a single factor, or select the second-order or correlated-factors model.")
+    return(model)
+  }
+
+  # With two items on a bi-factor group, the covariance can identify at most the product of
+  # its two specific loadings. Changing the loadings and residual variances can change omega_t
+  # while leaving the fitted covariance unchanged.
+  sizes <- vapply(options[["factors"]], function(f) length(unlist(f[["indicators"]])), integer(1))
+  if (any(sizes[sizes > 0L] < .multiDimFreqMinimumGroupSize(options))) {
+    model[["error"]] <- gettext("The bi-factor model requires at least three items per group factor. Add items to the group or select the second-order or correlated-factors model.")
     return(model)
   }
 
@@ -230,7 +243,7 @@ reliabilityMultidimensionalFrequentistInternal <- function(jaspResults, dataset,
 
 
 # omega if an item is dropped: the model is refit once per item with that item removed from its
-# factor(s). Items whose removal would leave a factor with fewer than two indicators are skipped.
+# factor(s). Skip refits that leave a factor below the model's minimum group size.
 .multiDimFreqItemDeleted <- function(jaspResults, dataset, options, allItems) {
 
   if (!is.null(jaspResults[["itemDeletedObj"]]$object))
@@ -239,10 +252,11 @@ reliabilityMultidimensionalFrequentistInternal <- function(jaspResults, dataset,
   # under listwise deletion the full model drops any row missing on any of the k items; without
   # this, a row missing only the dropped item would re-enter its refit, changing the sample along
   # with the item and making the comparison meaningless
-  dataset    <- .multiDimFreqAnalysisData(dataset, options)
-  k          <- length(allItems)
-  omegaT     <- rep(NA_real_, k)
-  omegaH     <- rep(NA_real_, k)
+  dataset     <- .multiDimFreqAnalysisData(dataset, options)
+  k           <- length(allItems)
+  omegaT      <- rep(NA_real_, k)
+  omegaH      <- rep(NA_real_, k)
+  minimumSize <- .multiDimFreqMinimumGroupSize(options)
   # a converged but inadmissible refit is reported with its estimates and a footnote, as for the
   # full model; the coefficient's range cannot tell, since an inadmissible solution can lie inside [0, 1]
   inadmissible <- rep(FALSE, k)
@@ -250,7 +264,7 @@ reliabilityMultidimensionalFrequentistInternal <- function(jaspResults, dataset,
   startProgressbar(k, label = gettext("Computing item statistics (refitting the model once per item)"))
 
   for (i in seq_len(k)) {
-    syntax <- .multiDimFreqReducedSyntax(options[["factors"]], allItems[i])
+    syntax <- .multiDimFreqReducedSyntax(options[["factors"]], allItems[i], minimumSize)
     if (is.null(syntax)) {
       progressbarTick()
       next
@@ -408,8 +422,13 @@ reliabilityMultidimensionalFrequentistInternal <- function(jaspResults, dataset,
     if (showOmegaT) df[["omegaT"]] <- deleted[["omegaT"]]
     if (showOmegaH) df[["omegaH"]] <- deleted[["omegaH"]]
     # the omega_h column of an unidentified model is empty for a different reason, given on the scale table
-    if (anyNA(c(if (showOmegaT) df[["omegaT"]], if (showOmegaH && .multiDimOmegaHEstimable(options)) df[["omegaH"]])))
-      footnotes <- c(footnotes, gettext("Empty cells indicate that the model could not be estimated without this item, for instance because a factor would be left with fewer than two items."))
+    if (anyNA(c(if (showOmegaT) df[["omegaT"]], if (showOmegaH && .multiDimOmegaHEstimable(options)) df[["omegaH"]]))) {
+      emptyNote <- if (options[["modelType"]] == "biFactor")
+        gettext("Empty cells indicate that the model could not be estimated without this item, for instance because a bi-factor group would be left with fewer than three items.")
+      else
+        gettext("Empty cells indicate that the model could not be estimated without this item, for instance because a factor would be left with fewer than two items.")
+      footnotes <- c(footnotes, emptyNote)
+    }
     footnotes <- c(footnotes, gettext("No confidence intervals are reported for the if-item-dropped coefficients."))
     if (any(deleted[["inadmissible"]]))
       footnotes <- c(footnotes, gettextf("The factor model solution was inadmissible when dropping the following items: %s. These coefficients may fall outside the interval [0, 1].",

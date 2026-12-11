@@ -130,6 +130,51 @@ test_that("Bi-factor model rejects cross-loadings with an actionable message", {
   expect_true(grepl("bi-factor", scaleTable[["error"]][["errorMessage"]]))
 })
 
+test_that("Bi-factor models with a two-item group report an error before bootstrapping", {
+  optionsShort <- options
+  optionsShort$modelType <- "biFactor"
+  optionsShort$factors[[1]]$indicators <- uppsFactors[[1]]$indicators[1:2]
+  optionsShort$ciMethod <- "bootstrapped"
+  optionsShort$bootstrapSamples <- 100
+  optionsShort$setSeed <- TRUE
+  result <- jaspTools::runAnalysis("reliabilityMultidimensionalFrequentist", testthat::test_path("upps.csv"),
+                                   optionsShort, view = FALSE, makeTests = FALSE)
+
+  tables <- result[["results"]][["stateContainer"]][["collection"]]
+  itemLoadings <- tables[["stateContainer_loadingsContainer"]][["collection"]][["stateContainer_loadingsContainer_itemLoadings"]]
+  affected <- c(tables[c("stateContainer_scaleTable", "stateContainer_itemTable", "stateContainer_fitTable")],
+                list(itemLoadings = itemLoadings))
+  for (tableName in names(affected)) {
+    table <- affected[[tableName]]
+    expect_equal(table[["status"]], "error", label = tableName)
+    expect_match(table[["error"]][["errorMessage"]], "requires at least three items per group factor")
+    expect_length(table[["data"]], 0L)
+  }
+})
+
+test_that("Bi-factor item-dropped refits skip items that leave a two-item group", {
+  optionsRefit <- options
+  optionsRefit$modelType <- "biFactor"
+  optionsRefit$factors[[1]]$indicators <- uppsFactors[[1]]$indicators[1:3]
+  result <- jaspTools::runAnalysis("reliabilityMultidimensionalFrequentist", testthat::test_path("upps.csv"),
+                                   optionsRefit, view = FALSE, makeTests = FALSE)
+
+  tables <- result[["results"]][["stateContainer"]][["collection"]]
+  expect_true(is.finite(tables[["stateContainer_scaleTable"]][["data"]][[1]][["estimate"]]))
+  itemTable <- tables[["stateContainer_itemTable"]]
+  items <- itemTable[["data"]]
+  shortGroup <- vapply(items, function(row) row[["item"]] %in% optionsRefit$factors[[1]]$indicators, logical(1))
+  expect_equal(sum(shortGroup), 3L)
+
+  for (coefficient in c("omegaT", "omegaH")) {
+    expect_true(all(vapply(items[shortGroup], function(row) isBlank(row[[coefficient]]), logical(1))))
+    expect_true(any(vapply(items[!shortGroup], function(row) !isBlank(row[[coefficient]]), logical(1))))
+  }
+  expect_true(all(vapply(items[shortGroup], function(row) is.finite(row[["itemRestCorrelation"]]), logical(1))))
+  notes <- vapply(itemTable[["footnotes"]], function(note) note[["text"]], character(1))
+  expect_true(any(grepl("fewer than three items", notes)))
+})
+
 
 # A model the optimizer never reached must not be readable, so non-convergence is an error on every
 # table rather than a footnote. Convergence cannot be forced through the data, since it differs by
