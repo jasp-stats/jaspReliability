@@ -85,7 +85,7 @@ Form
 				id: 	splithalf
 				name: 	"scaleSplithalf";
 				label: 	qsTr("Split-half coefficient");
-				info:	qsTr("Splits items into two halves (odd/even by default). Unstandardized: Flanagan-Rulon coefficient; Standardized: Spearman-Brown coefficient.")
+			info:	qsTr("Splits items into odd and even halves. The estimate and confidence interval use respondents with scores on all items in the split. Unstandardized: Flanagan-Rulon coefficient; Standardized: Spearman-Brown coefficient.")
 			}
 
 			CheckBox { name: "averageInterItemCorrelation";	label: qsTr("Average interitem correlation"); info: qsTr("Mean of all pairwise Pearson correlations between items.")}
@@ -177,6 +177,45 @@ Form
 				name: "reverseScaledItems"; 	
 				title: qsTr("Reverse-Scaled Items")
 				 allowedColumns: ["scale"]
+			}
+		}
+
+		RadioButtonGroup
+		{
+			name:	"reverseScoreRange"
+			title:	qsTr("Reverse-scoring range")
+			info:	qsTr("Use a fixed range when the scale allows values that are absent from your data. The fixed range applies to all selected reverse-scored items.")
+
+			RadioButton { value: "observed"; label: qsTr("Observed range for each item"); checked: true }
+
+			RadioButton
+			{
+				value:	"fixed"
+				label:	qsTr("Fixed range")
+
+				DoubleField
+				{
+					id:				reverseScoreMinimum
+					name:			"reverseScoreMinimum"
+					label:			qsTr("Minimum")
+					defaultValue:	1
+					negativeValues: true
+					max:			reverseScoreMaximum.initialized ? reverseScoreMaximum.value : reverseScoreMaximum.defaultValue
+					inclusive:		JASP.MinOnly
+					info:			qsTr("Lowest possible response value for the reverse-scored items.")
+				}
+
+				DoubleField
+				{
+					id:				reverseScoreMaximum
+					name:			"reverseScoreMaximum"
+					label:			qsTr("Maximum")
+					defaultValue:	5
+					negativeValues: true
+					min:			reverseScoreMinimum.initialized ? reverseScoreMinimum.value : reverseScoreMinimum.defaultValue
+					inclusive:		JASP.MaxOnly
+					info:			qsTr("Highest possible response value for the reverse-scored items.")
+				}
 			}
 		}
 	}
