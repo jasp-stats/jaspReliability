@@ -1,0 +1,59 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coefficient": "McDonald's ω",
+      "estimate": 0.7717669177605844,
+      "lower": 0.6897133151721888,
+      "rHat": 0.9997958414847683,
+      "upper": 0.8509293278272151
+    },
+    {
+      "coefficient": "Cronbach's α",
+      "estimate": 0.7846729402302054,
+      "lower": 0.7058329683483247,
+      "rHat": 1.002913085812048,
+      "upper": 0.8520918399744144
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_scaleTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coefficient",
+        "title": "Coefficient",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Posterior mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rHat",
+        "title": "R-hat",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayesian Scale Reliability Statistics"
+}

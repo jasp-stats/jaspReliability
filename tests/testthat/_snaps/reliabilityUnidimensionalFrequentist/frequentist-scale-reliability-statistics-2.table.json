@@ -1,0 +1,102 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coefficient": "McDonald's ω",
+      "estimate": 0.047151024188003925,
+      "lower": 0.007024857897147749,
+      "se": 0.028114888450192853,
+      "upper": 0.11513640292755223
+    },
+    {
+      "coefficient": "Cronbach's α",
+      "estimate": 0.033827003421614155,
+      "lower": -0.009411115806958612,
+      "se": 0.02327989570641785,
+      "upper": 0.0786531222994491
+    },
+    {
+      "coefficient": "Guttman's λ2",
+      "estimate": 0.03923367936131448,
+      "lower": 0.004766606168886258,
+      "se": 0.022014700919328598,
+      "upper": 0.08782182645689093
+    },
+    {
+      "coefficient": "Average interitem correlation",
+      "estimate": 0.1841273694134857,
+      "lower": 0.09399021809957327,
+      "se": 0.050371433524815254,
+      "upper": 0.2862424624116836
+    },
+    {
+      "coefficient": "Mean",
+      "estimate": 4.047219385307144,
+      "lower": 2.6153706800730947,
+      "se": 0.7305484776905541,
+      "upper": 5.479068090541192
+    },
+    {
+      "coefficient": "Variance",
+      "estimate": 37.35907547791903,
+      "lower": 27.465087638133102,
+      "se": 6.360431396737518,
+      "upper": 53.78865413305531
+    },
+    {
+      "coefficient": "SD",
+      "estimate": 6.112207087290075,
+      "lower": 5.240714420585528,
+      "se": 0.4675960233642481,
+      "upper": 7.334074865520211
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Scale scores and rest scores are only computed for the 70 of 100 observations without missing values."
+    }
+  ],
+  "name": "stateContainer_scaleTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coefficient",
+        "title": "Coefficient",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Frequentist Scale Reliability Statistics"
+}

@@ -1,0 +1,94 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coefficient": "Cronbach's α",
+      "estimate": 0.7899854344861781,
+      "lower": 0.707653368279996,
+      "se": 0.050054342135460506,
+      "upper": 0.8723175006923601
+    },
+    {
+      "coefficient": "Guttman's λ2",
+      "estimate": 0.796033564448564,
+      "lower": 0.7169735024796913,
+      "se": 0.04806510480534405,
+      "upper": 0.8750936264174367
+    },
+    {
+      "coefficient": "Split-half coefficient",
+      "estimate": 0.7399281021445394,
+      "lower": 0.636855845069223,
+      "se": 0.06266348286950485,
+      "upper": 0.8430003592198558
+    },
+    {
+      "coefficient": "Average interitem correlation",
+      "estimate": 0.4302684192118341,
+      "lower": 0.3124085166757611,
+      "se": 0.07165373295526087,
+      "upper": 0.5481283217479072
+    },
+    {
+      "coefficient": "Mean",
+      "estimate": 12.538461538461538,
+      "lower": 11.927957820013722,
+      "se": 0.3711599065378893,
+      "upper": 13.148965256909355
+    },
+    {
+      "coefficient": "Variance",
+      "estimate": 10.745254745254746,
+      "lower": 8.401175763324993,
+      "se": 1.7317546056057924,
+      "upper": 14.317970112040209
+    },
+    {
+      "coefficient": "SD",
+      "estimate": 3.2779955377112318,
+      "lower": 2.898478180584597,
+      "se": 0.2731149038557256,
+      "upper": 3.783909368898813
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_scaleTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coefficient",
+        "title": "Coefficient",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "90% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "90% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Frequentist Scale Reliability Statistics"
+}

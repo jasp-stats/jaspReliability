@@ -1,0 +1,224 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "anova": 1.2955969390869324,
+      "counts": 3,
+      "feldt": 1.33767168953407,
+      "irt": 0.2298544124681923,
+      "mollenkopfFeldt": 0.8109725062112672,
+      "score": 5,
+      "thorndike": 0.9258200997725514
+    },
+    {
+      "anova": 1.2955969390869324,
+      "counts": 0,
+      "feldt": 1.33767168953407,
+      "irt": 0.9829353175227737,
+      "mollenkopfFeldt": 1.0705511414181503,
+      "score": 6,
+      "thorndike": 0.9258200997725514
+    },
+    {
+      "anova": 1.2955969390869324,
+      "counts": 2,
+      "feldt": 1.33767168953407,
+      "irt": 1.2661739711919213,
+      "mollenkopfFeldt": 1.2329870878176437,
+      "score": 7,
+      "thorndike": 0.9258200997725514
+    },
+    {
+      "anova": 1.2955969390869324,
+      "counts": 4,
+      "feldt": 1.33767168953407,
+      "irt": 1.3836371345347842,
+      "mollenkopfFeldt": 1.3404173580463183,
+      "score": 8,
+      "thorndike": 0.9258200997725514
+    },
+    {
+      "anova": 1.2955969390869324,
+      "counts": 6,
+      "feldt": 1.33767168953407,
+      "irt": 1.4062866646991319,
+      "mollenkopfFeldt": 1.4113732328457669,
+      "score": 9,
+      "thorndike": 0.9258200997725514
+    },
+    {
+      "anova": 1.1596106974743592,
+      "counts": 7,
+      "feldt": 1.133383367035727,
+      "irt": 1.4287178895490162,
+      "mollenkopfFeldt": 1.4568920123232352,
+      "score": 10,
+      "thorndike": 0.8660254037844386
+    },
+    {
+      "anova": 1.1596106974743592,
+      "counts": 5,
+      "feldt": 1.133383367035727,
+      "irt": 1.4970310645144003,
+      "mollenkopfFeldt": 1.4848934454048794,
+      "score": 11,
+      "thorndike": 0.8660254037844386
+    },
+    {
+      "anova": 1.7053836323048646,
+      "counts": 7,
+      "feldt": 1.7091840139158152,
+      "irt": 1.5451089406460161,
+      "mollenkopfFeldt": 1.501867863435459,
+      "score": 12,
+      "thorndike": 1.6418993066973788
+    },
+    {
+      "anova": 1.7053836323048646,
+      "counts": 9,
+      "feldt": 1.7091840139158152,
+      "irt": 1.5398697281736553,
+      "mollenkopfFeldt": 1.513651211981805,
+      "score": 13,
+      "thorndike": 1.6418993066973788
+    },
+    {
+      "anova": 1.6211739968939571,
+      "counts": 13,
+      "feldt": 1.602999940734068,
+      "irt": 1.5186721620688373,
+      "mollenkopfFeldt": 1.5257841695564485,
+      "score": 14,
+      "thorndike": 1.535895295576609
+    },
+    {
+      "anova": 1.4381174563233068,
+      "counts": 11,
+      "feldt": 1.419399793684344,
+      "irt": 1.5242461912914056,
+      "mollenkopfFeldt": 1.543615610100751,
+      "score": 15,
+      "thorndike": 1.572490786213793
+    },
+    {
+      "anova": 1.6596823354321317,
+      "counts": 6,
+      "feldt": 1.6292807966005427,
+      "irt": 1.5235523748020563,
+      "mollenkopfFeldt": 1.572210387158231,
+      "score": 16,
+      "thorndike": 1.8439088914585775
+    },
+    {
+      "anova": 1.6596823354321317,
+      "counts": 1,
+      "feldt": 1.6292807966005427,
+      "irt": 1.488853997223013,
+      "mollenkopfFeldt": 1.6161115160207604,
+      "score": 17,
+      "thorndike": 1.8439088914585775
+    },
+    {
+      "anova": 1.6596823354321317,
+      "counts": 2,
+      "feldt": 1.6292807966005427,
+      "irt": 1.4498886527739465,
+      "mollenkopfFeldt": 1.6790390093288674,
+      "score": 18,
+      "thorndike": 1.8439088914585775
+    },
+    {
+      "anova": 1.6596823354321317,
+      "counts": 1,
+      "feldt": 1.6292807966005427,
+      "irt": 1.4625031083625832,
+      "mollenkopfFeldt": 1.7636389200482503,
+      "score": 19,
+      "thorndike": 1.8439088914585775
+    },
+    {
+      "anova": 1.6596823354321317,
+      "counts": 0,
+      "feldt": 1.6292807966005427,
+      "irt": 1.4721124243726074,
+      "mollenkopfFeldt": 1.8713837713090566,
+      "score": 20,
+      "thorndike": 1.8439088914585775
+    },
+    {
+      "anova": 1.6596823354321317,
+      "counts": 0,
+      "feldt": 1.6292807966005427,
+      "irt": 1.4008880851586007,
+      "mollenkopfFeldt": 2.0026599769804165,
+      "score": 21,
+      "thorndike": 1.8439088914585775
+    },
+    {
+      "anova": 1.6596823354321317,
+      "counts": 1,
+      "feldt": 1.6292807966005427,
+      "irt": 1.2284205616499964,
+      "mollenkopfFeldt": 2.156998280683399,
+      "score": 22,
+      "thorndike": 1.8439088914585775
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": " The unconditional SEM value equals 1.502. The sum scores are computed from the item values as they are coded (observed values from 1 to 5)."
+    }
+  ],
+  "name": "semMainContainer_coefficientTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "score",
+        "title": "Sum Score",
+        "type": "string"
+      },
+      {
+        "name": "counts",
+        "title": "Counts",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "thorndike",
+        "title": "Thorndike",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "feldt",
+        "title": "Feldt",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mollenkopfFeldt",
+        "title": "Mollenkopf-Feldt",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "anova",
+        "title": "ANOVA",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "irt",
+        "title": "IRT-GRM",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Standard Error of Measurement"
+}

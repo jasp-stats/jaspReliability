@@ -24,44 +24,13 @@ results <- runAnalysis("reliabilityUnidimensionalFrequentist", testthat::test_pa
 
 
 test_that("Frequentist Individual Item Reliability Statistics table results match", {
-  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.590410772412584, 0.601267685347127, 0.499746429932828, 2.47877140395024,
-                                      0.781401765957935, 0.722847443345244, 0.729317086131165, 0.649992231778526,
-                                      2.67948717948718, 0.904441992620488, 0.855284114277903, 0.857366486915203,
-                                      0.762266302693691, 2.88020295502412, 1.07383333365897, "asrm_1",
-                                      0.607066121073447, 0.611182594693247, 0.475168884559224, 2.40584963440731,
-                                      0.715913141676863, 0.731880726916123, 0.734730750315596, 0.630980009291163,
-                                      2.58974358974359, 0.828641470508619, 0.856695332758799, 0.858278905937945,
-                                      0.748422870116717, 2.77363754507987, 0.983836265835256, "asrm_2",
-                                      0.697511924639158, 0.705239284978459, 0.233284698172959, 1.74991096107246,
-                                      0.773970709653438, 0.793001084660615, 0.797208661700744, 0.433320479366847,
-                                      1.94871794871795, 0.895840835489655, 0.888490244682072, 0.889178038423029,
-                                      0.598171292118922, 2.14752493636344, 1.06362128102266, "asrm_3",
-                                      0.644062273806467, 0.663149641165271, 0.336262234815853, 2.27675483504211,
-                                      0.719376699106489, 0.765425655300394, 0.77443685066795, 0.519890282401405,
-                                      2.46153846153846, 0.832650402814226, 0.886789036794321, 0.885724060170629,
-                                      0.665435729129832, 2.64632208803482, 0.988596023981458, "asrm_4",
-                                      0.591511112232894, 0.611205509225008, 0.46192077618739, 2.64223013295526,
-                                      0.843801741639071, 0.73282849740501, 0.742662751599646, 0.620653571262307,
-                                      2.85897435897436, 0.97666752473882, 0.874145882577127, 0.874119993974284,
-                                      0.74086071394996, 3.07571858499345, 1.15958585793662, "asrm_5"
-                                 ))
+  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]]
+  jaspTools::expect_snapshot_table(table, "frequentist-individual-item-reliability-statistics")
 })
 
 test_that("Frequentist Scale Reliability Statistics table results match", {
-  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Cronbach's <unicode>", 0.789985434486178, 0.707653368279996,
-                                      0.0500543421354605, 0.87231750069236, "Guttman's <unicode>2",
-                                      0.796033564448564, 0.716973502479691, 0.0480651048053441, 0.875093626417437,
-                                      "Split-half coefficient", 0.739928102144539, 0.636855845069223,
-                                      0.0626634828695049, 0.843000359219856, "Average interitem correlation",
-                                      0.430268419211834, 0.312408516675761, 0.0716537329552609, 0.548128321747907,
-                                      "Mean", 12.5384615384615, 11.9279578200137,
-                                      0.371159906537889, 13.1489652569094, "Variance", 10.7452547452547,
-                                      8.401175763325, 1.73175460560579, 14.3179701120402, "SD", 3.27799553771123,
-                                      2.8984781805846, 0.273114903855726, 3.78390936889881))
+  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]]
+  jaspTools::expect_snapshot_table(table, "frequentist-scale-reliability-statistics")
 })
 
 # special options test
@@ -139,19 +108,8 @@ test_that("Frequentist Individual Item Reliability Statistics table results matc
 })
 
 test_that("Frequentist Scale Reliability Statistics table results match", {
-  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Coefficient <unicode>", 0.0471510241880039, 0.00702485789714753,
-                                      0.0281148884501927, 0.115136402927551, "Coefficient <unicode>",
-                                      0.0338270034216142, -0.0094111158069592, 0.0232798957064179,
-                                      0.0786531222994487, "Guttman's <unicode>2", 0.0392336793613145,
-                                      0.0047666061688859, 0.0220147009193286, 0.0878218264568904,
-                                      "Average interitem correlation", 0.184127369413486, 0.0939902180995728,
-                                      0.0503714335248153, 0.286242462411683, "Mean", 4.04721938530714,
-                                      2.6153706800731, 0.730548477690554, 5.47906809054119, "Variance",
-                                      37.359075477919, 27.4650876381331, 6.36043139673752, 53.7886541330553,
-                                      "SD", 6.11220708729007, 5.24071442058553, 0.467596023364248,
-                                      7.33407486552021))
+  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]]
+  jaspTools::expect_snapshot_table(table, "frequentist-scale-reliability-statistics-2")
 })
 
 
@@ -173,12 +131,8 @@ results <- runAnalysis("reliabilityUnidimensionalFrequentist", testthat::test_pa
                        makeTests = F)
 
 test_that("Fit Measures of Single Factor Model Fit table results match", {
-  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_fitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Chi-Square", 12.788508304247, "df", 5, "p.value", 0.0254433712709828,
-                                      "RMSEA", 0.15724319758923, "Lower 90% CI RMSEA", 0.0507316506074521,
-                                      "Upper 90% CI RMSEA", 0.266560548199575, "SRMR", 0.0708026289801857
-                                 ))
+  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_fitTable"]]
+  jaspTools::expect_snapshot_table(table, "fit-measures-of-single-factor-model-fit")
 })
 
 test_that("Frequentist Scale Reliability Statistics table results match", {
@@ -197,11 +151,8 @@ test_that("Frequentist Scale Reliability Statistics table results match", {
 })
 
 test_that("Standardized Loadings of the Single-Factor Model table results match", {
-  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_loadTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.844967739355576, "asrm_1", 0.754980853055071, "asrm_2", 0.443805410137925,
-                                      "asrm_3", 0.551535460946667, "asrm_4", 0.654599358675392, "asrm_5"
-                                 ))
+  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_loadTable"]]
+  jaspTools::expect_snapshot_table(table, "standardized-loadings-of-the-single-factor-model")
 })
 
 
@@ -227,28 +178,13 @@ results <- runAnalysis("reliabilityUnidimensionalFrequentist", testthat::test_pa
                        makeTests = F)
 
 test_that("Frequentist Individual Item Reliability Statistics table results match", {
-  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.512767157451441, 0.395912376152677, 0.416710118574818, 0.642387810117694,
-                                      0.609462461310165, 0.617228009973447, 0.772008462783947, 0.823012546467653,
-                                      0.817745901372076, "asrm_1", 0.501955170018076, 0.438382254987982,
-                                      0.439733875765864, 0.640141520920559, 0.639830176986499, 0.639938573049249,
-                                      0.778327871823042, 0.841278098985017, 0.840143270332634, "asrm_2",
-                                      0.688686832630021, 0.629654786651993, 0.645198187231801, 0.769749240010078,
-                                      0.751857116024424, 0.759115178994372, 0.850811647390136, 0.874059445396854,
-                                      0.873032170756944, "asrm_3", "", 0.457779216045379, 0.514928488572061,
-                                      "", 0.682331846089402, 0.704706497328503, "", 0.906884476133425,
-                                      0.894484506084945, "asrm_4"))
+  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]]
+  jaspTools::expect_snapshot_table(table, "frequentist-individual-item-reliability-statistics-2")
 })
 
 test_that("Frequentist Scale Reliability Statistics table results match", {
-  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Coefficient <unicode>", 0.743458875550109, 0.672822439743217,
-                                      0.0464758999280928, 0.814095311357002, "Coefficient <unicode>",
-                                      0.734183438809739, 0.618202085150078, 0.0705116563317664, 0.850164792469401,
-                                      "Guttman's <unicode>2", 0.744181125723515, 0.636954210756928,
-                                      0.0651893355187589, 0.851408040690102))
+  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]]
+  jaspTools::expect_snapshot_table(table, "frequentist-scale-reliability-statistics-3")
 })
 
 
@@ -266,19 +202,13 @@ set.seed(1)
 results <- runAnalysis("reliabilityUnidimensionalFrequentist", "test.csv", options, makeTests = F)
 
 test_that("Frequentist Individual Item Reliability Statistics table results match", {
-  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.711442852097357, 0.79299280264282, 0.874542753188283, "contNormal",
-                                      -0.307281370858232, 0.0618194975467093, 0.430920365951651, "contcor1",
-                                      -0.00732988641121907, 0.277152727398941, 0.561635341209102,
-                                      "contcor2"))
+  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]]
+  jaspTools::expect_snapshot_table(table, "frequentist-individual-item-reliability-statistics-3")
 })
 
 test_that("Frequentist Scale Reliability Statistics table results match", {
-  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Guttman's <unicode>2", 0.60068713700511, 0.483142517715655, 0.0599728465505652,
-                                      0.718231756294564))
+  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]]
+  jaspTools::expect_snapshot_table(table, "frequentist-scale-reliability-statistics-4")
 })
 
 # the analytic SEs use g' VC g without forming the J^2 x J^2 matrix VC; compare with the explicit matrix
@@ -324,13 +254,8 @@ test_that("Analysis does not crash when omega CFA fit fails alongside other coef
 })
 
 test_that("Frequentist Scale Reliability Statistics table shows NA omega row instead of crashing", {
-  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("McDonald's <unicode>", "", "", "", "",
-                                      "Cronbach's <unicode>", -0.00457894213966403, -1.17517541836121,
-                                      0.597254074796816, 1.16601753408189,
-                                      "Average interitem correlation", -0.00992751206887806,
-                                      -0.400238736783369, 0.199142039238076, 0.380383712645613))
+  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]]
+  jaspTools::expect_snapshot_table(table, "frequentist-scale-reliability-statistics-table-na-omega-row-instead-of-crashing")
 })
 
 # a missing item must never count as 0 in a sum score, and item CIs use each item's own n

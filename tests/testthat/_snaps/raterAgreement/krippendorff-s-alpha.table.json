@@ -1,0 +1,60 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "CIL": 0.017840457802547803,
+      "CIU": 0.12199324706009389,
+      "SE": 0.027033368603832812,
+      "kAlpha": 0.07625614589604657,
+      "method": "Nominal"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "200 subjects/items and 5 raters/measurements."
+    }
+  ],
+  "name": "krippendorffsAlpha",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "method",
+        "title": "Method",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "kAlpha",
+        "title": "Krippendorff's alpha",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SE",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "CIL",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "CIU",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Krippendorff's alpha"
+}

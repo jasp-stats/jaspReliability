@@ -1,0 +1,60 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "CIL": -0.21326674013505034,
+      "CIU": -0.19732260665590895,
+      "SE": 0.0032166733779595003,
+      "kAlpha": -0.1990790483499616,
+      "method": "Nominal"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "100 subjects/items and 3 raters/measurements. Based on pairwise complete cases."
+    }
+  ],
+  "name": "krippendorffsAlpha",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "method",
+        "title": "Method",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "kAlpha",
+        "title": "Krippendorff's alpha",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SE",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "CIL",
+        "overTitle": "99% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "CIU",
+        "overTitle": "99% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Krippendorff's alpha"
+}

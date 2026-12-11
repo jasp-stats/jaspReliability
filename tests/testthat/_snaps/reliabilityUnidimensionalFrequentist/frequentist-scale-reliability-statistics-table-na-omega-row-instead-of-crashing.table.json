@@ -1,0 +1,74 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coefficient": "McDonald's ω",
+      "estimate": "",
+      "lower": "",
+      "se": "",
+      "upper": ""
+    },
+    {
+      "coefficient": "Cronbach's α",
+      "estimate": -0.004578942139664033,
+      "lower": -1.1751754183612135,
+      "se": 0.5972540747968154,
+      "upper": 1.1660175340818855
+    },
+    {
+      "coefficient": "Average interitem correlation",
+      "estimate": -0.00992751206887795,
+      "lower": -0.40023873678336896,
+      "se": 0.19914203923807594,
+      "upper": 0.3803837126456131
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The following item correlated negatively with the scale: V3. Variables V1 and V2 correlated perfectly.  Omega calculation with CFA failed.\n                                                    Try changing to PFA in 'Advanced Options'. "
+    }
+  ],
+  "name": "stateContainer_scaleTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coefficient",
+        "title": "Coefficient",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Frequentist Scale Reliability Statistics"
+}

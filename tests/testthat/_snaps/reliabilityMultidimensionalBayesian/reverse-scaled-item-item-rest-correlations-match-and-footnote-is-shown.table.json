@@ -1,0 +1,81 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "item": "Question_01",
+      "itemRestCorrelation": 0.44901091383834557
+    },
+    {
+      "item": "Question_02",
+      "itemRestCorrelation": 0.04908846589928697
+    },
+    {
+      "item": "Question_03",
+      "itemRestCorrelation": -0.4698823203423453
+    },
+    {
+      "item": "Question_04",
+      "itemRestCorrelation": 0.49723956060510766
+    },
+    {
+      "item": "Question_05",
+      "itemRestCorrelation": 0.45066811176247296
+    },
+    {
+      "item": "Question_06",
+      "itemRestCorrelation": 0.44244020757040237
+    },
+    {
+      "item": "Question_07",
+      "itemRestCorrelation": 0.5210757443788924
+    },
+    {
+      "item": "Question_08",
+      "itemRestCorrelation": 0.465121574342949
+    },
+    {
+      "item": "Question_09",
+      "itemRestCorrelation": -0.16702602524339774
+    },
+    {
+      "item": "Question_10",
+      "itemRestCorrelation": 0.33909227201249104
+    },
+    {
+      "item": "Question_11",
+      "itemRestCorrelation": 0.5189486330309816
+    },
+    {
+      "item": "Question_12",
+      "itemRestCorrelation": 0.45621194819007777
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The following item was reverse scaled: Question_02. "
+    }
+  ],
+  "name": "stateContainer_itemTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "item",
+        "title": "Item",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "itemRestCorrelation",
+        "title": "Item-rest correlation",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayesian Individual Item Reliability Statistics"
+}

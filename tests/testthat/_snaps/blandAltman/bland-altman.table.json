@@ -1,0 +1,55 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "agree": 1.6192436131217671,
+      "lowerBound": 1.3323118191925472,
+      "names": "Mean difference + 1.96 SD",
+      "upperBound": 1.906175407050987
+    },
+    {
+      "agree": -0.017139397969999994,
+      "lowerBound": -0.18279954643409738,
+      "names": "Mean difference",
+      "upperBound": 0.14852075049409738
+    },
+    {
+      "agree": -1.6535224090617673,
+      "lowerBound": -1.9404542029909873,
+      "names": "Mean difference - 1.96 SD",
+      "upperBound": -1.3665906151325473
+    }
+  ],
+  "footnotes": [],
+  "name": "tabBlandAltman_contcor1 - contcor2",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "names",
+        "title": "Bias & Limits",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "agree",
+        "title": "Point Value",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerBound",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperBound",
+        "title": "Upper 95% CI",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "contcor1 - contcor2"
+}

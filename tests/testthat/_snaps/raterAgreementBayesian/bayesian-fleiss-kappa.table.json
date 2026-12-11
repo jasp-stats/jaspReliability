@@ -1,0 +1,87 @@
+{
+  "casesAcrossColumns": false,
+  "citation": [
+    "Calle-Alonso, F., & Pérez Sánchez, C. J. (2015). A Monte Carlo-based Bayesian approach for measuring agreement in a qualitative scale. Applied Psychological Measurement, 39(3), 189-207. DOI: 10.1177/0146621614554080",
+    "Pfadt, J. M., Bartoš, F., Godmann, H. R., et al. (2026). A methodological metamorphosis: The rapid rise of Bayesian inference and open science practices in psychology. PsyArXiv. DOI: 10.31234/osf.io/ck3js_v2"
+  ],
+  "data": [
+    {
+      "expected": 0.5022470785910491,
+      "lower": 0.08477262000410912,
+      "mean": 0.2171129159193411,
+      "observed": 0.6103140990765755,
+      "ratings": "V1 - V2",
+      "upper": 0.35067956211873846
+    },
+    {
+      "expected": 0.5997059934461886,
+      "lower": -0.1431443018529817,
+      "mean": -0.011904994892566967,
+      "observed": 0.594926522649455,
+      "ratings": "V1 - V3",
+      "upper": 0.13514904944170097
+    },
+    {
+      "expected": 0.5639383710067037,
+      "lower": -0.2373673379591902,
+      "mean": -0.11178938261853927,
+      "observed": 0.515139967514635,
+      "ratings": "V2 - V3",
+      "upper": 0.023679609250932987
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "200 subjects/items and 3 raters/measurements. Dirichlet prior with concentration 0.001 on each cell of a pair's agreement table; 5000 posterior samples. Credible intervals are highest posterior density intervals. Chance agreement uses the category proportions pooled over both raters; for two raters this equals Fleiss' kappa and Scott's pi."
+    }
+  ],
+  "name": "fleissKappa",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "ratings",
+        "title": "Ratings",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Posterior mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% Credible Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% Credible Interval",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "observed",
+        "title": "Observed agreement",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "expected",
+        "title": "Chance agreement",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fleiss' kappa"
+}

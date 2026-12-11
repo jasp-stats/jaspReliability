@@ -1,0 +1,34 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coefficient": "McDonald's ωₜ",
+      "posterior": 1
+    },
+    {
+      "coefficient": "McDonald's ωₕ",
+      "posterior": 1
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_probabilityTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coefficient",
+        "title": "Coefficient",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "posterior",
+        "overTitle": "Probability",
+        "title": "Posterior",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Probability that Reliability Coefficient is Larger than 0.70 and Smaller than 0.90"
+}

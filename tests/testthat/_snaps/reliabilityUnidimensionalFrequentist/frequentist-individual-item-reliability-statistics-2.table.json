@@ -1,0 +1,138 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lower1": 0.51276715785828,
+      "lower2": 0.39591237615267694,
+      "lower3": 0.4167101185748178,
+      "pointEstimate1": 0.6423878101176936,
+      "pointEstimate2": 0.6094624613101647,
+      "pointEstimate3": 0.617228009973447,
+      "upper1": 0.7720084623771073,
+      "upper2": 0.8230125464676524,
+      "upper3": 0.817745901372076,
+      "variable": "asrm_1"
+    },
+    {
+      "lower1": 0.5019551720382898,
+      "lower2": 0.4383822549879819,
+      "lower3": 0.4397338757658641,
+      "pointEstimate1": 0.6401415209205591,
+      "pointEstimate2": 0.6398301769864991,
+      "pointEstimate3": 0.639938573049249,
+      "upper1": 0.7783278698028284,
+      "upper2": 0.8412780989850164,
+      "upper3": 0.8401432703326338,
+      "variable": "asrm_2"
+    },
+    {
+      "lower1": 0.6886868347323123,
+      "lower2": 0.6296547866519934,
+      "lower3": 0.645198187231801,
+      "pointEstimate1": 0.7697492400100786,
+      "pointEstimate2": 0.7518571160244232,
+      "pointEstimate3": 0.7591151789943721,
+      "upper1": 0.8508116452878449,
+      "upper2": 0.874059445396853,
+      "upper3": 0.8730321707569432,
+      "variable": "asrm_3"
+    },
+    {
+      "lower1": "",
+      "lower2": 0.45777921604538,
+      "lower3": 0.5149284885720616,
+      "pointEstimate1": "",
+      "pointEstimate2": 0.6823318460894027,
+      "pointEstimate3": 0.7047064973285033,
+      "upper1": "",
+      "upper2": 0.9068844761334254,
+      "upper3": 0.894484506084945,
+      "variable": "asrm_4"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": " Omega item dropped statistics with CFA failed."
+    }
+  ],
+  "name": "stateContainer_itemTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "Item",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pointEstimate1",
+        "overTitle": "McDonald's ω           (if item dropped)",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower1",
+        "overTitle": "McDonald's ω           (if item dropped)",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper1",
+        "overTitle": "McDonald's ω           (if item dropped)",
+        "title": "Upper 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pointEstimate2",
+        "overTitle": "Cronbach's α           (if item dropped)",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower2",
+        "overTitle": "Cronbach's α           (if item dropped)",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper2",
+        "overTitle": "Cronbach's α           (if item dropped)",
+        "title": "Upper 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pointEstimate3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Upper 95% CI",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Frequentist Individual Item Reliability Statistics"
+}

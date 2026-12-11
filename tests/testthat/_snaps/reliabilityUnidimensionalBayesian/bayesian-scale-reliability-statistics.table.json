@@ -1,0 +1,130 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coefficient": "McDonald's ω",
+      "ess": 261.9057191436963,
+      "estimate": 0.033537871939544134,
+      "lower": 4.885881610691338e-07,
+      "rHat": 1.0311026796523806,
+      "upper": 0.10724768285159826
+    },
+    {
+      "coefficient": "Cronbach's α",
+      "ess": 278.7178533390239,
+      "estimate": 0.03799930152426835,
+      "lower": -0.024759328403074765,
+      "rHat": 1.0251292720958067,
+      "upper": 0.09255177394867226
+    },
+    {
+      "coefficient": "Guttman's λ2",
+      "ess": 271.56623078265386,
+      "estimate": 0.05096320831856192,
+      "lower": 0.0021140024458684574,
+      "rHat": 1.04150159018568,
+      "upper": 0.10978905257405817
+    },
+    {
+      "coefficient": "Split-half coefficient",
+      "ess": 230.77501804814077,
+      "estimate": 0.03474063901456497,
+      "lower": -0.02856300914279273,
+      "rHat": 1.0148347050498512,
+      "upper": 0.1032849312844032
+    },
+    {
+      "coefficient": "Average interitem correlation",
+      "ess": 414.53614532994254,
+      "estimate": 0.1422324955142726,
+      "lower": 0.06121101915165039,
+      "rHat": 1.0162537483443692,
+      "upper": 0.22161855130226712
+    },
+    {
+      "coefficient": "Mean",
+      "ess": "",
+      "estimate": 3.8463469368171435,
+      "lower": "",
+      "rHat": "",
+      "upper": ""
+    },
+    {
+      "coefficient": "Variance",
+      "ess": "",
+      "estimate": 24.19986808048502,
+      "lower": "",
+      "rHat": "",
+      "upper": ""
+    },
+    {
+      "coefficient": "SD",
+      "ess": "",
+      "estimate": 4.9193361422538535,
+      "lower": "",
+      "rHat": "",
+      "upper": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": " Of the observations, pairwise complete cases were used. "
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Scale scores and rest scores are only computed for the 70 of 100 observations without missing values."
+    }
+  ],
+  "name": "stateContainer_scaleTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coefficient",
+        "title": "Coefficient",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Posterior mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rHat",
+        "title": "R-hat",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ess",
+        "title": "ESS",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayesian Scale Reliability Statistics"
+}

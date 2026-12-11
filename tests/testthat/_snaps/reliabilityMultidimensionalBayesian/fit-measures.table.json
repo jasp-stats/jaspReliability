@@ -1,0 +1,69 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "estimate": "Point estimate",
+      "lr": 4504.3361573775765,
+      "rmsea": 0.0880578185559872,
+      "srmr": 0.06288971010842115
+    },
+    {
+      "estimate": "90% CI lower bound",
+      "lr": "",
+      "rmsea": 0.08771904583710424,
+      "srmr": 0.06384242609270693
+    },
+    {
+      "estimate": "90% CI upper bound",
+      "lr": "",
+      "rmsea": 0.08843963514361142,
+      "srmr": 0.06823711032906016
+    },
+    {
+      "estimate": "Relative to cutoff",
+      "lr": "",
+      "rmsea": 0,
+      "srmr": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "'Relative to cutoff' denotes the posterior probability that the B-RMSEA is smaller than the cutoff of 0.08."
+    }
+  ],
+  "name": "stateContainer_fitTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lr",
+        "title": "B-LR",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "srmr",
+        "title": "B-SRMR",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rmsea",
+        "title": "B-RMSEA",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fit Measures of the Factor Model"
+}

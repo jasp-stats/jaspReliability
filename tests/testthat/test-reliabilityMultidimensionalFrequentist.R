@@ -31,13 +31,8 @@ test_that("Analysis completes without errors", {
 })
 
 test_that("Frequentist Scale Reliability Statistics table results match", {
-  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("McDonald's <unicode><unicode>", 0.864287332085935, 0.845989830348801,
-         0.88258483382307, "McDonald's <unicode><unicode>", 0.644139461755755,
-         0.594619887192351, 0.693659036319159, "Average interitem correlation",
-         0.18468108489681, "", "", "Mean", 39.9367945823928, "", "",
-         "SD", 7.74337116131412, "", ""))
+  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]]
+  jaspTools::expect_snapshot_table(table, "frequentist-scale-reliability-statistics")
 })
 
 test_that("Item table reports omega if dropped and item-rest correlations", {
