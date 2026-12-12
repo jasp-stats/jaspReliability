@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspReliability 0.19.2\n"
-"POT-Creation-Date: 2026-11-07 03:27\n"
+"POT-Creation-Date: 2026-12-12 03:34\n"
 "PO-Revision-Date: 2025-12-31 12:02+0000\n"
 "Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/jasp/"
@@ -815,6 +815,13 @@ msgid "%1$s%2$s"
 msgstr "%1$s%2$s"
 
 msgid ""
+"The parametric bootstrap draws from a normal distribution with the "
+"covariance matrix of the items, but the pairwise covariance matrix of these "
+"data is not positive definite. Choose the non-parametric bootstrap, or "
+"'Delete listwise' under 'Missing Values'."
+msgstr ""
+
+msgid ""
 "Omega calculation with CFA failed.\n"
 "                                                    Try changing to PFA in "
 "'Advanced Options'."
@@ -865,8 +872,21 @@ msgstr ""
 msgid "Omega item dropped statistics with CFA failed."
 msgstr "ஒமேகா உருப்படி CFA உடன் புள்ளிவிவரங்களை கைவிட்டது."
 
-msgid "Omega item dropped statistics with PFA failed."
-msgstr "ஒமேகா உருப்படி பி.எஃப்.ஏ உடன் புள்ளிவிவரங்களை கைவிட்டது."
+msgid "Omega with PFA could not be estimated after dropping some items."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Analytic confidence intervals are unavailable for omega with PFA when an "
+"item is dropped. Select 'Bootstrapped interval' in Advanced Options."
+msgstr ""
+"பி.எஃப்.ஏ உடன் பெறப்பட்ட குணக ஒமேகாவிற்கு பகுப்பாய்வு நம்பிக்கை இடைவெளி கிடைக்கவில்லை. "
+"மேம்பட்ட விருப்பங்களில் 'தொடக்கவார்' ஆக மாற்றவும்."
+
+msgid ""
+"Bootstrap confidence intervals for omega with PFA could not be calculated "
+"after dropping some items."
+msgstr ""
 
 msgid ""
 "The analytic confidence interval not available for coefficient alpha/lambda2 "
@@ -884,6 +904,13 @@ msgstr ""
 
 msgid "Std. Error"
 msgstr "நிலை. பிழை"
+
+msgid "Reverse scoring used the fixed range %1$s to %2$s."
+msgstr ""
+
+msgid ""
+"Reverse scoring used each reverse-scored item's observed minimum and maximum."
+msgstr ""
 
 msgid ""
 "Item-level reliability: for each item, the scale reliability coefficient if "
@@ -905,6 +932,16 @@ msgid ""
 msgstr "ஒற்றை காரணி மாதிரியின் தரப்படுத்தப்பட்ட ஏற்றுதல்"
 
 msgid ""
+"Scale scores and rest scores need at least %1$i observations without missing "
+"values, but only %2$i of %3$i are complete."
+msgstr ""
+
+msgid ""
+"Scale scores and rest scores are only computed for the %1$i of %2$i "
+"observations without missing values."
+msgstr ""
+
+msgid ""
 "Too few MCMC samples will remain after the removal of the burnin samples and "
 "thinning,\n"
 "                     please increase No.samples."
@@ -916,8 +953,22 @@ msgstr ""
 msgid "%1$sVariables %2$s and %3$s correlated perfectly."
 msgstr "%1$sமாறிகள் %2$s மற்றும் %3$s சரியாகத் தொடர்புடையது."
 
+#, fuzzy
+msgid ""
+"The following items have values outside the fixed reverse-scoring range: "
+"%1$s."
+msgstr "பின்வரும் உருப்படி தலைகீழ் அளவிடப்பட்டது: %s. "
+
 msgid "Please enter at least 2 variables to do an analysis."
 msgstr "பகுப்பாய்வு செய்ய குறைந்தது 2 மாறிகள் உள்ளிடவும்."
+
+msgid ""
+"Split-half requires at least %1$i complete observations for the items in the "
+"split."
+msgstr ""
+
+msgid "Split-half could not be estimated from the two half scores."
+msgstr ""
 
 msgid ""
 "The following variables have labels that are not numbers: %1$s. The items "
@@ -1061,6 +1112,9 @@ msgid "The following item was reverse scaled: %s. "
 msgid_plural "The following items were reverse scaled: %s. "
 msgstr[0] "பின்வரும் உருப்படி தலைகீழ் அளவிடப்பட்டது: %s. "
 msgstr[1] "பின்வரும் உருப்படிகள் தலைகீழ் அளவிடப்பட்டன: %s. "
+
+#~ msgid "Omega item dropped statistics with PFA failed."
+#~ msgstr "ஒமேகா உருப்படி பி.எஃப்.ஏ உடன் புள்ளிவிவரங்களை கைவிட்டது."
 
 #~ msgid ""
 #~ "The standard error of the average interitem correlation is not available."

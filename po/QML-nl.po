@@ -2037,14 +2037,6 @@ msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Split-half coefficient"
 msgstr "Splitsingscoëfficiënt"
 
-msgctxt "ReliabilityUnidimensionalFrequentist|"
-msgid ""
-"Splits items into two halves (odd/even by default). Unstandardized: Flanagan-"
-"Rulon coefficient; Standardized: Spearman-Brown coefficient."
-msgstr ""
-"Splits items in twee helften (standaard oneven/even). Ongestandaardiseerd: "
-"Flanagan-Rulon-coëfficiënt; gestandaardiseerd: Spearman-Brown-coëfficiënt."
-
 #, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Average interitem correlation"
@@ -2971,3 +2963,44 @@ msgstr ""
 "vaak) betekenen. Voor de ADD-schaal duidt een hogere somscore op meer ADD-"
 "symptomen. Het bestand toont het gebruik van de score-gerelateerde "
 "standaardfout van de meting."
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid ""
+"Splits items into odd and even halves. The estimate and confidence interval "
+"use respondents with scores on all items in the split. Unstandardized: "
+"Flanagan-Rulon coefficient; Standardized: Spearman-Brown coefficient."
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Reverse-scoring range"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid ""
+"Use a fixed range when the scale allows values that are absent from your "
+"data. The fixed range applies to all selected reverse-scored items."
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Observed range for each item"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Fixed range"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Minimum"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Lowest possible response value for the reverse-scored items."
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Maximum"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Highest possible response value for the reverse-scored items."
+msgstr ""

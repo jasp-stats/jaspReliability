@@ -1930,15 +1930,6 @@ msgid "Split-half coefficient"
 msgstr "Split-Half-Koeffizient"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
-msgid ""
-"Splits items into two halves (odd/even by default). Unstandardized: Flanagan-"
-"Rulon coefficient; Standardized: Spearman-Brown coefficient."
-msgstr ""
-"Teilt Items in zwei Hälften (standardmäßig ungerade/gerade). "
-"Unstandardisiert: Flanagan-Rulon-Koeffizient; Standardisiert: Spearman-Brown-"
-"Koeffizient."
-
-msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Average interitem correlation"
 msgstr "Mittlere inter-Item Korrelation"
 
@@ -2835,3 +2826,44 @@ msgstr ""
 "(sehr oft) bedeuten. Für die ADD-Skala weist eine höhere Summe der "
 "Punktzahlen auf mehr ADS-Symptome hin. Die Datei zeigt die Verwendung des "
 "Score-bezogenen Standardfehlers der Messung."
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid ""
+"Splits items into odd and even halves. The estimate and confidence interval "
+"use respondents with scores on all items in the split. Unstandardized: "
+"Flanagan-Rulon coefficient; Standardized: Spearman-Brown coefficient."
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Reverse-scoring range"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid ""
+"Use a fixed range when the scale allows values that are absent from your "
+"data. The fixed range applies to all selected reverse-scored items."
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Observed range for each item"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Fixed range"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Minimum"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Lowest possible response value for the reverse-scored items."
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Maximum"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Highest possible response value for the reverse-scored items."
+msgstr ""

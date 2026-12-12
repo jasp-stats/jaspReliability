@@ -1830,14 +1830,6 @@ msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Split-half coefficient"
 msgstr "分半系数"
 
-msgctxt "ReliabilityUnidimensionalFrequentist|"
-msgid ""
-"Splits items into two halves (odd/even by default). Unstandardized: Flanagan-"
-"Rulon coefficient; Standardized: Spearman-Brown coefficient."
-msgstr ""
-"将项目拆分为两半（默认按奇偶编号）。未标准化：Flanagan-Rulon 系数；标准化："
-"Spearman-Brown 系数。"
-
 #, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Average interitem correlation"
@@ -2700,3 +2692,44 @@ msgstr ""
 "0、1、2、3 、 4 表示特定症状行为的普遍性，范围从 0（从不）到 4（非常频繁）。"
 "对于 ADD 量表，总分越高，ADHD 症状越明显。该文件演示了分数相关标准测量误差的"
 "使用。"
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid ""
+"Splits items into odd and even halves. The estimate and confidence interval "
+"use respondents with scores on all items in the split. Unstandardized: "
+"Flanagan-Rulon coefficient; Standardized: Spearman-Brown coefficient."
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Reverse-scoring range"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid ""
+"Use a fixed range when the scale allows values that are absent from your "
+"data. The fixed range applies to all selected reverse-scored items."
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Observed range for each item"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Fixed range"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Minimum"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Lowest possible response value for the reverse-scored items."
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Maximum"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Highest possible response value for the reverse-scored items."
+msgstr ""
