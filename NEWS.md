@@ -28,6 +28,7 @@
 * Renamed unidimensional reliability analyses: `unidimensionalReliabilityFrequentist` -> `reliabilityUnidimensionalFrequentist`, `unidimensionalReliabilityBayesian` -> `reliabilityUnidimensionalBayesian` (upgrade mappings added).
 
 ## Fixed
+* Rater Agreement uses subject-level standard errors for Fleiss' kappa confidence intervals. Krippendorff's alpha uses the actual number of paired ratings in its finite-sample correction and excludes items with fewer than two ratings from the estimate, bootstrap, and subject count.
 * Intraclass Correlation excludes subjects with no ratings, uses a one-way model for ICC(1), and explains why a design with one rating per subject cannot estimate interrater reliability.
 * Classical Multidimensional Reliability now requires at least three items per bi-factor group and skips item-dropped refits that leave a group with two items. This prevents reporting omega from an unidentified model.
 * Frequentist unidimensional reliability now uses the same complete observations for split-half estimates and intervals, including when an item is dropped. When a split cannot be estimated, its interval is left blank.
