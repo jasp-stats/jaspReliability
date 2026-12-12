@@ -30,6 +30,7 @@
 ## Fixed
 * Intraclass Correlation excludes subjects with no ratings, uses a one-way model for ICC(1), and explains why a design with one rating per subject cannot estimate interrater reliability.
 * Classical Multidimensional Reliability now requires at least three items per bi-factor group and skips item-dropped refits that leave a group with two items. This prevents reporting omega from an unidentified model.
+* Bland–Altman Plots requires at least two complete measurement pairs, reports the paired sample size in the table, and keeps axis labels readable when measurements differ by a constant offset.
 * Frequentist unidimensional reliability now uses the same complete observations for split-half estimates and intervals, including when an item is dropped. When a split cannot be estimated, its interval is left blank.
 * Frequentist unidimensional reliability now explains that analytic intervals are unavailable for PFA omega if an item is dropped, even when the estimates are available.
 * Rater Agreement: Kendall's W with a single rater reports that at least 2 raters are needed, instead of a misleading error about contradictory category orders.

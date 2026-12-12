@@ -51,15 +51,13 @@ blandAltmanInternal <- function(jaspResults, dataset, options) {
       next
     }
 
-    subData <- data.frame(dataset[, pair])
-    errorMessage <- .baCheckErrors(subData, c(pair[[1]], pair[[2]]), obsAmount = "< 2")
-    if (!is.null(errorMessage)) {
-      blandAltmanPlots$setError(gettextf("Plotting not possible: %s", errorMessage))
+    prepared <- .blandAltmanPreparePair(dataset, pair)
+    if (!is.null(prepared[["error"]])) {
+      blandAltmanPlots$setError(prepared[["error"]])
       next
     }
 
-    subData <- na.omit(subData)
-    blandAltmanPlots$plotObject <- .createBlandAltmanPlot(subData, options)
+    blandAltmanPlots$plotObject <- .createBlandAltmanPlot(prepared[["data"]], options)
   }
 
   return()
@@ -72,12 +70,9 @@ blandAltmanInternal <- function(jaspResults, dataset, options) {
   values <- data.frame(m = ba[["means"]], d = ba[["diffs"]])
 
   # Bland-Altman Plot
-  yBreaks <- if (options[["ci"]]) {
-    jaspGraphs::getPrettyAxisBreaks(c(ba[["diffs"]], ba[["CiLines"]]))
-  } else {
-    jaspGraphs::getPrettyAxisBreaks(c(ba[["diffs"]], ba[["lines"]]))
-  }
-  xBreaks <- jaspGraphs::getPrettyAxisBreaks(ba[["means"]])
+  yLines <- if (options[["ci"]]) ba[["CiLines"]] else ba[["lines"]]
+  yBreaks <- .blandAltmanAxisBreaks(c(ba[["diffs"]], yLines))
+  xBreaks <- .blandAltmanAxisBreaks(ba[["means"]])
 
   p <- ggplot2::ggplot(values, ggplot2::aes(x = m, y = d)) +
     ggplot2::geom_hline(yintercept = ba[["lines"]], linetype = 2, size = 1) +
@@ -115,6 +110,17 @@ blandAltmanInternal <- function(jaspResults, dataset, options) {
     ggplot2::theme(plot.margin = ggplot2::margin(5))
 
   return(p)
+}
+
+.blandAltmanAxisBreaks <- function(values) {
+  axisRange <- range(values, finite = TRUE)
+  magnitude <- max(abs(axisRange))
+  # Give constant values room on the axis, even when subtraction leaves rounding noise.
+  if (is.finite(magnitude) && diff(axisRange) <= sqrt(.Machine$double.eps) * magnitude) {
+    padding <- if (magnitude == 0) 1 else 0.05 * magnitude
+    values <- axisRange + c(-padding, padding)
+  }
+  jaspGraphs::getPrettyAxisBreaks(values)
 }
 
 .blandAltmanTable <- function(jaspResults, dataset, options) {
@@ -172,14 +178,13 @@ blandAltmanInternal <- function(jaspResults, dataset, options) {
         next
       }
 
-      subData <- data.frame(dataset[, unlist(pair)])
-      errorMessage <- .baCheckErrors(subData, c(pair[[1]], pair[[2]]), obsAmount = "< 2")
-      if (!is.null(errorMessage)) {
-        tablesBlandAltman$addFootnote(gettextf("Calculations not possible: %s", errorMessage))
+      prepared <- .blandAltmanPreparePair(dataset, pair)
+      if (!is.null(prepared[["error"]])) {
+        tablesBlandAltman$addFootnote(prepared[["error"]])
         next
       }
 
-      subData <- na.omit(subData)
+      subData <- prepared[["data"]]
       ba <- .blandAltmanStats(dataset = subData, options = options)
 
       linesData <- data.frame(agree = c(ba[["lines"]][3], ba[["lines"]][2], ba[["lines"]][1]))
@@ -192,6 +197,7 @@ blandAltmanInternal <- function(jaspResults, dataset, options) {
       }
 
       tablesBlandAltman$setData(allData)
+      tablesBlandAltman$addFootnote(gettextf("The analysis used %1$i complete pairs of measurements.", nrow(subData)))
     }
   }
   return()
@@ -227,11 +233,15 @@ blandAltmanInternal <- function(jaspResults, dataset, options) {
   return(list(means = means, diffs = diffs, lines = lines, CiLines = CiLines))
 }
 
-.baCheckErrors <- function(dataset, vars, obsAmount) {
-  errors <- .hasErrors(dataset, all.target = vars, message = "short", type = c("infinity", "observations"), observations.amount = obsAmount)
-  if (!isFALSE(errors))
-    return(errors$message)
+.blandAltmanPreparePair <- function(dataset, pair) {
+  data <- stats::na.omit(dataset[, unlist(pair), drop = FALSE])
+  if (nrow(data) < 2L)
+    return(list(error = gettextf("At least two complete pairs of measurements are required. Found %1$i.", nrow(data))))
 
-  return(NULL)
+  errors <- jaspBase::.hasErrors(data, all.target = names(data), message = "short", type = "infinity")
+  if (!isFALSE(errors))
+    return(list(error = errors[["message"]]))
+
+  return(list(data = data))
 }
 
