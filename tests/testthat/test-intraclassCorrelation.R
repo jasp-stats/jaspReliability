@@ -121,3 +121,57 @@ test_that("ICC coefficients match the ones published in Shrout & Fleiss (1979)",
   expect_equal(sf_coefs, jasp_coefs, tolerance = .0051)
 })
 
+runICCTable <- function(ratings, type, averaged = FALSE) {
+  opts <- jaspTools::analysisOptions("intraclassCorrelation")
+  opts[["variables"]] <- names(ratings)
+  opts[["iccType"]] <- type
+  opts[["averagedRating"]] <- averaged
+  result <- jaspTools::runAnalysis("intraclassCorrelation", ratings, opts, view = FALSE)
+  result[["results"]][["table"]]
+}
+
+test_that("Unrated subjects do not alter the ICC or its interval", {
+  ratings <- as.data.frame(sf_data)
+  ratings[1, 4] <- NA_real_
+  unrated <- ratings[rep(NA_integer_, 3), ]
+
+  withoutUnrated <- runICCTable(ratings, "icc3")
+  withUnrated <- runICCTable(rbind(ratings, unrated), "icc3")
+  expect_equal(withUnrated[["data"]], withoutUnrated[["data"]])
+  expect_match(withUnrated[["footnotes"]][[1]][["text"]], "^6 subjects")
+})
+
+test_that("ICC(1) uses the within-subject ratings regardless of their columns", {
+  ratings <- as.data.frame(sf_data)
+  ratings[1, 4] <- NA_real_
+  ratings[2, 2] <- NA_real_
+  ratings[4, 3:4] <- NA_real_
+  rearranged <- ratings
+  rearranged[c(1, 3, 5), ] <- ratings[c(1, 3, 5), 4:1]
+
+  long <- data.frame(subject = factor(rep(seq_len(nrow(ratings)), ncol(ratings))),
+                     rating = unlist(ratings, use.names = FALSE))
+  anovaTable <- stats::anova(stats::aov(rating ~ subject, data = long))
+  observed <- rowSums(!is.na(ratings))
+  effective <- (sum(observed) - sum(observed^2) / sum(observed)) / (nrow(ratings) - 1L)
+  withinVariance <- anovaTable[["Mean Sq"]][2]
+  betweenVariance <- (anovaTable[["Mean Sq"]][1] - withinVariance) / effective
+
+  for (averaged in c(FALSE, TRUE)) {
+    original <- runICCTable(ratings, "icc1", averaged)
+    permuted <- runICCTable(rearranged, "icc1", averaged)
+    expect_equal(original[["data"]], permuted[["data"]])
+    expected <- betweenVariance / (betweenVariance + withinVariance / if (averaged) effective else 1)
+    expect_equal(original[["data"]][[1]][["ICC"]], expected)
+    expect_true(any(grepl("approximate", vapply(original[["footnotes"]], function(note) note[["text"]], ""))))
+  }
+})
+
+test_that("A single rating per subject yields a clear message", {
+  ratings <- data.frame(rater1 = c(5, 4, 8, NA, NA, NA), rater2 = c(NA, NA, NA, 3, 6, 9))
+  table <- runICCTable(ratings, "icc2")
+  expect_equal(table[["status"]], "error")
+  expect_match(table[["error"]][["errorMessage"]], "requires repeated ratings")
+  expect_length(table[["data"]], 0)
+})
+

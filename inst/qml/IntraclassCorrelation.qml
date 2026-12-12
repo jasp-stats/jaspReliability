@@ -43,7 +43,7 @@ Form
 		{
 			title: qsTr("Each subject is rated by...")
 			name: "iccType"
-			info:  qsTr("Determines the ICC model. ICC(1): each subject rated by a different random rater. ICC(2): all subjects rated by the same random sample of raters. ICC(3): all subjects rated by the same fixed raters. See Shrout & Fleiss (1979).")
+			info:  qsTr("ICC(1) uses a one-way model for subjects who may be rated by different randomly selected raters. ICC(2) is for the same random sample of raters across subjects. ICC(3) is for the same fixed raters. See Shrout & Fleiss (1979).")
 
 			RadioButton
 			{
@@ -72,7 +72,7 @@ Form
 			name:   	"averagedRating"
 			label:  	qsTr("Ratings are averaged")
 			checked: 	false
-			info:		qsTr("When ratings are averaged across raters, the k-rater version of the selected ICC is computed (e.g. ICC(2,k) instead of ICC(2,1)) per Shrout & Fleiss (1979). Averaging generally raises the reliability estimate.")
+			info:		qsTr("Reports the reliability of the average rating, such as ICC(2,k). For ICC(1) with unequal rating counts, k is the effective number of ratings per subject.")
 		}
 	}
 
