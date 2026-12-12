@@ -6,7 +6,7 @@ context("Library: Interrater Data from Shrout and Fleiss (1979)")
 test_that("intraclassCorrelation results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Interrater Data from Shrout and Fleiss (1979).jasp")
+  jaspFile <- libraryExamplePath("Interrater Data from Shrout and Fleiss (1979).jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

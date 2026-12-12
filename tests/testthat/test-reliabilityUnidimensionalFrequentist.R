@@ -359,8 +359,15 @@ test_that("No complete rows gives empty score statistics instead of an error", {
   optionsPm$intervalMethod   <- "bootstrapped"
   optionsPm$bootstrapType    <- "nonParametric"
   optionsPm$bootstrapSamples <- 100
+  optionsPm$scaleSplithalf <- TRUE
+  optionsPm$itemDeletedSplithalf <- TRUE
   resultsPm <- runAnalysis("reliabilityUnidimensionalFrequentist", plannedMissing, optionsPm, makeTests = FALSE)
   expect_identical(resultsPm[["status"]], "complete")
+  tables <- resultsPm$results$stateContainer$collection
+  splitRow <- Filter(function(row) row$coefficient == "Split-half coefficient", tables$stateContainer_scaleTable$data)[[1L]]
+  expect_identical(unname(unlist(splitRow[c("estimate", "lower", "upper")])), rep("", 3))
+  itemRows <- tables$stateContainer_itemTable$data
+  expect_true(all(vapply(itemRows, function(row) is.numeric(row$pointEstimate4) && is.numeric(row$lower4), logical(1))))
 
   # the pairwise covariance matrix of these data is not positive definite, so the parametric bootstrap
   # has nothing to draw from; this used to crash inside MASS::mvrnorm()
@@ -369,6 +376,61 @@ test_that("No complete rows gives empty score statistics instead of an error", {
   resultsPm <- runAnalysis("reliabilityUnidimensionalFrequentist", plannedMissing, optionsPm, makeTests = FALSE)
   expect_identical(resultsPm[["status"]], "validationError")
   expect_match(resultsPm[["results"]][["errorMessage"]], "not positive definite")
+})
+
+test_that("Split-half uses complete rows for its estimate and confidence interval", {
+  opts <- analysisOptions("reliabilityUnidimensionalFrequentist")
+  opts$variables <- names(missingAsZeroData)
+  opts$scaleOmega <- FALSE
+  opts$scaleSplithalf <- TRUE
+  opts$bootstrapSamples <- 100
+  opts$setSeed <- TRUE
+  complete <- missingAsZeroData[complete.cases(missingAsZeroData), ]
+  splitRow <- function(data, opts) {
+    result <- runAnalysis("reliabilityUnidimensionalFrequentist", data, opts, view = FALSE)
+    expect_identical(result$status, "complete")
+    result$results$stateContainer$collection$stateContainer_scaleTable$data[[1L]]
+  }
+  expect_equal(splitRow(missingAsZeroData, opts), splitRow(complete, opts))
+  opts$intervalMethod <- "bootstrapped"
+  for (method in c("nonParametric", "parametric")) {
+    opts$bootstrapType <- method
+    expect_equal(splitRow(missingAsZeroData, opts), splitRow(complete, opts))
+  }
+})
+
+test_that("Analytic PFA reports item-deleted omega estimates and explains the missing intervals", {
+  opts <- analysisOptions("reliabilityUnidimensionalFrequentist")
+  opts$variables <- c("Question_01", "Question_04", "Question_05", "Question_06", "Question_07", "Question_08", "Question_10")
+  opts$omegaEstimationMethod <- "pfa"
+  opts$itemDeletedOmega <- TRUE
+  result <- runAnalysis("reliabilityUnidimensionalFrequentist", testthat::test_path("Reliability.csv"), opts, view = FALSE)
+  expect_identical(result$status, "complete")
+  itemTable <- result$results$stateContainer$collection$stateContainer_itemTable
+  expect_true(all(vapply(itemTable$data, function(row) is.numeric(row$pointEstimate1) &&
+                           identical(row$lower1, "") && identical(row$upper1, ""), logical(1))))
+  expect_true(any(grepl("Analytic confidence intervals are unavailable", vapply(itemTable$footnotes, `[[`, "", "text"))))
+})
+
+test_that("Fixed reverse-scoring bounds use the scoring key when a category is unobserved", {
+  data <- data.frame(i1 = c(1, 3, 4, 2, 5, 3), i2 = c(2, 4, 4, 1, 5, 2), reverse = c(5, 3, 2, 5, 2, 4))
+  opts <- analysisOptions("reliabilityUnidimensionalFrequentist")
+  opts$variables <- names(data)
+  opts$scaleOmega <- FALSE
+  opts$scaleMean <- TRUE
+  opts$reverseScaledItems <- "reverse"
+  run <- function(opts) runAnalysis("reliabilityUnidimensionalFrequentist", data, opts, view = FALSE)
+  score <- function(result) result$results$stateContainer$collection$stateContainer_scaleTable$data[[1L]]$estimate
+  expected <- mean(data$i1 + data$i2 + 6 - data$reverse)
+  expect_equal(score(run(opts)), expected + 1)
+  opts$reverseScoreRange <- "fixed"
+  opts$reverseScoreMinimum <- 1
+  opts$reverseScoreMaximum <- 5
+  expect_equal(score(run(opts)), expected)
+  opts$reverseScoreMinimum <- 3
+  result <- run(opts)
+  expect_identical(result$status, "validationError")
+  expect_match(result$results$errorMessage, "outside the fixed reverse-scoring range.*reverse")
 })
 
 # at exactly 3 complete rows the scores are reported, but the Fisher-z interval of the item-rest

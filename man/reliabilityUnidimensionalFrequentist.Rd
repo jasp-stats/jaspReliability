@@ -31,6 +31,9 @@ reliabilityUnidimensionalFrequentist(
   plotHeight = 320,
   plotWidth = 480,
   reverseScaledItems = list(types = list(), value = list()),
+  reverseScoreMaximum = 5,
+  reverseScoreMinimum = 1,
+  reverseScoreRange = "observed",
   samplesSavingDisabled = FALSE,
   scaleAlpha = FALSE,
   scaleLambda2 = FALSE,
@@ -110,6 +113,16 @@ Defaults to \code{FALSE}.}
 \item{omegaFitMeasures, }{Chi-square test, RMSEA, SRMR and other fit indices for the single-factor model underlying omega.
 Defaults to \code{FALSE}.}
 
+\item{reverseScoreMaximum, }{Highest possible response value for the reverse-scored items.}
+
+\item{reverseScoreMinimum, }{Lowest possible response value for the reverse-scored items.}
+
+\item{reverseScoreRange, }{Use a fixed range when the scale allows values that are absent from your data. The fixed range applies to all selected reverse-scored items.
+\itemize{
+\item \code{"observed"}
+\item \code{"fixed"}
+}}
+
 \item{samplesSavingDisabled, }{When checked, bootstrap samples are not stored in the output file. This reduces file size but may slow down re-running the analysis, because samples are precomputed and cached for speed.
 Defaults to \code{FALSE}.}
 
@@ -122,7 +135,7 @@ Defaults to \code{FALSE}.}
 \item{scaleOmega, }{McDonald's omega for unidimensional data based on the single-factor model. The denominator uses model-implied total variance.
 Defaults to \code{TRUE}.}
 
-\item{scaleSplithalf, }{Splits items into two halves (odd/even by default). Unstandardized: Flanagan-Rulon coefficient; Standardized: Spearman-Brown coefficient.
+\item{scaleSplithalf, }{Splits items into odd and even halves. The estimate and confidence interval use respondents with scores on all items in the split. Unstandardized: Flanagan-Rulon coefficient; Standardized: Spearman-Brown coefficient.
 Defaults to \code{FALSE}.}
 
 \item{standardizedLoadings, }{Table of standardized loadings from the single-factor model.
