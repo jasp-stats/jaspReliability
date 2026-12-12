@@ -32,6 +32,82 @@ test_that("Krippendorff's alpha table results match", {
   jaspTools::expect_snapshot_table(table, "krippendorff-s-alpha")
 })
 
+test_that("Krippendorff's alpha and its bootstrap exclude subjects without rating pairs", {
+  complete <- data.frame(
+    r1 = c(1, 1, 1, 2, 2, 2),
+    r2 = c(1, 1, 2, 2, 2, 2),
+    r3 = c(1, 2, 1, 2, 2, 1)
+  )
+  padded <- rbind(complete, data.frame(r1 = c(1, NA), r2 = NA_real_, r3 = NA_real_))
+  options <- analysisOptions("raterAgreement")
+  options$variables <- names(complete)
+  options$dataStructure <- "ratersInColumns"
+  options$krippendorffsAlpha <- TRUE
+  options$ci <- TRUE
+  options$setSeed <- TRUE
+  options$seed <- 42
+  options$bootstrapSamples <- 200
+
+  fit <- jaspTools::runAnalysis("raterAgreement", complete, options, view = FALSE)
+  paddedFit <- jaspTools::runAnalysis("raterAgreement", padded, options, view = FALSE)
+  alpha <- fit[["results"]][["krippendorffsAlpha"]]
+  paddedAlpha <- paddedFit[["results"]][["krippendorffsAlpha"]]
+  # Six observed mismatches across 18 coincidences, with marginals of 8 and 10.
+  expect_equal(alpha[["data"]][[1]][["kAlpha"]], 1 - 6 * 17 / (2 * 8 * 10))
+  ci <- vapply(c("SE", "CIL", "CIU"), function(name) alpha[["data"]][[1]][[name]], numeric(1))
+  expect_true(all(is.finite(ci)))
+  expect_equal(paddedAlpha[["data"]], alpha[["data"]])
+  footnotes <- vapply(paddedAlpha[["footnotes"]], `[[`, "", "text")
+  expect_true(any(grepl("6 subjects/items.*fewer than two ratings were excluded", footnotes)))
+})
+
+test_that("Krippendorff's alpha explains why one jointly rated subject has no bootstrap interval", {
+  df <- data.frame(r1 = c("A", "B", "C", NA, NA), r2 = c("B", NA, NA, "A", "B"))
+  options <- analysisOptions("raterAgreement")
+  options$variables <- names(df)
+  options$dataStructure <- "ratersInColumns"
+  options$krippendorffsAlpha <- TRUE
+  options$ci <- TRUE
+  fit <- jaspTools::runAnalysis("raterAgreement", df, options, view = FALSE)
+
+  alpha <- fit[["results"]][["krippendorffsAlpha"]]
+  expect_equal(alpha[["data"]][[1]][["kAlpha"]], 0)
+  expect_false(any(c("SE", "CIL", "CIU") %in% names(alpha[["data"]][[1]])))
+  footnotes <- vapply(alpha[["footnotes"]], `[[`, "", "text")
+  expect_true(any(grepl("Bootstrap confidence intervals require at least two subjects/items", footnotes)))
+})
+
+test_that("Ordinal alpha only requires ordering for categories in the coincidences", {
+  pairable <- data.frame(r1 = c("low", "high", "high", "low"), r2 = c("low", "high", "low", "high"))
+  padded <- data.frame(
+    r1 = ordered(c(pairable$r1, "mild", NA), levels = c("low", "mild", "high")),
+    r2 = ordered(c(pairable$r2, NA, "moderate"), levels = c("low", "moderate", "high"))
+  )
+  transposed <- data.frame(
+    s1 = ordered(c("low", "low"), levels = c("low", "high")),
+    s2 = ordered(c("high", "high"), levels = c("low", "high")),
+    s3 = ordered(c("high", "low"), levels = c("low", "high")),
+    s4 = ordered(c("low", "high"), levels = c("low", "high")),
+    s5 = ordered(c("mild", NA), levels = c("low", "mild", "high")),
+    s6 = ordered(c(NA, "moderate"), levels = c("low", "moderate", "high"))
+  )
+  options <- analysisOptions("raterAgreement")
+  options$krippendorffsAlpha <- TRUE
+  options$krippendorffsAlphaMethod <- "ordinal"
+  options$ci <- FALSE
+  fit <- function(data, structure) {
+    options$variables <- names(data)
+    options$variables.types <- rep("ordinal", ncol(data))
+    options$dataStructure <- structure
+    result <- jaspTools::runAnalysis("raterAgreement", data, options, view = FALSE)
+    result[["results"]][["krippendorffsAlpha"]][["data"]]
+  }
+  expected <- fit(pairable, "ratersInColumns")
+  expect_equal(expected[[1]][["kAlpha"]], 0.125)
+  expect_equal(fit(padded, "ratersInColumns"), expected)
+  expect_equal(fit(transposed, "ratersInRows"), expected)
+})
+
 
 #### Cohen's weighted kappa and Fleiss' kappa and Krippendorf's alpha with different CI range(99%)####
 
@@ -179,7 +255,7 @@ test_that("Kendall's W and Krippendorff's alpha respect ordered factor levels", 
   options$krippendorffsAlphaMethod <- "ordinal"
   options$ci                       <- FALSE
   results <- runAnalysis("raterAgreement", df, options)
-  # reference: irr::kendall / irr::kripp.alpha on the level codes (1 = low, 2 = medium, 3 = high)
+  # References: irr::kendall and the normalized coincidence matrix on the level codes.
   jaspTools::expect_snapshot_table(results[["results"]][["kendallW"]], "kendall-s-w-and-krippendorff-s-alpha-respect-ordered-factor-levels-kendall-w")
   jaspTools::expect_snapshot_table(results[["results"]][["krippendorffsAlpha"]], "kendall-s-w-and-krippendorff-s-respect-ordered-factor-levels-krippendorffs-alpha")
 })
@@ -285,8 +361,7 @@ test_that("Fleiss' kappa drops categories that only occur in incomplete rows", {
   jaspTools::expect_snapshot_table(results[["results"]][["fleissKappa"]], "fleiss-kappa-drops-categories-that-only-occur-in-incomplete-rows")
 })
 
-# ==== Fleiss' kappa: zero kappa must yield the analytic SE, not NaN ====
-test_that("Fleiss' kappa SEs are exact for zero kappa", {
+test_that("Fleiss' kappa reports subject-level standard errors at zero kappa", {
   df <- data.frame(
     r1 = c("A", "A", "B", "B"),
     r2 = c("A", "B", "A", "B")
@@ -297,7 +372,7 @@ test_that("Fleiss' kappa SEs are exact for zero kappa", {
   options$fleissKappa   <- TRUE
   options$ci            <- TRUE
   results <- runAnalysis("raterAgreement", df, options)
-  # analytic SE = sqrt(2 / (ns * nr * (nr - 1))) = sqrt(2/8) = 0.5
+  # Balanced two-rater design: sd(c(1, -1, -1, 1)) / sqrt(4) = 1 / sqrt(3).
   jaspTools::expect_snapshot_table(results[["results"]][["fleissKappa"]], "fleiss-kappa-s-es-are-exact-for-zero-kappa")
 })
 
@@ -482,7 +557,7 @@ test_that("Krippendorff's alpha interval method parses numeric labels as scores"
   options$krippendorffsAlphaMethod <- "interval"
   options$ci                       <- FALSE
   results <- runAnalysis("raterAgreement", df, options)
-  # reference: irr::kripp.alpha on the numeric scores (level codes would give 0.6698)
+  # Reference: the normalized coincidence matrix with distances between numeric scores.
   jaspTools::expect_snapshot_table(results[["results"]][["krippendorffsAlpha"]], "krippendorff-s-alpha-interval-method-parses-numeric-labels-as-scores")
 })
 
@@ -514,8 +589,7 @@ test_that("Union level codes are ordered by value when a rater misses a category
   options$krippendorffsAlphaMethod <- "ordinal"
   options$ci                       <- FALSE
   results <- runAnalysis("raterAgreement", df, options)
-  # references: irr on the numeric label values (appearance-order union "1","3","2"
-  # would scramble the codes and give different results)
+  # The numeric label order determines both Kendall's ranks and alpha's distances.
   jaspTools::expect_snapshot_table(results[["results"]][["kendallW"]], "union-level-codes-are-ordered-by-value-when-a-rater-misses-a-category-kendall-w")
   jaspTools::expect_snapshot_table(results[["results"]][["krippendorffsAlpha"]], "union-level-codes-are-ordered-by-a-rater-misses-a-category-krippendorffs-alpha")
 })

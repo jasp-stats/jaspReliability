@@ -41,7 +41,7 @@ reliabilityMultidimensionalFrequentist(
 \item \code{"bootstrapped"}
 }}
 
-\item{factors, }{Assign the items to their factors. The analysis requires at least two factors with at least two items each. An item may be assigned to more than one factor (cross-loading); the bi-factor model does not support cross-loadings.}
+\item{factors, }{Assign items to at least two factors. Each group needs at least three items for a bi-factor model and at least two for a second-order or correlated-factors model. The second-order and correlated-factors models allow cross-loadings.}
 
 \item{fitMeasures, }{Fit measures of the factor model: chi-square, CFI, TLI, RMSEA, SRMR, AIC and BIC.
 Defaults to \code{FALSE}.}

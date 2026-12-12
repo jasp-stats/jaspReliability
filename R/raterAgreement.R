@@ -20,7 +20,8 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
 
   ready <- length(options[["variables"]]) > 1
 
-  dataset <- .raterAgreementHandleData(dataset, options)
+  alphaOrdinal <- options[["krippendorffsAlpha"]] && options[["krippendorffsAlphaMethod"]] == "ordinal"
+  dataset <- .raterAgreementHandleData(dataset, options, alphaOrdinal = alphaOrdinal)
 
   anyCoefficient <- options[["cohensKappa"]] || options[["fleissKappa"]] ||
                     options[["krippendorffsAlpha"]] || options[["kendallW"]]
@@ -73,12 +74,15 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
 # their labels look numeric (e.g. levels "1","3","2" declaring low < medium < high) --
 # numeric sorting is only used as a column's local order when that column carries no
 # declared (factor) order of its own.
-.raterAgreementUnionLevels <- function(dataset) {
+.raterAgreementUnionLevels <- function(dataset, relevantLevels = NULL) {
   isFactorCol <- vapply(dataset, is.factor, logical(1L))
   levelSets   <- lapply(dataset, function(x) {
     if (is.factor(x)) levels(x) else unique(as.character(x[!is.na(x)]))
   })
   union <- unique(unlist(levelSets))
+  restrict <- !is.null(relevantLevels) && !setequal(union, relevantLevels)
+  if (restrict)
+    union <- intersect(union, relevantLevels)
 
   if (!any(isFactorCol) && !anyNA(suppressWarnings(as.numeric(union))))
     return(list(levels = union[order(as.numeric(union))], ordered = TRUE))
@@ -93,6 +97,8 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
     if (length(lv) < 2) NULL else cbind(lv[-length(lv)], lv[-1])
   }))
   edges <- unique(edges)
+  if (restrict && !is.null(edges))
+    edges <- .raterAgreementRestrictOrder(edges, union)
 
   inDegree <- setNames(integer(length(union)), union)
   if (!is.null(edges))
@@ -127,6 +133,21 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
   return(list(levels = merged, ordered = TRUE))
 }
 
+# Keep precedence among relevant labels, including paths through excluded labels.
+.raterAgreementRestrictOrder <- function(edges, levels) {
+  successors <- split(edges[, 2], edges[, 1])
+  do.call(rbind, lapply(levels, function(level) {
+    seen <- character()
+    pending <- successors[[level]]
+    while (length(pending) > 0L) {
+      seen <- union(seen, pending)
+      pending <- setdiff(unlist(successors[pending], use.names = FALSE), seen)
+    }
+    targets <- intersect(seen, levels)
+    if (length(targets) > 0L) cbind(level, targets) else NULL
+  }))
+}
+
 .raterAgreementIsDiscrete <- function(dataset) {
   vapply(dataset, function(x) is.factor(x) || is.character(x), logical(1L))
 }
@@ -150,7 +171,7 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
   gettextf("%s requires a common ordinal scale, but the declared category orders of the raters are contradictory or do not determine a unique order. Ensure all raters use the same ordered categories.", coefficient)
 }
 
-.raterAgreementHandleData <- function(dataset, options) {
+.raterAgreementHandleData <- function(dataset, options, alphaOrdinal = FALSE) {
 
   if (options[["dataStructure"]] == "ratersInColumns") {
     return(dataset)
@@ -168,10 +189,16 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
     allLevels   <- unionLevels[["levels"]]
     tCodes      <- t(.raterAgreementUnionCodes(dataset, allLevels))
     ambiguous   <- !unionLevels[["ordered"]]
+    alphaOrdinalLevels <- NULL
+    if (alphaOrdinal) {
+      pairable <- colSums(!is.na(dataset)) >= 2L
+      alphaOrdinalLevels <- .krippAlphaOrdinalLevels(dataset, dataset[, pairable, drop = FALSE])
+    }
     dataset     <- as.data.frame(lapply(seq_len(ncol(tCodes)),
                                         function(j) factor(allLevels[tCodes[, j]], levels = allLevels)))
     if (ambiguous)
       attr(dataset, "levelOrderAmbiguous") <- TRUE
+    attr(dataset, "alphaOrdinalLevels") <- alphaOrdinalLevels
   } else {
     dataset <- as.data.frame(t(as.matrix(dataset)))
   }
@@ -198,10 +225,9 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
 # Krippendorff's alpha compares ratings ACROSS raters, so values must stay aligned
 # between columns. as.matrix() would convert (ordered) factors to their labels, which
 # breaks the ordinal/interval/ratio metrics (labels order alphabetically or coerce to
-# NA). Nominal/ordinal: map all columns onto the union of their levels (declared order),
-# so identical labels get identical codes. Interval/ratio: the metric needs the actual
+# NA). Nominal alpha maps all columns onto shared levels. Interval/ratio need the actual
 # numeric distances, so labels are parsed as numbers (unparseable entries become NA and
-# are caught by .krippAlphaValidate).
+# are caught when preparing the data).
 .krippAlphaRatings <- function(dataset, method) {
   if (!any(.raterAgreementIsDiscrete(dataset)))
     return(as.matrix(dataset))
@@ -214,34 +240,50 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
   return(.raterAgreementUnionCodes(dataset))
 }
 
-# values that actually enter coincidences: ratings in rows (subjects) with >= 2 ratings
-.krippAlphaPairableValues <- function(ratings) {
-  pairable <- rowSums(!is.na(ratings)) >= 2
-  vals     <- ratings[pairable, , drop = FALSE]
-  return(vals[!is.na(vals)])
+.krippAlphaOrdinalLevels <- function(dataset, pairableData = dataset) {
+  observed <- unique(unlist(lapply(pairableData, as.character), use.names = FALSE))
+  .raterAgreementUnionLevels(dataset, relevantLevels = as.character(observed[!is.na(observed)]))
 }
 
-# returns NULL if alpha can be computed, otherwise a user-facing error message
-.krippAlphaValidate <- function(ratings, dataset, method) {
-  if (ncol(ratings) < 2)
-    return(gettext("Krippendorff's alpha requires at least 2 raters/measurements."))
+# Prepare the same pairable subjects for the estimate and its bootstrap.
+.krippAlphaPrepare <- function(dataset, method) {
+  if (ncol(dataset) < 2)
+    return(list(error = gettext("Krippendorff's alpha requires at least 2 raters/measurements.")))
+  dataset <- dataset[rowSums(!is.na(dataset)) >= 2L, , drop = FALSE]
+  if (nrow(dataset) == 0L)
+    return(list(error = gettext("Krippendorff's alpha cannot be computed: no subject/item was rated by at least 2 raters (no pairable observations).")))
+
+  if (method == "ordinal" && any(.raterAgreementIsDiscrete(dataset))) {
+    ordinalLevels <- attr(dataset, "alphaOrdinalLevels")
+    if (is.null(ordinalLevels))
+      ordinalLevels <- .krippAlphaOrdinalLevels(dataset)
+    if (!ordinalLevels[["ordered"]])
+      return(list(error = .raterAgreementAmbiguousOrderMessage(gettext("Krippendorff's alpha with the ordinal method"))))
+    ratings <- .raterAgreementUnionCodes(dataset, ordinalLevels[["levels"]])
+  } else {
+    ratings <- .krippAlphaRatings(dataset, method)
+  }
   if (method %in% c("interval", "ratio") && any(is.na(ratings) & !is.na(as.matrix(dataset))))
-    return(gettext("Krippendorff's alpha with an interval or ratio method requires numeric ratings. Use the nominal or ordinal method, or recode the data."))
+    return(list(error = gettext("Krippendorff's alpha with an interval or ratio method requires numeric ratings. Use the nominal or ordinal method, or recode the data.")))
   if (method == "ratio" && any(ratings < 0, na.rm = TRUE))
-    return(gettext("Krippendorff's alpha with the ratio method requires non-negative ratings."))
-  if (method == "ordinal" && any(.raterAgreementIsDiscrete(dataset)) &&
-      !.raterAgreementUnionLevels(dataset)[["ordered"]])
-    return(.raterAgreementAmbiguousOrderMessage(gettext("Krippendorff's alpha with the ordinal method")))
+    return(list(error = gettext("Krippendorff's alpha with the ratio method requires non-negative ratings.")))
   if (any(is.infinite(ratings), na.rm = TRUE))
-    return(gettext("Krippendorff's alpha cannot be computed: the data contain infinite values."))
-  # validity is determined by the EFFECTIVE coincidence data: only subjects/items with at
-  # least 2 ratings enter the coincidence matrix; singleton ratings contribute nothing
-  pairableValues <- .krippAlphaPairableValues(ratings)
-  if (length(pairableValues) == 0L)
-    return(gettext("Krippendorff's alpha cannot be computed: no subject/item was rated by at least 2 raters (no pairable observations)."))
-  if (length(unique(pairableValues)) < 2)
-    return(gettext("Krippendorff's alpha is not estimable: the pairable ratings do not vary."))
-  return(NULL)
+    return(list(error = gettext("Krippendorff's alpha cannot be computed: the data contain infinite values.")))
+  if (length(unique(ratings[!is.na(ratings)])) < 2)
+    return(list(error = gettext("Krippendorff's alpha is not estimable: the pairable ratings do not vary.")))
+  return(list(ratings = ratings))
+}
+
+.krippAlphaEstimate <- function(ratersByItem, method) {
+  fit <- irr::kripp.alpha(ratersByItem, method)
+  nRatings <- sum(!is.na(ratersByItem))
+  coincidenceTotal <- fit[["nmatchval"]]
+  # irr can scale every coincidence by the same factor on complete data. Only the
+  # finite-sample correction (N - 1) / N depends on that scale. Use the actual N.
+  if (coincidenceTotal == nRatings)
+    return(fit[["value"]])
+  return(1 - (1 - fit[["value"]]) * ((nRatings - 1) / nRatings) /
+           ((coincidenceTotal - 1) / coincidenceTotal))
 }
 
 .computeCohensKappaTable <- function(dataset, options, ready) {
@@ -437,14 +479,9 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
       return(jaspTable)
     }
 
-    # everything label-based from here on: as.matrix() on mixed factor/numeric columns
-    # would apply format() and pad numbers (" 7" vs "7"), breaking label matching, so
-    # convert columns to character explicitly (irr gets the same clean labels below)
-    fleissData      <- as.data.frame(lapply(dataset, as.character))
-
-    # validate the ANALYZED (listwise-complete) data, not the raw rows: irr deletes
-    # incomplete rows before computing
-    completeRatings <- as.matrix(stats::na.omit(fleissData)) # same complete cases as irr uses
+    # Convert each column to character before as.matrix() can pad numeric labels.
+    fleissData <- as.data.frame(lapply(dataset, as.character))
+    completeRatings <- as.matrix(stats::na.omit(fleissData))
     if (nrow(completeRatings) < 3) {
       jaspTable$setError(gettext(
         "Fleiss' kappa requires at least 3 complete subjects/items (rows without missing ratings). Check whether raters are in columns or rows."
@@ -471,46 +508,39 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
       return(jaspTable)
     }
 
-    #calculate Fleiss' Kappa
-    allKappaData <- irr::kappam.fleiss(fleissData)
-    overallKappa <- allKappaData$value
-    alpha        <- 1 - options[["ciLevel"]]
-
-    ns <- allKappaData$subjects
-    nr <- allKappaData$raters
-
-    ratings <- c("Overall", categories)
-
-    # compute the per-category kappas and all SEs directly (Fleiss, Nee & Landis, 1979) --
-    # irr's detail table rounds kappa and z to 3 decimals, so reconstructing the SE as
-    # kappa/z is inaccurate and breaks down entirely (0/0) for zero kappa
+    ns <- nrow(completeRatings)
+    nr <- ncol(completeRatings)
     counts <- t(apply(completeRatings, 1, function(row) table(factor(as.character(row), levels = categories))))
-    pj     <- colSums(counts) / (ns * nr)
-    qj     <- 1 - pj
-    pjk    <- (colSums(counts^2) - ns * nr * pj) / (ns * nr * (nr - 1) * pj)
+    proportions <- counts / nr
+    agreements <- counts * (counts - 1) / (nr * (nr - 1))
+    pj <- colMeans(proportions)
+    observed <- colMeans(agreements)
+    expected <- pj^2
+    overallKappa <- sum(observed - expected) / (1 - sum(expected))
+    categoryKappas <- (observed - expected) / (pj * (1 - pj))
 
-    categoryKappas <- (pjk - pj) / (1 - pj)
-    categorySE     <- rep(sqrt(2 / (ns * nr * (nr - 1))), length(categories))
-    overallSE      <- sqrt((2 / (sum(pj * qj)^2 * (ns * nr * (nr - 1)))) *
-                             (sum(pj * qj)^2 - sum(pj * qj * (qj - pj))))
-
-    tableData <- list("ratings" = ratings,
+    tableData <- list("ratings" = c("Overall", categories),
                       "fKappa"  = c(overallKappa, categoryKappas))
 
-    footnote <- gettextf('%1$i subjects/items and %2$i raters/measurements.', allKappaData$subjects, allKappaData$raters)
+    footnote <- gettextf('%1$i subjects/items and %2$i raters/measurements.', ns, nr)
     if (anyNA(dataset))
       footnote <- gettextf('%1$s Based on listwise complete cases.', footnote)
 
 
     if (options[["ci"]]) {
-      SE <- c(overallSE, categorySE)
-      overallCI <- overallKappa + c(-1, 1) * qnorm(1 - alpha / 2) * overallSE
-      categoryCIL <- categoryKappas - qnorm(1 - alpha / 2) * categorySE
-      categoryCIU <- categoryKappas + qnorm(1 - alpha / 2) * categorySE
+      # Delta method on subject-level agreement and category proportions, as in
+      # Gwet (2021, doi:10.1177/0013164420973080) for the overall coefficient.
+      overallInfluence <- (rowSums(agreements) -
+        2 * (1 - overallKappa) * drop(proportions %*% pj)) / (1 - sum(expected))
+      categorySlope <- 2 * pj + categoryKappas * (1 - 2 * pj)
+      categoryInfluence <- sweep(agreements - sweep(proportions, 2, categorySlope, "*"),
+                                  2, pj * (1 - pj), "/")
+      SE <- c(stats::sd(overallInfluence), apply(categoryInfluence, 2, stats::sd)) / sqrt(ns)
+      margin <- stats::qnorm((1 + options[["ciLevel"]]) / 2) * SE
       .raterAgreementAddCiColumns(jaspTable, options)
       tableData[["SE"]] <- SE
-      tableData[["CIL"]] <- c(overallCI[1], categoryCIL)
-      tableData[["CIU"]] <- c(overallCI[2], categoryCIU)
+      tableData[["CIL"]] <- tableData[["fKappa"]] - margin
+      tableData[["CIU"]] <- tableData[["fKappa"]] + margin
       footnote <- paste(footnote, gettext('Confidence intervals are asymptotic.'))
     }
 
@@ -546,31 +576,34 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
 
   if (ready) {
     #calculate Krippendorff's alpha
-    method  <- options[["krippendorffsAlphaMethod"]]
-    ratings <- .krippAlphaRatings(dataset, method)
-
-    validationError <- .krippAlphaValidate(ratings, dataset, method)
-    if (!is.null(validationError)) {
-      jaspTable$setError(validationError)
+    method <- options[["krippendorffsAlphaMethod"]]
+    prepared <- .krippAlphaPrepare(dataset, method)
+    if (!is.null(prepared[["error"]])) {
+      jaspTable$setError(prepared[["error"]])
       return(jaspTable)
     }
 
-    kAlpha  <- irr::kripp.alpha(t(ratings), method) # the irr-package expects raters to be in rows.
+    ratings <- prepared[["ratings"]]
+    kAlpha <- .krippAlphaEstimate(t(ratings), method)
 
-    if (!is.finite(kAlpha$value)) {
+    if (!is.finite(kAlpha)) {
       jaspTable$setError(gettext("Krippendorff's alpha is not estimable for these data."))
       return(jaspTable)
     }
 
     tableData <- list("method" = paste0(toupper(substr(method, 1, 1)), substr(method, 2, nchar(method))),
-                      "kAlpha" = kAlpha$value)
+                      "kAlpha" = kAlpha)
 
-    footnote <- gettextf('%1$i subjects/items and %2$i raters/measurements.', kAlpha$subjects, kAlpha$raters)
-    if (anyNA(dataset))
+    footnote <- gettextf('%1$i subjects/items and %2$i raters/measurements.', nrow(ratings), ncol(ratings))
+    if (nrow(ratings) < nrow(dataset))
+      footnote <- paste(footnote, gettext("Subjects/items with fewer than two ratings were excluded."))
+    if (anyNA(ratings))
       footnote <- gettextf('%1$s Based on pairwise complete cases.', footnote)
 
-    if (options[["ci"]] && !is.null(jaspResults[["bootstrapSamples"]])) {
-      alphas <- jaspResults[["bootstrapSamples"]]$object
+    if (options[["ci"]] && nrow(ratings) < 2L) {
+      footnote <- paste(footnote, gettext("Bootstrap confidence intervals require at least two subjects/items with two or more ratings each."))
+    } else if (options[["ci"]] && !is.null(jaspResults[["krippAlphaBootstrapSamples"]])) {
+      alphas <- jaspResults[["krippAlphaBootstrapSamples"]]$object
       conf <- options[["ciLevel"]]
       confs <- (1 + c(-conf, conf)) / 2
       CIs <- quantile(alphas, probs = confs, na.rm = TRUE)
@@ -592,14 +625,17 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
 }
 
 .kripAlphaBoot <- function(jaspResults, dataset, options, ready) {
-   if (!ready || !is.null(jaspResults[["bootstrapSamples"]]))
+  if (!ready || !is.null(jaspResults[["krippAlphaBootstrapSamples"]]))
     return()
 
-  method  <- options[["krippendorffsAlphaMethod"]]
-  ratings <- .krippAlphaRatings(dataset, method)
-
-  if (!is.null(.krippAlphaValidate(ratings, dataset, method)))
+  method <- options[["krippendorffsAlphaMethod"]]
+  prepared <- .krippAlphaPrepare(dataset, method)
+  if (!is.null(prepared[["error"]]))
     return() # the table shows the validation error
+  ratings <- prepared[["ratings"]]
+  n <- nrow(ratings)
+  if (n < 2L)
+    return()
 
   bootstrapSamples <- createJaspState()
   bootstrapSamples$dependOn(options = c(
@@ -611,12 +647,10 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
     "bootstrapSamples",
     "dataStructure",
     "setSeed", "seed"))
-  jaspResults[["bootstrapSamples"]] <- bootstrapSamples
+  jaspResults[["krippAlphaBootstrapSamples"]] <- bootstrapSamples
 
   alphas   <- rep(NA_real_, options[["bootstrapSamples"]])
-  n        <- nrow(ratings)
-  tRatings <- t(ratings) # the irr-package expects raters to be in rows; transpose once, resample columns
-  pairable <- rowSums(!is.na(ratings)) >= 2
+  tRatings <- t(ratings)
 
   jaspBase::.setSeedJASP(options)
 
@@ -626,12 +660,10 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
 
     # a replicate is only valid if its pairable ratings vary: degenerate resamples yield
     # a spurious alpha of 1 (or NaN) from irr instead of an error
-    bootPairableValues <- bootData[, pairable[idx], drop = FALSE]
-    bootPairableValues <- bootPairableValues[!is.na(bootPairableValues)]
-    if (length(unique(bootPairableValues)) < 2)
+    if (length(unique(bootData[!is.na(bootData)])) < 2)
       next
 
-    alpha <- try(irr::kripp.alpha(bootData, method = method)$value, silent = TRUE)
+    alpha <- try(.krippAlphaEstimate(bootData, method), silent = TRUE)
     if (!jaspBase::isTryError(alpha) && is.finite(alpha))
       alphas[i] <- alpha
   }

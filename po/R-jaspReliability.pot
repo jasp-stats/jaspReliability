@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspReliability 0.98.1\n"
-"POT-Creation-Date: 2026-11-07 03:27\n"
+"POT-Creation-Date: 2026-12-12 03:34\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -632,6 +632,9 @@ msgstr ""
 msgid "%1$s%2$s"
 msgstr ""
 
+msgid "The parametric bootstrap draws from a normal distribution with the covariance matrix of the items, but the pairwise covariance matrix of these data is not positive definite. Choose the non-parametric bootstrap, or 'Delete listwise' under 'Missing Values'."
+msgstr ""
+
 msgid "Omega calculation with CFA failed.\n                                                    Try changing to PFA in 'Advanced Options'."
 msgstr ""
 
@@ -656,7 +659,13 @@ msgstr ""
 msgid "Omega item dropped statistics with CFA failed."
 msgstr ""
 
-msgid "Omega item dropped statistics with PFA failed."
+msgid "Omega with PFA could not be estimated after dropping some items."
+msgstr ""
+
+msgid "Analytic confidence intervals are unavailable for omega with PFA when an item is dropped. Select 'Bootstrapped interval' in Advanced Options."
+msgstr ""
+
+msgid "Bootstrap confidence intervals for omega with PFA could not be calculated after dropping some items."
 msgstr ""
 
 msgid "The analytic confidence interval not available for coefficient alpha/lambda2 when data contain missings and pairwise complete observations are used. Try changing to 'Delete listwise' within 'Advanced Options'."
@@ -666,6 +675,12 @@ msgid "Frequentist point estimates, standard errors, and confidence intervals fo
 msgstr ""
 
 msgid "Std. Error"
+msgstr ""
+
+msgid "Reverse scoring used the fixed range %1$s to %2$s."
+msgstr ""
+
+msgid "Reverse scoring used each reverse-scored item's observed minimum and maximum."
 msgstr ""
 
 msgid "Item-level reliability: for each item, the scale reliability coefficient if that item were dropped, and the item-rest correlation."
@@ -680,13 +695,28 @@ msgstr ""
 msgid "Standardized factor loadings from the single-factor model used to estimate McDonald's omega."
 msgstr ""
 
+msgid "Scale scores and rest scores need at least %1$i observations without missing values, but only %2$i of %3$i are complete."
+msgstr ""
+
+msgid "Scale scores and rest scores are only computed for the %1$i of %2$i observations without missing values."
+msgstr ""
+
 msgid "Too few MCMC samples will remain after the removal of the burnin samples and thinning,\n                     please increase No.samples."
 msgstr ""
 
 msgid "%1$sVariables %2$s and %3$s correlated perfectly."
 msgstr ""
 
+msgid "The following items have values outside the fixed reverse-scoring range: %1$s."
+msgstr ""
+
 msgid "Please enter at least 2 variables to do an analysis."
+msgstr ""
+
+msgid "Split-half requires at least %1$i complete observations for the items in the split."
+msgstr ""
+
+msgid "Split-half could not be estimated from the two half scores."
 msgstr ""
 
 msgid "The following variables have labels that are not numbers: %1$s. The items must be numerically coded (e.g., 0/1 or 1-5). Please change the labels to numbers in the label editor of the Data tab, or recode the variables."

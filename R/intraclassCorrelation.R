@@ -26,11 +26,9 @@ intraclassCorrelationInternal <- function(jaspResults, dataset, options) {
 
 .handleIntraclassCorrelation <- function(dataset, options) {
 
-  # Check for errors using JASPs internal convenience function
   jaspBase::.hasErrors(
     dataset = dataset,
-    type = c("infinity", "observations"),
-    observations.amount = c("< 2"),
+    type = "infinity",
     exitAnalysisIfErrors = TRUE
   )
 
@@ -48,12 +46,12 @@ intraclassCorrelationInternal <- function(jaspResults, dataset, options) {
   if (options[["ci"]]) {
     jaspTable$addColumnInfo(
       name = "lower bound",
-      title = gettextf("Lower %s%% CI", formattedCIPercent),
+      title = gettextf("Lower %1$s%% CI", formattedCIPercent),
       type = "number"
     )
     jaspTable$addColumnInfo(
       name = "upper bound",
-      title = gettextf("Upper %s%% CI", formattedCIPercent),
+      title = gettextf("Upper %1$s%% CI", formattedCIPercent),
       type = "number"
     )
   }
@@ -67,52 +65,86 @@ intraclassCorrelationInternal <- function(jaspResults, dataset, options) {
     )
   )
 
-  # Only run ICC analysis if conditions are met,
-  # but still return table elsewise for better feedback
-  if (ncol(dataset) >= 2) {
-    # Get the ICC type e.g. "ICC1k"
-    type <- toupper(options["iccType"])
-    if (options[["averagedRating"]]) {
-      type <- paste0(type, ",k")
-    } else {
-      type <- paste0(type, ",1")
-    }
-
-    # Compute the ICC
-    full_results <- psych::ICC(
-      dataset,
-      alpha = 1 - options[["ciLevel"]]
-    )
-    icc_results <- full_results$results
-    icc_results$type <- c("ICC1,1", "ICC2,1", "ICC3,1", "ICC1,k", "ICC2,k", "ICC3,k")
-    # Select correct ICC
-    icc <- icc_results[icc_results$type == type, ]
-    rownames(icc) <- NULL
-
-    # Only report relevant columns
-    cols <- c("type", "ICC")
-    # Report CI
-    if (options[["ci"]]) {
-      cols <- c(cols, "lower bound", "upper bound")
-    }
-    icc <- icc[, cols]
-
-    # Add results to table
-    jaspTable$setData(icc)
-    jaspTable$addFootnote(
-      gettextf(
-        "%1$s subjects and %2$s raters/measurements. ICC type as referenced by Shrout & Fleiss (1979).",
-        full_results$n.obs,
-        full_results$n.judge
-      )
-    )
-  } else {
-    jaspTable$addFootnote(
-      gettext("Please select at least 2 columns")
-    )
+  if (ncol(dataset) < 2L) {
+    jaspTable$addFootnote(gettext("Please select at least 2 columns"))
+    return(jaspTable)
   }
+
+  # Exclude subjects who contribute no ratings before counting observations or fitting the model.
+  ratingCounts <- rowSums(!is.na(dataset))
+  dataset <- dataset[ratingCounts > 0L, , drop = FALSE]
+  ratingCounts <- ratingCounts[ratingCounts > 0L]
+  if (nrow(dataset) < 2L) {
+    jaspTable$setError(gettext("Intraclass correlation requires at least two subjects with ratings."))
+    return(jaspTable)
+  }
+  if (all(ratingCounts < 2L)) {
+    jaspTable$setError(gettext("Intraclass correlation requires repeated ratings for at least one subject. Each subject has only one rating in the selected columns."))
+    return(jaspTable)
+  }
+
+  type <- toupper(options[["iccType"]])
+  oneWay <- type == "ICC1"
+  if (oneWay) {
+    totalRatings <- sum(ratingCounts)
+    effectiveRatings <- (totalRatings - sum(ratingCounts^2) / totalRatings) / (nrow(dataset) - 1L)
+    icc <- .iccOneWay(dataset, ratingCounts, effectiveRatings, options)
+  } else {
+    fit <- try(psych::ICC(dataset, alpha = 1 - options[["ciLevel"]]), silent = TRUE)
+    if (inherits(fit, "try-error")) {
+      jaspTable$setError(gettext("The ICC model could not be estimated. Check that multiple raters have rated some of the same subjects and that the ratings vary."))
+      return(jaspTable)
+    }
+    resultType <- if (options[["averagedRating"]]) paste0(type, "k") else type
+    icc <- fit[["results"]][fit[["results"]][["type"]] == resultType, , drop = FALSE]
+  }
+
+  if (!is.finite(icc[["ICC"]])) {
+    jaspTable$setError(gettext("The ICC is undefined for the selected ratings. Check that there is variation among subjects."))
+    return(jaspTable)
+  }
+
+  icc[["type"]] <- paste0(type, if (options[["averagedRating"]]) ",k" else ",1")
+  cols <- c("type", "ICC")
+  if (options[["ci"]])
+    cols <- c(cols, "lower bound", "upper bound")
+  jaspTable$setData(icc[, cols, drop = FALSE])
+
+  jaspTable$addFootnote(gettextf(
+    "%1$s subjects and %2$s raters/measurements. ICC type as referenced by Shrout & Fleiss (1979).",
+    nrow(dataset), ncol(dataset)
+  ))
+  if (oneWay && options[["averagedRating"]] && any(ratingCounts != ncol(dataset))) {
+    jaspTable$addFootnote(gettextf("The averaged ICC uses an effective number of %1$s ratings per subject.",
+                                   format(effectiveRatings, digits = 3)))
+  }
+  unequalRatings <- if (oneWay) length(unique(ratingCounts)) > 1L else anyNA(dataset)
+  if (options[["ci"]] && unequalRatings)
+    jaspTable$addFootnote(gettext("The F-based confidence interval is approximate when ratings are incomplete."))
 
   return(jaspTable)
 }
 
+# One-way random-effects ANOVA. Rating columns are exchangeable within subjects.
+# With unequal rating counts, use the effective group size and the F approximation
+# of Thomas and Hultquist (1978) and Donner (1979).
+.iccOneWay <- function(dataset, ratingCounts, effectiveRatings, options) {
+  dfBetween <- nrow(dataset) - 1L
+  dfWithin <- sum(ratingCounts) - nrow(dataset)
+  subjectMeans <- rowMeans(dataset, na.rm = TRUE)
+  grandMean <- stats::weighted.mean(subjectMeans, ratingCounts)
+  msBetween <- sum(ratingCounts * (subjectMeans - grandMean)^2) / dfBetween
+  msWithin <- sum((as.matrix(dataset) - subjectMeans)^2, na.rm = TRUE) / dfWithin
+
+  # For an average of effectiveRatings ratings this reduces to 1 - MSW / MSB.
+  k <- if (options[["averagedRating"]]) 1 else effectiveRatings
+  coefficient <- function(between) (between - msWithin) / (between + (k - 1) * msWithin)
+  result <- data.frame(ICC = coefficient(msBetween))
+  if (options[["ci"]]) {
+    alphaTail <- (1 - options[["ciLevel"]]) / 2
+    result[["lower bound"]] <- coefficient(msBetween / stats::qf(alphaTail, dfBetween, dfWithin, lower.tail = FALSE))
+    result[["upper bound"]] <- coefficient(msBetween * stats::qf(alphaTail, dfWithin, dfBetween, lower.tail = FALSE))
+  }
+  return(result)
+}
 

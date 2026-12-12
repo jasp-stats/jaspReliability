@@ -30,7 +30,7 @@ Form
 		initNumberFactors:		2
 		allowedColumns:			["scale"]
 		keepAvailableVariables:	true
-		info:					qsTr("Assign the items to their factors. The analysis requires at least two factors with at least two items each. An item may be assigned to more than one factor (cross-loading); the bi-factor model does not support cross-loadings.")
+		info:					qsTr("Assign items to at least two factors. Each group needs at least three items for a bi-factor model and at least two for a second-order or correlated-factors model. The second-order and correlated-factors models allow cross-loadings.")
 	}
 
 	DropDown

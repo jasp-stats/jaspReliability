@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: JASP 0.9.2\n"
-"POT-Creation-Date: 2026-11-07 03:27\n"
+"POT-Creation-Date: 2026-12-12 03:34\n"
 "PO-Revision-Date: 2026-11-12 10:31+0000\n"
 "Last-Translator: ecadrian <ecadrian@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/jasp/"
@@ -932,6 +932,13 @@ msgid "%1$s%2$s"
 msgstr "%1$s%2$s"
 
 msgid ""
+"The parametric bootstrap draws from a normal distribution with the "
+"covariance matrix of the items, but the pairwise covariance matrix of these "
+"data is not positive definite. Choose the non-parametric bootstrap, or "
+"'Delete listwise' under 'Missing Values'."
+msgstr ""
+
+msgid ""
 "Omega calculation with CFA failed.\n"
 "                                                    Try changing to PFA in "
 "'Advanced Options'."
@@ -985,8 +992,21 @@ msgstr ""
 msgid "Omega item dropped statistics with CFA failed."
 msgstr "Fallaron los estadísticos del elemento omega eliminado con ACF."
 
-msgid "Omega item dropped statistics with PFA failed."
-msgstr "Fallaron los estadísticos del elemento omega eliminado con APF."
+msgid "Omega with PFA could not be estimated after dropping some items."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Analytic confidence intervals are unavailable for omega with PFA when an "
+"item is dropped. Select 'Bootstrapped interval' in Advanced Options."
+msgstr ""
+"El intervalo analítico de confianza no está disponible para el coeficiente "
+"omega obtenido con APF. Cambia a 'Bootstrap' en Opciones Avanzadas."
+
+msgid ""
+"Bootstrap confidence intervals for omega with PFA could not be calculated "
+"after dropping some items."
+msgstr ""
 
 msgid ""
 "The analytic confidence interval not available for coefficient alpha/lambda2 "
@@ -1007,6 +1027,13 @@ msgstr ""
 
 msgid "Std. Error"
 msgstr "Error típico"
+
+msgid "Reverse scoring used the fixed range %1$s to %2$s."
+msgstr ""
+
+msgid ""
+"Reverse scoring used each reverse-scored item's observed minimum and maximum."
+msgstr ""
 
 msgid ""
 "Item-level reliability: for each item, the scale reliability coefficient if "
@@ -1034,6 +1061,16 @@ msgstr ""
 "estimar el omega de McDonald."
 
 msgid ""
+"Scale scores and rest scores need at least %1$i observations without missing "
+"values, but only %2$i of %3$i are complete."
+msgstr ""
+
+msgid ""
+"Scale scores and rest scores are only computed for the %1$i of %2$i "
+"observations without missing values."
+msgstr ""
+
+msgid ""
 "Too few MCMC samples will remain after the removal of the burnin samples and "
 "thinning,\n"
 "                     please increase No.samples."
@@ -1045,8 +1082,22 @@ msgstr ""
 msgid "%1$sVariables %2$s and %3$s correlated perfectly."
 msgstr "%1$slas variables %2$s y %3$s se correlacionan perfectamente."
 
+#, fuzzy
+msgid ""
+"The following items have values outside the fixed reverse-scoring range: "
+"%1$s."
+msgstr "El siguiente ítem fue escalado en forma inversa: %s. "
+
 msgid "Please enter at least 2 variables to do an analysis."
 msgstr "Por favor, para hacer un análisis introduzca al menos 2 variables."
+
+msgid ""
+"Split-half requires at least %1$i complete observations for the items in the "
+"split."
+msgstr ""
+
+msgid "Split-half could not be estimated from the two half scores."
+msgstr ""
 
 msgid ""
 "The following variables have labels that are not numbers: %1$s. The items "
@@ -1207,6 +1258,9 @@ msgid "The following item was reverse scaled: %s. "
 msgid_plural "The following items were reverse scaled: %s. "
 msgstr[0] "El siguiente ítem fue escalado en forma inversa: %s. "
 msgstr[1] "Los siguientes ítems fueron escalados en forma inversa: %s. "
+
+#~ msgid "Omega item dropped statistics with PFA failed."
+#~ msgstr "Fallaron los estadísticos del elemento omega eliminado con APF."
 
 #~ msgid ""
 #~ "The standard error of the average interitem correlation is not available."

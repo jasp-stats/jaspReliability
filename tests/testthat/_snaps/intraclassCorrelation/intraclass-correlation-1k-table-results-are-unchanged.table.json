@@ -2,10 +2,10 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "ICC": 0.5269050005315026,
-      "lower bound": 0.3404882087506327,
+      "ICC": 0.5269048832086527,
+      "lower bound": 0.3404880451982742,
       "type": "ICC1,k",
-      "upper bound": 0.6673533062403213
+      "upper bound": 0.6673532237472529
     }
   ],
   "footnotes": [

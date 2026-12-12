@@ -1661,12 +1661,6 @@ msgid "Split-half coefficient"
 msgstr ""
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
-msgid ""
-"Splits items into two halves (odd/even by default). Unstandardized: Flanagan-"
-"Rulon coefficient; Standardized: Spearman-Brown coefficient."
-msgstr ""
-
-msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Average interitem correlation"
 msgstr ""
 
@@ -2414,4 +2408,45 @@ msgid ""
 "symptomatic behavior, ranging from 0 (never) to 4 (very often). For the ADD "
 "scale, a higher sum score indicates more ADHD symptoms. The file "
 "demonstrates the use of the score-related standard error of measurement."
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid ""
+"Splits items into odd and even halves. The estimate and confidence interval "
+"use respondents with scores on all items in the split. Unstandardized: "
+"Flanagan-Rulon coefficient; Standardized: Spearman-Brown coefficient."
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Reverse-scoring range"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid ""
+"Use a fixed range when the scale allows values that are absent from your "
+"data. The fixed range applies to all selected reverse-scored items."
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Observed range for each item"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Fixed range"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Minimum"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Lowest possible response value for the reverse-scored items."
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Maximum"
+msgstr ""
+
+msgctxt "ReliabilityUnidimensionalFrequentist|"
+msgid "Highest possible response value for the reverse-scored items."
 msgstr ""

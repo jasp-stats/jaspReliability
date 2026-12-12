@@ -20,7 +20,15 @@
       "upperBound": -1.3665906151325473
     }
   ],
-  "footnotes": [],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The analysis used 100 complete pairs of measurements."
+    }
+  ],
   "name": "tabBlandAltman_contcor1 - contcor2",
   "overTitle": false,
   "schema": {
