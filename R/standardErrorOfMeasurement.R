@@ -130,7 +130,13 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
 # create Main container
 .semCreateMainContainer <- function(jaspResults, options) {
 
-  if (!is.null(jaspResults[["semMainContainer"]])) return()
+  container <- jaspResults[["semMainContainer"]]
+  if (!is.null(container)) {
+    counts <- container[["countsState"]]
+    # Older projects can retain method estimates indexed by the old score grid.
+    if (is.null(counts) || !is.null(counts$object[["observedScores"]]))
+      return()
+  }
 
   semMainContainer <- createJaspContainer(dependencies = "variables")
   semMainContainer$info <- gettext("Standard error of measurement results for the selected methods.")
@@ -290,7 +296,7 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
         sem <- out[, 2]
         dtFill[[method[i]]] <- sem
         if (all(is.na(sem))) {
-          footnote <- gettextf("%1$s Estimating the %2$s method failed. If possible, you might try changing the method's parameters.", footnote, selected[[i]][["name"]])
+          footnote <- paste(footnote, .semMethodFailureMessage(selected[[i]], nrow(dataset), options[["minimumGroupSize"]]))
         }
       }
 
@@ -339,7 +345,7 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
       out <- jaspResults[["semMainContainer"]][[paste0(method[i], "State")]]$object
       if (!is.null(names(out))) out <- out$binned # then we have IRT
       if (is.null(out) || all(is.na(out[, 2]))) {
-        ciTable$addFootnote(gettextf("Estimating the %s method failed. If possible, you might try changing the method's parameters.", selected[[i]][["name"]]))
+        ciTable$addFootnote(.semMethodFailureMessage(selected[[i]], nrow(dataset), options[["minimumGroupSize"]]))
       }
     }
 
@@ -351,6 +357,32 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
   ciTable$setData(ciData)
 
   return()
+}
+
+.semMethodFailureMessage <- function(method, n, caseMin) {
+  message <- .semGroupSizeMessage(method, n, caseMin)
+  if (!is.null(message))
+    return(message)
+  gettextf("Estimating the %1$s method failed. If possible, you might try changing the method's parameters.", method[["name"]])
+}
+
+.semGroupSizeMessage <- function(method, n, caseMin) {
+  if ("minimumGroupSize" %in% method[["dependencies"]] && n < caseMin) {
+    return(gettextf("The %1$s method could not form a score group of at least %2$i observations. The number of complete responses is %3$i.",
+                    method[["name"]], caseMin, n))
+  }
+  return(NULL)
+}
+
+.semGroupSizeErrorPlot <- function(method, n, caseMin) {
+  message <- .semGroupSizeMessage(method, n, caseMin)
+  if (is.null(message))
+    return(NULL)
+
+  plot <- createJaspPlot(title = method[["name"]], width = 400, height = 400)
+  plot$dependOn("minimumGroupSize")
+  plot$setError(message)
+  return(plot)
 }
 
 
@@ -393,6 +425,11 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
     method <- names(selected)
     # at least one method is selected
     for (i in 1:length(selected)) {
+      plot <- .semGroupSizeErrorPlot(selected[[i]], nrow(dataset), options[["minimumGroupSize"]])
+      if (!is.null(plot)) {
+        pointPlotsContainer[[paste0(method[i], "Plot")]] <- plot
+        next
+      }
       out <- jaspResults[["semMainContainer"]][[paste0(method[i], "State")]]
       irt <- FALSE
       if (!is.null(names(out$object))) { # then we have IRT and actually need to decide which of the scores to take
@@ -520,6 +557,11 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
 
     method <- names(selected)
     for (i in 1:length(selected)) {
+      plot <- .semGroupSizeErrorPlot(selected[[i]], nrow(dataset), options[["minimumGroupSize"]])
+      if (!is.null(plot)) {
+        ciPlotsContainer[[paste0(method[i], "Plot")]] <- plot
+        next
+      }
 
       if (method[i] == "irt") { # then we have IRT and actually need to decide which of the scores to take
         outUnbinned <- jaspResults[["semMainContainer"]][["irtState"]]$object$unbinned
@@ -588,13 +630,12 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
 
   prep <- .semPrepareSumScores(X, K = 2)
   partSUMS <- prep$partSUMS
-  S <- prep$S
   out <- .semPrepareOutMatrix(ncol(X), nc, scoresObj)
   fun <- function(partSUMS, ind, cc) {
     return(sd(partSUMS[ind, 1] - partSUMS[ind, 2]))
   }
 
-  out <- .semComputeWithCaseMin(out, S, caseMin, partSUMS, fun)
+  out <- .semComputeWithCaseMin(out, scoresObj[["observedScores"]], caseMin, partSUMS, fun)
   return(out)
 }
 
@@ -602,7 +643,6 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
 
   prep <- .semPrepareSumScores(X, K)
   partSUMS <- prep$partSUMS
-  S <- prep$S
   d <- prep$d
   out <- .semPrepareOutMatrix(ncol(X), nc, scoresObj)
   fun <- function(partSUMS, ind, cc) {
@@ -610,17 +650,18 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
 
     col_means <- colMeans(partSUMS)    # Global marginal means (X_j)
     grand_mean <- mean(col_means)    # Global grand mean (M)
-    row_means <- rowMeans(partSUMS[ind, ])    # Person means (X_i)
+    group <- partSUMS[ind, , drop = FALSE]
+    row_means <- rowMeans(group)             # Person means (X_i)
 
     # Construct Feldt's deviation term
-    mean_diff <- partSUMS[ind, ] -
+    mean_diff <- group -
       matrix(row_means, length(ind), K, byrow = FALSE) -
       matrix(col_means - grand_mean, length(ind), K, byrow = TRUE)
 
     ret <- sqrt( d * sum(mean_diff^2) / ((K - 1) * length(ind)) )
     return(ret)
   }
-  out <- .semComputeWithCaseMin(out, S, caseMin, partSUMS, fun)
+  out <- .semComputeWithCaseMin(out, scoresObj[["observedScores"]], caseMin, partSUMS, fun)
   return(out)
 }
 
@@ -628,7 +669,7 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
 
   prep <- .semPrepareSumScores(X, K)
   partSUMS <- prep$partSUMS
-  S <- prep$S
+  S <- scoresObj[["observedScores"]]
   d <- prep$d
   N <- nrow(X)
   out <- .semPrepareOutMatrix(ncol(X), nc, scoresObj)
@@ -639,14 +680,10 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
   scrs <- sqrt(betaK[1] + rowSums(matrix(betaK[-1], length(scores), n_poly, TRUE) * poly(scores, n_poly, raw = TRUE)))
   out[, 2] <- scrs
 
-  colnames(out) <- c("score", "sem", "counts", "collapsed")
   return(out)
 }
 
 .semAnova <- function(X, nc, caseMin, scoresObj) {
-
-  prep <- .semPrepareSumScores(X, K = 1)
-  S <- prep$S
 
   out <- .semPrepareOutMatrix(ncol(X), nc, scoresObj)
   # Emons (2023), Eq. 12: the general form of the ANOVA method, which also holds when
@@ -659,7 +696,7 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
     # equals nit * MS(items x persons) and is therefore never negative
     return(sqrt(max(0, nit / (nit - 1) * sum(diag(cov(Z))) - var(rowSums(Z)) / (nit - 1))))
   }
-  out <- .semComputeWithCaseMin(out, S, caseMin, X, fun)
+  out <- .semComputeWithCaseMin(out, scoresObj[["observedScores"]], caseMin, X, fun)
 
   return(out)
 }
@@ -672,7 +709,10 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
     ity <- "graded"
   }
 
-  res <- mirt::mirt(X, model = 1, itemtype = ity)
+  # Fit on ordered integer categories and use the original scores to compute the SEM.
+  categoryScores <- lapply(X, function(item) sort(unique(item)))
+  coded <- as.data.frame(Map(function(item, values) match(item, values) - 1L, X, categoryScores))
+  res <- mirt::mirt(coded, model = 1, itemtype = ity)
   # x <- mirt::fscores(res)
   x <- seq(-5, 5, by = 0.1)
 
@@ -683,7 +723,6 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
   # some items have a reduced number of answering categories because not all were chosen
   as <- sapply(cofs, function(x) x[, "a"])
   bs <- lapply(cofs, function(x) x[, grep("b", colnames(x))])
-  bMulti <- lapply(bs, function(x) 0:length(x))
 
   nit <- length(as)
   outIRT <- matrix(NA, length(x), 2)
@@ -707,15 +746,6 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
 
     # prep once
     items <- lapply(1:nit, function(k) mirt::extract.item(res, k))
-    # The category scores are the values the items are coded with. mirt orders the observed values of
-    # an item and re-maps them to a distance of 1, but the sum score is built from the values
-    # themselves, so using 0, 1, 2, ... here would put the IRT results at the wrong sum scores.
-    bMulti <- lapply(1:nit, function(k) {
-      nCategories <- ncol(mirt::probtrace(items[[k]], Theta = matrix(0, 1, 1)))
-      values      <- sort(unique(X[, k]))
-      if (length(values) == nCategories) values else min(values) + 0:(nCategories - 1)
-    })
-
     for (i in 1:length(x)) {
       Theta <- matrix(x[i], ncol = 1)
 
@@ -730,11 +760,11 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
       }
 
       # expected value per item: sum(category_score * prob)
-      pprobs <- Map("*", probs, bMulti)
+      pprobs <- Map("*", probs, categoryScores)
       ev <- sapply(pprobs, sum)
 
       # item variances: sum((cat - EV)^2 * prob)
-      dev <- Map("-", bMulti, ev)
+      dev <- Map("-", categoryScores, ev)
       dev <- lapply(dev, function(z) z^2)
       devPr <- Map("*", dev, probs)
 
@@ -776,10 +806,18 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
               step  = hi - lo))       # sum score distance between two adjacent numbers correct
 }
 
+.semNumberCorrect <- function(scoresObj, bin) {
+  x <- (scoresObj[["scores"]] - bin[["shift"]]) / bin[["step"]]
+  # An observed binary score is an integer number correct, even with fractional codes.
+  observed <- scoresObj[["counts"]] > 0L
+  x[observed] <- round(x[observed])
+  return(x)
+}
+
 .semLord <- function(X, scoresObj) {
   bin <- .semBinaryCodes(X)
   nit <- ncol(X)
-  x <- (scoresObj$scores - bin$shift) / bin$step # number of correct responses
+  x <- .semNumberCorrect(scoresObj, bin)
   out_binom <- bin$step * sqrt(x * (nit - x) / (nit - 1))
   return(cbind(scoresObj$scores, out_binom))
 }
@@ -788,7 +826,7 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
 
   bin <- .semBinaryCodes(X)
   nit <- ncol(X)
-  x <- (scoresObj$scores - bin$shift) / bin$step # number of correct responses
+  x <- .semNumberCorrect(scoresObj, bin)
   S <- rowSums(bin$X)
   KR21 <- nit / (nit - 1) * (1 - (mean(S) * (nit - mean(S))) / (nit * var(S)))
   if (options[["userReliability"]]) {
@@ -807,10 +845,9 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
 
   nc <- 2
   bin <- .semBinaryCodes(X)
-  prep <- .semPrepareSumScores(X, K)
-  S <- prep$S # original sum scores, they identify the score groups
+  prep <- .semPrepareSumScores(bin$X, K)
   cc <- prep$cc
-  partSUMS <- .semPrepareSumScores(bin$X, K)$partSUMS # number of correct responses per test part
+  partSUMS <- prep$partSUMS # number of correct responses per test part
 
   out <- .semPrepareOutMatrix(ncol(X), nc, scoresObj)
 
@@ -819,7 +856,7 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
     ret <- sqrt(mean(rowSums(partSUMS[ind, ] * (ccmat - partSUMS[ind, ]) / (ccmat - 1))))
     return(ret)
   }
-  out <- .semComputeWithCaseMin(out, S, caseMin, partSUMS, fun, cc)
+  out <- .semComputeWithCaseMin(out, scoresObj[["observedScores"]], caseMin, partSUMS, fun, cc)
   out[, "sem"] <- bin$step * out[, "sem"]
 
   return(out)
@@ -833,20 +870,24 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
 #' nc is the number of response categories
 #' K is the number of splits
 
+.semSumScores <- function(X) {
+  scores <- rowSums(X)
+  if (all(scores == trunc(scores)))
+    return(scores)
+
+  # Group equivalent decimal totals despite rounding differences in their sums.
+  magnitude <- max(abs(scores), max(abs(X)))
+  round(scores, digits = 14L - floor(log10(magnitude)))
+}
+
 #' this function counts the sum scores and returns the scores and their counts
 .semCounts <- function(X) {
-
-  nit <- ncol(X)
-  S <- rowSums(X)
-  scoreRange <- range(S)
-  scores <- scoreRange[1]:scoreRange[2]
-  # create a matrix that counts the scores and also checks the caseMins
-  counts <- numeric(length(scores))
-  # first count all the different sum score occurences
-  for (i in seq_len(length(counts))) {
-    counts[i] <- sum(S == scores[i])
-  }
-  return(list(counts = counts, scores = scores))
+  S <- .semSumScores(X)
+  # Retain intermediate rows for whole-number scores. Fractional scores need
+  # the observed values, since their spacing depends on the item coding.
+  scores <- if (all(S == trunc(S))) seq.int(min(S), max(S)) else sort(unique(S))
+  counts <- tabulate(match(S, scores), nbins = length(scores))
+  return(list(counts = counts, scores = scores, observedScores = S))
 }
 
 #' this function prepares the sum scores for the SEM computations:
@@ -856,7 +897,6 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
   nit <- ncol(X)
   N <- nrow(X)
 
-  S <- rowSums(X)
   partSUMS <- matrix(NA, N, K)
 
   if (K < nit) {
@@ -880,14 +920,14 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
     d <- nit
   }
 
-  return(list(S = S, partSUMS = partSUMS, d = d, cc = cc))
+  return(list(partSUMS = partSUMS, d = d, cc = cc))
 }
 
 #' this function prepares the output matrix for the SEM computations
 .semPrepareOutMatrix <- function(nit, nc, scrs) {
   scores <- scrs$scores
   counts <- scrs$counts
-  out <- matrix(NA, length(scores), 4)
+  out <- matrix(NA_real_, length(scores), 4, dimnames = list(NULL, c("score", "sem", "counts", "collapsed")))
   out[, 1] <- scores
   out[, 3] <- counts
   out[, 4] <- FALSE
@@ -903,51 +943,29 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
 #' fun is the function that computes the SEM, this one differs for each method
 #' cc is a vector with the number of items in each test part, this is only needed for the Lord's compound method
 .semComputeWithCaseMin <- function(out, S, caseMin, partSUMS, fun, cc = NULL) {
-
-  scores <- out[, 1]
-  counts <- out[, 3]
-  ii <- 1
-  while (ii <= nrow(out)) {
-    if (counts[ii] >= caseMin) {
-      ind <- which(S == scores[ii])
-      out[ii, 2] <- fun(partSUMS, ind, cc)
-      ii <- ii + 1
-    } else {
-      csum <- cumsum(counts[ii:length(counts)])
-      # index of the first score that surpasses the min size in the submatrix with the cumulative sums
-      firstInd <- which(csum >= caseMin)
-      # at the higher end of the score groups, we might encounter that merging groups will not reach the
-      # minsize anymore, so we need to check
-      if (length(firstInd) > 0) {
-        # actual index in the scores and out-matrix
-        firstInd <- firstInd[1]
-        nextInd <- ii + (firstInd - 1)
-        ind <- which(S %in% scores[ii:nextInd])
-        out[ii:nextInd, 2] <- fun(partSUMS, ind, cc)
-        out[ii:nextInd, 4] <- TRUE
-        ii <- nextInd + 1
-      } else {
-        break
-      }
+  scores <- out[, "score"]
+  counts <- out[, "counts"]
+  groupEnds <- integer()
+  groupCount <- 0L
+  for (i in seq_along(counts)) {
+    groupCount <- groupCount + counts[i]
+    if (groupCount >= caseMin) {
+      groupEnds <- c(groupEnds, i)
+      groupCount <- 0L
     }
   }
+  if (length(groupEnds) == 0L)
+    return(out)
 
-  # now lets also do kind of the same from the back to capture the cases at the end that dont reach the min size
-  backInd <- nrow(out)
-  if (counts[backInd] < caseMin) {
-    csum <- cumsum(counts[backInd:1])
-    # index of the first score that surpasses the min size in the submatrix with the cumulative sums
-    firstInd <- which(csum >= caseMin)
-    firstInd <- firstInd[1]
-    # actual index in the scores and out matrix
-    nextInd <- backInd - (firstInd - 1)
-    ind <- which(S %in% scores[backInd:nextInd])
-    out[backInd:nextInd, 2] <- fun(partSUMS, ind, cc)
-    out[backInd:nextInd, 4] <- TRUE
+  # A short tail joins the last whole group so that no respondent belongs to two groups.
+  groupEnds[length(groupEnds)] <- length(scores)
+  groupStarts <- c(1L, utils::head(groupEnds, -1L) + 1L)
+  for (i in seq_along(groupEnds)) {
+    group <- seq.int(groupStarts[i], groupEnds[i])
+    ind <- which(S %in% scores[group])
+    out[group, "sem"] <- fun(partSUMS, ind, cc)
+    out[group, "collapsed"] <- length(group) > 1L
   }
-
-  colnames(out) <- c("score", "sem", "counts", "collapsed")
-
   return(out)
 }
 
@@ -1028,7 +1046,7 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
     keats = switch(as.character(nc),
                    "2" = list(name = "Keats",
                               funString = ".semKeats(dataset, options, scrs)",
-                              dependencies = "keats"),
+                              dependencies = c("keats", "userReliability", "reliabilityValue")),
                    list(name = NA,
                         funString = NA,
                         dependencies = NA)),

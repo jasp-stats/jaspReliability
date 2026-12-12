@@ -336,3 +336,110 @@ test_that("The CI table still says when a method failed to produce estimates", {
   expect_identical(results[["status"]], "complete")
   expect_true(any(grepl("Mollenkopf-Feldt method failed", ciTableFootnotes(results))))
 })
+
+test_that("Fractional item scores preserve respondents and IRT categories", {
+  items <- asrmNumeric
+  items[2, 2] <- NA
+  options <- modifyList(semOptions, list(anova = TRUE, thorndike = FALSE, irt = TRUE))
+
+  scoreTable <- function(data) {
+    fit <- jaspTools::runAnalysis("standardErrorOfMeasurement", data, options, view = FALSE, makeTests = FALSE)
+    rows <- Filter(function(row) row[["counts"]] > 0, coefficientsOf(fit))
+    do.call(rbind, lapply(rows, function(row) unlist(row[c("score", "counts", "anova", "irt")])))
+  }
+
+  integer <- scoreTable(items)
+  fractional <- scoreTable(items / 2)
+  expectedScores <- rowSums(stats::na.omit(items)) / 2
+  expect_equal(fractional[, "score"], sort(unique(expectedScores)))
+  expect_equal(fractional[, "counts"], as.numeric(table(expectedScores)))
+  expect_equal(fractional[, c("anova", "irt")], integer[, c("anova", "irt")] / 2, tolerance = 1e-6)
+})
+
+test_that("Equivalent decimal totals share a score group", {
+  items <- data.frame(item1 = c(0.1, 0.4, 0.3, 0.3), item2 = c(0.2, -0.1, 0, -0.3))
+  counts <- jaspReliability:::.semCounts(items)
+
+  expect_equal(counts[["scores"]], c(0, 0.3))
+  expect_equal(counts[["counts"]], c(1, 3))
+})
+
+test_that("Lord and Keats retain zero SEM at the endpoints of fractional binary scores", {
+  items <- binaryItems[, 1:3]
+  options <- modifyList(binomialOptions, list(variables = names(items), variables.types = rep("nominal", 3),
+                                               lord2 = FALSE, irt = FALSE, pointPlots = FALSE))
+  estimators <- function(data) {
+    fit <- jaspTools::runAnalysis("standardErrorOfMeasurement", data, options, view = FALSE, makeTests = FALSE)
+    do.call(rbind, lapply(coefficientsOf(fit), function(row) unlist(row[c("lord", "keats")])))
+  }
+
+  reference <- estimators(items)
+  fractional <- estimators(0.7 * items)
+  expect_equal(fractional, 0.7 * reference)
+  expect_equal(unname(fractional[c(1L, nrow(fractional)), ]), matrix(0, 2, 2))
+})
+
+test_that("An unattainable minimum group size leaves other SEM methods available", {
+  items <- head(binaryItems, 16)
+  options <- modifyList(binomialOptions, list(anova = TRUE, lord = TRUE, lord2 = FALSE,
+                                               keats = FALSE, irt = FALSE, minimumGroupSize = 20,
+                                               pointPlots = FALSE, sumScoreCiTable = TRUE))
+  fit <- jaspTools::runAnalysis("standardErrorOfMeasurement", items, options, view = FALSE, makeTests = FALSE)
+  rows <- coefficientsOf(fit)
+
+  expect_identical(fit[["status"]], "complete")
+  expect_false(any(vapply(rows, function(row) is.numeric(row[["anova"]]), logical(1))))
+  expect_true(any(vapply(rows, function(row) is.numeric(row[["lord"]]) && row[["lord"]] > 0, logical(1))))
+  expect_match(paste(ciTableFootnotes(fit), collapse = " "), "at least 20 observations.*16")
+})
+
+test_that("Plots explain an unattainable group minimum when the conditional tables are hidden", {
+  options <- modifyList(binomialOptions, list(anova = TRUE, lord = TRUE, lord2 = FALSE, keats = FALSE, irt = FALSE,
+                                               minimumGroupSize = 20, hideTable = TRUE, sumScoreCiTable = FALSE,
+                                               pointPlots = TRUE, sumScoreCiPlots = TRUE))
+  fit <- jaspTools::runAnalysis("standardErrorOfMeasurement", head(binaryItems, 16), options,
+                                 view = FALSE, makeTests = FALSE)
+  output <- fit[["results"]][["semMainContainer"]][["collection"]]
+
+  expect_identical(fit[["status"]], "complete")
+  for (key in c("semMainContainer_pointPlotsContainer", "semMainContainer_ciPlotsContainer")) {
+    plots <- output[[key]][["collection"]]
+    anova <- plots[[paste0(key, "_anovaPlot")]]
+    lord <- plots[[paste0(key, "_lordPlot")]]
+    expect_identical(anova[["status"]], "error")
+    expect_match(anova[["error"]][["errorMessage"]], "at least 20 observations.*16")
+    expect_identical(lord[["status"]], "complete")
+  }
+})
+
+test_that("Feldt computes a score group with one respondent", {
+  scores <- rowSums(binaryItems)
+  items <- binaryItems[c(head(which(scores == 0), 1), head(which(scores == 1), 3),
+                         head(which(scores == 2), 4), head(which(scores == 3), 4),
+                         head(which(scores == 4), 2)), ]
+  options <- modifyList(binomialOptions, list(feldt = TRUE, feldtNumberOfSplits = "2", minimumGroupSize = 1,
+                                               lord = FALSE, lord2 = FALSE, keats = FALSE, irt = FALSE,
+                                               pointPlots = FALSE))
+  fit <- jaspTools::runAnalysis("standardErrorOfMeasurement", items, options, view = FALSE, makeTests = FALSE)
+  first <- coefficientsOf(fit)[[1]]
+  differences <- rowSums(items[, c(1, 3)]) - rowSums(items[, c(2, 4)])
+
+  expect_identical(fit[["status"]], "complete")
+  expect_equal(first[["counts"]], 1)
+  expect_equal(first[["feldt"]], abs(differences[[1]] - mean(differences)))
+})
+
+test_that("A short upper tail joins the whole previous score group", {
+  scores <- rowSums(binaryItems)
+  items <- binaryItems[c(head(which(scores == 2), 8), head(which(scores == 3), 8), head(which(scores == 4), 3)), ]
+  options <- modifyList(binomialOptions, list(anova = TRUE, minimumGroupSize = 10, lord = FALSE,
+                                               lord2 = FALSE, keats = FALSE, irt = FALSE, pointPlots = FALSE))
+  fit <- jaspTools::runAnalysis("standardErrorOfMeasurement", items, options, view = FALSE, makeTests = FALSE)
+  rows <- coefficientsOf(fit)
+  long <- data.frame(response = as.vector(t(items)), person = factor(rep(seq_len(nrow(items)), each = 4)),
+                     item = factor(rep(seq_len(4), times = nrow(items))))
+  expected <- sigma(lm(response ~ person + item, data = long)) * sqrt(4)
+
+  expect_equal(vapply(rows, function(row) row[["counts"]], numeric(1)), c(8, 8, 3))
+  expect_equal(vapply(rows, function(row) row[["anova"]], numeric(1)), rep(expected, 3))
+})
