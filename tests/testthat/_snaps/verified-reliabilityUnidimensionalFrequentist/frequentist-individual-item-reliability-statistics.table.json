@@ -1,0 +1,292 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lower1": 0.7226694737055241,
+      "lower2": 0.7106231044705176,
+      "lower3": 0.7201425846843448,
+      "lower5": 0.45218292161399576,
+      "lower6": 2.3421669130756126,
+      "lower8": 0.805993418667608,
+      "pointEstimate1": 0.7383187236389813,
+      "pointEstimate2": 0.7277016796032497,
+      "pointEstimate3": 0.7365465252831963,
+      "pointEstimate5": 0.48240783030529844,
+      "pointEstimate6": 2.3741734733566706,
+      "pointEstimate8": 0.8280221426555995,
+      "upper1": 0.7539679735724385,
+      "upper2": 0.7447802547359819,
+      "upper3": 0.7529504658820478,
+      "upper5": 0.5115260667662864,
+      "upper6": 2.4061800336377286,
+      "upper8": 0.8512977945933704,
+      "variable": "Question_01"
+    },
+    {
+      "lower1": 0.7089567589058149,
+      "lower2": 0.69620081834582,
+      "lower3": 0.706703449278421,
+      "lower5": 0.5097895057458873,
+      "lower6": 2.7494100527412737,
+      "lower8": 0.923313042152337,
+      "pointEstimate1": 0.7254167785063258,
+      "pointEstimate2": 0.714226029693281,
+      "pointEstimate3": 0.7240045145486628,
+      "pointEstimate5": 0.5378475646923853,
+      "pointEstimate6": 2.7860754570206145,
+      "pointEstimate8": 0.948548245925725,
+      "upper1": 0.7418767981068367,
+      "upper2": 0.7322512410407419,
+      "upper3": 0.7413055798189045,
+      "upper5": 0.5647626302149061,
+      "upper6": 2.8227408612999554,
+      "upper8": 0.975211879276812,
+      "variable": "Question_04"
+    },
+    {
+      "lower1": 0.7200214886952291,
+      "lower2": 0.7074084259356984,
+      "lower3": 0.7185364159162808,
+      "lower5": 0.4590669148025367,
+      "lower6": 2.684997680186771,
+      "lower8": 0.9390257700893865,
+      "pointEstimate1": 0.7358579638230399,
+      "pointEstimate2": 0.7246552783395604,
+      "pointEstimate3": 0.7349807059184867,
+      "pointEstimate5": 0.4890456486684657,
+      "pointEstimate6": 2.722287047841307,
+      "pointEstimate8": 0.9646904207277325,
+      "upper1": 0.7516944389508508,
+      "upper2": 0.7419021307434225,
+      "upper3": 0.7514249959206927,
+      "upper5": 0.5179119006047295,
+      "upper6": 2.759576415495843,
+      "upper8": 0.9918078096281641,
+      "variable": "Question_05"
+    },
+    {
+      "lower1": 0.7201757600876233,
+      "lower2": 0.7135540869366753,
+      "lower3": 0.7191919167768902,
+      "lower5": 0.4427683932766126,
+      "lower6": 2.1837788326417407,
+      "lower8": 1.0921524957469697,
+      "pointEstimate1": 0.7359796871551717,
+      "pointEstimate2": 0.7300262215410444,
+      "pointEstimate3": 0.7353641971269472,
+      "pointEstimate5": 0.47332434656625344,
+      "pointEstimate6": 2.2271489692726565,
+      "pointEstimate8": 1.1220022753163583,
+      "upper1": 0.7517836142227201,
+      "upper2": 0.7464983561454134,
+      "upper3": 0.7515364774770042,
+      "upper5": 0.5027821943172726,
+      "upper6": 2.2705191059035723,
+      "upper8": 1.1535416908564966,
+      "variable": "Question_06"
+    },
+    {
+      "lower1": 0.6880530485553925,
+      "lower2": 0.6854416179212559,
+      "lower3": 0.6902749657804288,
+      "lower5": 0.5460797460664236,
+      "lower6": 2.8811541910332203,
+      "lower8": 1.0730328184646394,
+      "pointEstimate1": 0.7056321084458913,
+      "pointEstimate2": 0.7044218305345272,
+      "pointEstimate3": 0.7087843169958434,
+      "pointEstimate5": 0.5726486101221442,
+      "pointEstimate6": 2.923765071956437,
+      "pointEstimate8": 1.1023600353383076,
+      "upper1": 0.7232111683363901,
+      "upper2": 0.7234020431477985,
+      "upper3": 0.7272936682112581,
+      "upper5": 0.5980666310973549,
+      "upper6": 2.966375952879654,
+      "upper8": 1.1333473087104347,
+      "variable": "Question_07"
+    },
+    {
+      "lower1": 0.7326557294801667,
+      "lower2": 0.7248872775304028,
+      "lower3": 0.7335535573224974,
+      "lower5": 0.37469777923857006,
+      "lower6": 2.2031442717615675,
+      "lower8": 0.8493565482769642,
+      "pointEstimate1": 0.747791822403911,
+      "pointEstimate2": 0.7412689492813057,
+      "pointEstimate3": 0.7491935306517015,
+      "pointEstimate5": 0.407453391591579,
+      "pointEstimate6": 2.236872812135356,
+      "pointEstimate8": 0.8725704363014054,
+      "upper1": 0.7629279153276552,
+      "upper2": 0.7576506210322086,
+      "upper3": 0.7648335039809055,
+      "upper5": 0.43919312855263704,
+      "upper6": 2.270601352509144,
+      "upper8": 0.8970983380570327,
+      "variable": "Question_08"
+    },
+    {
+      "lower1": 0.7372285583494353,
+      "lower2": 0.7326862708531514,
+      "lower3": 0.7398094421640254,
+      "lower5": 0.33531833109032666,
+      "lower6": 2.2469198202127263,
+      "lower8": 0.8537941759790784,
+      "pointEstimate1": 0.7521131957505754,
+      "pointEstimate2": 0.7484933267399363,
+      "pointEstimate3": 0.7549561761009804,
+      "pointEstimate5": 0.3691902042843745,
+      "pointEstimate6": 2.280824581874757,
+      "pointEstimate8": 0.8771293494551713,
+      "upper1": 0.7669978331517155,
+      "upper2": 0.7643003826267212,
+      "upper3": 0.7701029100379354,
+      "upper5": 0.4021088445083669,
+      "upper6": 2.3147293435367873,
+      "upper8": 0.9017854019815511,
+      "variable": "Question_10"
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_itemTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "Item",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pointEstimate1",
+        "overTitle": "McDonald's ω           (if item dropped)",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower1",
+        "overTitle": "McDonald's ω           (if item dropped)",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper1",
+        "overTitle": "McDonald's ω           (if item dropped)",
+        "title": "Upper 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pointEstimate2",
+        "overTitle": "Cronbach's α           (if item dropped)",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower2",
+        "overTitle": "Cronbach's α           (if item dropped)",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper2",
+        "overTitle": "Cronbach's α           (if item dropped)",
+        "title": "Upper 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pointEstimate3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Upper 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pointEstimate5",
+        "overTitle": "Item-rest correlation",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower5",
+        "overTitle": "Item-rest correlation",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper5",
+        "overTitle": "Item-rest correlation",
+        "title": "Upper 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pointEstimate6",
+        "overTitle": "Mean",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower6",
+        "overTitle": "Mean",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper6",
+        "overTitle": "Mean",
+        "title": "Upper 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pointEstimate8",
+        "overTitle": "SD",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower8",
+        "overTitle": "SD",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper8",
+        "overTitle": "SD",
+        "title": "Upper 95% CI",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Frequentist Individual Item Reliability Statistics"
+}

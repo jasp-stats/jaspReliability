@@ -1,0 +1,73 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coefficient": "McDonald's ω",
+      "estimate": 0.7628304698750673,
+      "lower": 0.7488034681735978,
+      "se": 0.007156765028394753,
+      "upper": 0.7768574715765368
+    },
+    {
+      "coefficient": "Cronbach's α",
+      "estimate": 0.7573812635453179,
+      "lower": 0.7424507052753252,
+      "se": 0.007617771748747932,
+      "upper": 0.7723118218153106
+    },
+    {
+      "coefficient": "Guttman's λ2",
+      "estimate": 0.7645529088003854,
+      "lower": 0.7501933376490832,
+      "se": 0.007326446437061392,
+      "upper": 0.7789124799516876
+    },
+    {
+      "coefficient": "Mean",
+      "estimate": 2.507306773351114,
+      "lower": 2.4834994713405365,
+      "se": 0.012146805858865956,
+      "upper": 2.5311140753616916
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_scaleTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coefficient",
+        "title": "Coefficient",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Frequentist Scale Reliability Statistics"
+}

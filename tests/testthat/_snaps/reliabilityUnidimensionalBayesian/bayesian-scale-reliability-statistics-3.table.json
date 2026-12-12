@@ -1,0 +1,73 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coefficient": "McDonald's ω",
+      "estimate": 0.5494759230842787,
+      "lower": 0.43570604897867843,
+      "rHat": 1.0087907132933462,
+      "upper": 0.664754350432929
+    },
+    {
+      "coefficient": "Cronbach's α",
+      "estimate": 0.48597802510750127,
+      "lower": 0.32252569270117953,
+      "rHat": 1.0068801400191698,
+      "upper": 0.639694091225906
+    },
+    {
+      "coefficient": "Guttman's λ2",
+      "estimate": 0.5534149613781683,
+      "lower": 0.44300198060827944,
+      "rHat": 1.0084676522957687,
+      "upper": 0.6693978762700562
+    },
+    {
+      "coefficient": "Average interitem correlation",
+      "estimate": 0.19117446079426093,
+      "lower": 0.10635907358841414,
+      "rHat": 1.0110412991982112,
+      "upper": 0.30740960256822447
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_scaleTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coefficient",
+        "title": "Coefficient",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Posterior median",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rHat",
+        "title": "R-hat",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayesian Scale Reliability Statistics"
+}

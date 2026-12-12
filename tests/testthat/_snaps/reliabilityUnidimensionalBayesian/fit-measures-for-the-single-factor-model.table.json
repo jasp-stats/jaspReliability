@@ -1,0 +1,89 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "cfi": 0.929544182303969,
+      "estimate": "Posterior mean",
+      "lr": 13.090088009608849,
+      "rmsea": 0.13197470091359978,
+      "srmr": 0.061860112775025,
+      "tli": 0.8602372533347871
+    },
+    {
+      "cfi": 0.8456021770642113,
+      "estimate": "90% CI lower bound",
+      "lr": "",
+      "rmsea": 0.023313977070562573,
+      "srmr": "",
+      "tli": 0.693722044278387
+    },
+    {
+      "cfi": 1,
+      "estimate": "90% CI upper bound",
+      "lr": "",
+      "rmsea": 0.22279636577637812,
+      "srmr": "",
+      "tli": 1
+    },
+    {
+      "cfi": 0.9466666666666667,
+      "estimate": "Relative to cutoff",
+      "lr": "",
+      "rmsea": 0.21555555555555556,
+      "srmr": "",
+      "tli": 0.5955555555555555
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "'Relative to cutoff'-row denotes the probability that the B-RMSEA is smaller than\n                         the corresponding cutoff and the probabilities that the B-CFI/TLI are larger than the\n                         corresponding cutoff."
+    }
+  ],
+  "name": "stateContainer_fitTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lr",
+        "title": "B-LR",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "srmr",
+        "title": "B-SRMR",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rmsea",
+        "title": "B-RMSEA",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "cfi",
+        "title": "B-CFI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "tli",
+        "title": "B-TLI",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fit Measures for the Single-Factor Model"
+}

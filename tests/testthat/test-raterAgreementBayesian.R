@@ -11,23 +11,13 @@ set.seed(1)
 results <- runAnalysis("raterAgreementBayesian", testthat::test_path("binaryTestDt.csv"), options)
 
 test_that("Bayesian Cohen's kappa table results match", {
-  table <- results[["results"]][["cohensKappa"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.497309168071882, 0.101456951312119, 0.2248625405901, 0.610314099076576,
-                                      "V1 - V2", 0.361389077347582, 0.549270719208197, 0.00831861661275699,
-                                      0.101477744164802, 0.594926522649455, "V1 - V3", 0.212873342164137,
-                                      0.48120823704866, -0.0152519056512471, 0.065599743656698, 0.515139967514635,
-                                      "V2 - V3", 0.153836357074565))
+  table <- results[["results"]][["cohensKappa"]]
+  jaspTools::expect_snapshot_table(table, "bayesian-cohen-s-kappa")
 })
 
 test_that("Bayesian Fleiss' kappa table results match", {
-  table <- results[["results"]][["fleissKappa"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.502247078591049, 0.0847726200041091, 0.217112915919341, 0.610314099076576,
-                                      "V1 - V2", 0.350679562118738, 0.599705993446189, -0.143144301852982,
-                                      -0.011904994892567, 0.594926522649455, "V1 - V3", 0.135149049441701,
-                                      0.563938371006704, -0.23736733795919, -0.111789382618539, 0.515139967514635,
-                                      "V2 - V3", 0.023679609250933))
+  table <- results[["results"]][["fleissKappa"]]
+  jaspTools::expect_snapshot_table(table, "bayesian-fleiss-kappa")
 })
 
 test_that("Bayesian Cohen's kappa posterior plot matches", {
@@ -71,9 +61,9 @@ test_that("Bayesian weighted Cohen's kappa respects ordered factor levels", {
   options$setSeed         <- TRUE
   set.seed(1)
   results <- runAnalysis("raterAgreementBayesian", df, options)
-  table <- results[["results"]][["cohensKappa"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.354036681660039, 0.683649818542856, "r1 - r2", 0.949148468430387))
+  snapshotTableNode <- results[["results"]][["cohensKappa"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "bayesian-weighted-cohen-s-kappa-respects-ordered-factor-levels")
 })
 
 test_that("Bayesian weighted Cohen's kappa requires ordinal variables", {
@@ -100,10 +90,8 @@ test_that("Bayesian Cohen's kappa uses pairwise complete cases", {
   options$setSeed     <- TRUE
   set.seed(1)
   results <- runAnalysis("raterAgreementBayesian", df, options)
-  table <- results[["results"]][["cohensKappa"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.646968065111668, 6, "r1 - r2", 0.537569858350333, 6, "r1 - r3",
-                                      0.0105306190761147, 6, "r2 - r3"))
+  table <- results[["results"]][["cohensKappa"]]
+  jaspTools::expect_snapshot_table(table, "bayesian-cohen-s-kappa-uses-pairwise-complete-cases")
 })
 
 test_that("Bayesian Cohen's kappa errors cleanly when rater pairs have no overlap", {
@@ -128,12 +116,10 @@ test_that("Bayesian Fleiss' kappa skips pairs whose ratings do not vary", {
   options$setSeed     <- TRUE
   set.seed(1)
   results <- runAnalysis("raterAgreementBayesian", df, options)
-  table <- results[["results"]][["fleissKappa"]][["data"]]
+  snapshotTableNode <- results[["results"]][["fleissKappa"]]
+  table <- snapshotTableNode[["data"]]
   # r2 and r3 are identical, so with the seed set per pair r1 - r2 and r1 - r3 have identical posteriors
-  jaspTools::expect_equal_tables(table,
-                                 list(-0.599865167476499, -0.272496200226045, "r1 - r2", -0.0135617605383569,
-                                      -0.599865167476499, -0.272496200226045, "r1 - r3", -0.0135617605383569,
-                                      "", "", "r2 - r3", ""))
+  jaspTools::expect_snapshot_table(snapshotTableNode, "bayesian-fleiss-kappa-skips-pairs-whose-ratings-do-not-vary")
   footnotes <- vapply(results[["results"]][["fleissKappa"]][["footnotes"]], `[[`, character(1L), "text")
   expect_true("Some rater pairs could not be computed: r2 - r3 (the ratings do not vary)." %in% footnotes)
 })

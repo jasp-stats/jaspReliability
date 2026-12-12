@@ -2654,7 +2654,7 @@
     },
     "jaspTools": {
       "Package": "jaspTools",
-      "Version": "0.21.0",
+      "Version": "0.21.0.9000",
       "Source": "GitHub",
       "Type": "Package",
       "Title": "Helps Preview and Debug JASP Analyses",
@@ -2667,32 +2667,35 @@
       "Imports": [
         "cli",
         "data.table",
+        "digest",
         "httr",
         "jaspSyntax (>= 1.4.2)",
         "jsonlite",
         "lifecycle",
         "pkgload",
+        "R6",
         "remotes",
         "rjson",
         "stringi",
         "stringr",
         "testthat (>= 3.2.2)",
-        "vdiffr (>= 1.0.7)"
+        "vdiffr (>= 1.0.7)",
+        "withr"
       ],
       "Suggests": [
         "ggplot2",
-        "jaspBase",
-        "withr"
+        "jaspBase"
       ],
       "Remotes": "jasp-stats/jaspBase, jasp-stats/jaspSyntax@development",
       "Roxygen": "list(markdown = TRUE)",
       "Config/roxygen2/version": "8.1.0",
+      "Author": "Tim de Jong [aut], Don van den Bergh [ctb, cre], František Bartoš [ctb]",
       "RemoteType": "github",
       "RemoteHost": "api.github.com",
       "RemoteUsername": "jasp-stats",
       "RemoteRepo": "jaspTools",
-      "RemoteRef": "9c63d8941554423c5c7f7eb62a6cc00966fdc824",
-      "RemoteSha": "9c63d8941554423c5c7f7eb62a6cc00966fdc824"
+      "RemoteRef": "54ad87495e11c5de824c4f911401ab53df2f9ef2",
+      "RemoteSha": "54ad87495e11c5de824c4f911401ab53df2f9ef2"
     },
     "jquerylib": {
       "Package": "jquerylib",

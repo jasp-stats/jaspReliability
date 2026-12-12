@@ -1,0 +1,117 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "item": "Question_01",
+      "itemRestCorrelation": 0.4917989109126346
+    },
+    {
+      "item": "Question_02",
+      "itemRestCorrelation": -0.10537112263548515
+    },
+    {
+      "item": "Question_03",
+      "itemRestCorrelation": -0.4347619374729292
+    },
+    {
+      "item": "Question_04",
+      "itemRestCorrelation": 0.5332438662234059
+    },
+    {
+      "item": "Question_05",
+      "itemRestCorrelation": 0.4536053091519317
+    },
+    {
+      "item": "Question_06",
+      "itemRestCorrelation": 0.4778093051711326
+    },
+    {
+      "item": "Question_07",
+      "itemRestCorrelation": 0.5598842514719949
+    },
+    {
+      "item": "Question_08",
+      "itemRestCorrelation": 0.49311216709162425
+    },
+    {
+      "item": "Question_09",
+      "itemRestCorrelation": -0.08117683178135925
+    },
+    {
+      "item": "Question_10",
+      "itemRestCorrelation": 0.3457904837378019
+    },
+    {
+      "item": "Question_11",
+      "itemRestCorrelation": 0.5404731587321223
+    },
+    {
+      "item": "Question_12",
+      "itemRestCorrelation": 0.5185358982769872
+    },
+    {
+      "item": "Question_13",
+      "itemRestCorrelation": 0.5586060708554581
+    },
+    {
+      "item": "Question_14",
+      "itemRestCorrelation": 0.5281392412515498
+    },
+    {
+      "item": "Question_15",
+      "itemRestCorrelation": 0.45704762863030335
+    },
+    {
+      "item": "Question_16",
+      "itemRestCorrelation": 0.5248774648996689
+    },
+    {
+      "item": "Question_17",
+      "itemRestCorrelation": 0.5683845350268145
+    },
+    {
+      "item": "Question_18",
+      "itemRestCorrelation": 0.5782635489196213
+    },
+    {
+      "item": "Question_19",
+      "itemRestCorrelation": -0.24795684602194012
+    },
+    {
+      "item": "Question_20",
+      "itemRestCorrelation": 0.265420749483935
+    },
+    {
+      "item": "Question_21",
+      "itemRestCorrelation": 0.5142011555277175
+    },
+    {
+      "item": "Question_22",
+      "itemRestCorrelation": -0.12080028417148908
+    },
+    {
+      "item": "Question_23",
+      "itemRestCorrelation": -0.012798736682763608
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_itemTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "item",
+        "title": "Item",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "itemRestCorrelation",
+        "title": "Item-rest correlation",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayesian Individual Item Reliability Statistics"
+}

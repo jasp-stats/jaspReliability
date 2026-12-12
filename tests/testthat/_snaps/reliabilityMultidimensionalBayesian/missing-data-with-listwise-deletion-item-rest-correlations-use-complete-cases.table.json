@@ -1,0 +1,49 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "item": "contNormal",
+      "itemRestCorrelation": -0.15194485049658096
+    },
+    {
+      "item": "contcor1",
+      "itemRestCorrelation": -0.08159275568939761
+    },
+    {
+      "item": "contcor2",
+      "itemRestCorrelation": 0.039845325317027745
+    },
+    {
+      "item": "debMiss30",
+      "itemRestCorrelation": 0.026015555242828906
+    },
+    {
+      "item": "contGamma",
+      "itemRestCorrelation": 0.16720863647041614
+    },
+    {
+      "item": "contOutlier",
+      "itemRestCorrelation": 0.034390343938351074
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_itemTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "item",
+        "title": "Item",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "itemRestCorrelation",
+        "title": "Item-rest correlation",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayesian Individual Item Reliability Statistics"
+}

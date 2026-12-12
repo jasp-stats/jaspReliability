@@ -1,0 +1,130 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "CIL": "",
+      "CIU": "",
+      "SE": "",
+      "cKappa": 0.11498443376559522,
+      "ratings": "Average kappa"
+    },
+    {
+      "CIL": 0.09246797378116117,
+      "CIU": 0.3576065418671252,
+      "SE": 0.06763863269359624,
+      "cKappa": 0.2250372578241432,
+      "ratings": "V1 - V2"
+    },
+    {
+      "CIL": -0.00101486089827027,
+      "CIU": 0.20341166515925552,
+      "SE": 0.05215058227345405,
+      "cKappa": 0.10119840213049262,
+      "ratings": "V1 - V3"
+    },
+    {
+      "CIL": 0.05763429267369227,
+      "CIU": 0.3098879927951085,
+      "SE": 0.0643516161804914,
+      "cKappa": 0.1837611427344004,
+      "ratings": "V1 - V4"
+    },
+    {
+      "CIL": -0.024022348502813456,
+      "CIU": 0.2213567046251648,
+      "SE": 0.06259784747666207,
+      "cKappa": 0.09866717806117567,
+      "ratings": "V1 - V5"
+    },
+    {
+      "CIL": -0.020001978749108987,
+      "CIU": 0.15102317335411874,
+      "SE": 0.043629667037826295,
+      "cKappa": 0.06551059730250487,
+      "ratings": "V2 - V3"
+    },
+    {
+      "CIL": -0.08827755718526167,
+      "CIU": 0.13990931558759967,
+      "SE": 0.0582120065911339,
+      "cKappa": 0.02581587920116899,
+      "ratings": "V2 - V4"
+    },
+    {
+      "CIL": 0.07620659291755846,
+      "CIU": 0.33762157180028596,
+      "SE": 0.06668872003382093,
+      "cKappa": 0.20691408235892222,
+      "ratings": "V2 - V5"
+    },
+    {
+      "CIL": -0.03250926967006196,
+      "CIU": 0.2575595040973906,
+      "SE": 0.07399849590489369,
+      "cKappa": 0.11252511721366432,
+      "ratings": "V3 - V4"
+    },
+    {
+      "CIL": -0.03170778802371791,
+      "CIU": 0.09694603554530437,
+      "SE": 0.032820456034862694,
+      "cKappa": 0.03261912376079323,
+      "ratings": "V3 - V5"
+    },
+    {
+      "CIL": 0.009075977515374173,
+      "CIU": 0.1865151366219994,
+      "SE": 0.04526592338079748,
+      "cKappa": 0.09779555706868678,
+      "ratings": "V4 - V5"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "200 subjects/items and 5 raters/measurements. Confidence intervals are asymptotic."
+    }
+  ],
+  "name": "cohensKappa",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "ratings",
+        "title": "Ratings",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "cKappa",
+        "title": "kappa",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SE",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "CIL",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "CIU",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Cohen's kappa"
+}

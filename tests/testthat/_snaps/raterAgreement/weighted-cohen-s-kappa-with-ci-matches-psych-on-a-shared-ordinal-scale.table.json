@@ -1,0 +1,81 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "CIL": "",
+      "CIU": "",
+      "SE": "",
+      "cKappa": 0.29305300401442463,
+      "ratings": "Average kappa"
+    },
+    {
+      "CIL": 0.43904800204192895,
+      "CIU": 0.9812418530305347,
+      "SE": 0.13831729951809366,
+      "cKappa": 0.7101449275362318,
+      "ratings": "r1 - r2"
+    },
+    {
+      "CIL": -0.45569667942233427,
+      "CIU": 0.7655558343519115,
+      "SE": 0.3115497334153408,
+      "cKappa": 0.1549295774647886,
+      "ratings": "r1 - r3"
+    },
+    {
+      "CIL": -0.5471505886333644,
+      "CIU": 0.5753196027178714,
+      "SE": 0.286349698312096,
+      "cKappa": 0.014084507042253539,
+      "ratings": "r2 - r3"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "10 subjects/items and 3 raters/measurements. Confidence intervals are asymptotic."
+    }
+  ],
+  "name": "cohensKappa",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "ratings",
+        "title": "Ratings",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "cKappa",
+        "title": "kappa",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SE",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "CIL",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "CIU",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Cohen's kappa"
+}

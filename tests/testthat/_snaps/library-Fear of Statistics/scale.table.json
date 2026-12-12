@@ -1,0 +1,81 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coefficient": "Cronbach's α",
+      "estimate": 0.8208362104684461,
+      "lower": 0.8098861363697838,
+      "se": 0.005586875159459645,
+      "upper": 0.8317862845671085
+    },
+    {
+      "coefficient": "Average interitem correlation",
+      "estimate": 0.36824438978258156,
+      "lower": 0.35118215154900584,
+      "se": 0.008705383552024677,
+      "upper": 0.3853066280161573
+    },
+    {
+      "coefficient": "Mean",
+      "estimate": 23.868922598210812,
+      "lower": 23.67092214957643,
+      "se": 0.10102249337037954,
+      "upper": 24.066923046845194
+    },
+    {
+      "coefficient": "SD",
+      "estimate": 5.122348489976204,
+      "lower": 4.986073389054266,
+      "se": 0.06725504859166899,
+      "upper": 5.266337393671794
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Reverse scoring used each reverse-scored item's observed minimum and maximum."
+    }
+  ],
+  "name": "stateContainer_scaleTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coefficient",
+        "title": "Coefficient",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Frequentist Scale Reliability Statistics"
+}

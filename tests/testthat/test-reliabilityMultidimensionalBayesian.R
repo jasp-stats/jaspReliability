@@ -37,46 +37,23 @@ test_that("Analysis completes without errors", {
 })
 
 test_that("Bayesian Scale Reliability Statistics table results match", {
-  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("McDonald's <unicode><unicode>", 0.780189088627406, 0.767445970684284,
-         1.01484927321525, 0.793349865861184, "McDonald's <unicode><unicode>",
-         0.763321734422218, 0.749481389834821, 1.02186376750489, 0.777016384422387,
-         "Average interitem correlation", 0.130074006470925, "", "",
-         "", "Mean", 61.437183975107, "", "", "", "SD", 9.01983558246063,
-         "", "", ""))
+  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]]
+  jaspTools::expect_snapshot_table(table, "bayesian-scale-reliability-statistics")
 })
 
 test_that("Bayesian Individual Item Reliability Statistics table results match", {
-  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("Question_01", 0.491798910912644, "Question_02", -0.105371122635483,
-         "Question_03", -0.434761937472932, "Question_04", 0.533243866223406,
-         "Question_05", 0.453605309151933, "Question_06", 0.477809305171136,
-         "Question_07", 0.559884251471989, "Question_08", 0.493112167091624,
-         "Question_09", -0.0811768317813592, "Question_10", 0.345790483737811,
-         "Question_11", 0.540473158732128, "Question_12", 0.518535898276985,
-         "Question_13", 0.558606070855461, "Question_14", 0.528139241251555,
-         "Question_15", 0.457047628630301, "Question_16", 0.524877464899673,
-         "Question_17", 0.568384535026814, "Question_18", 0.578263548919627,
-         "Question_19", -0.247956846021939, "Question_20", 0.265420749483938,
-         "Question_21", 0.514201155527712, "Question_22", -0.120800284171491,
-         "Question_23", -0.0127987366827629))
+  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]]
+  jaspTools::expect_snapshot_table(table, "bayesian-individual-item-reliability-statistics")
 })
 
 test_that("Probability table results match", {
-  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_probabilityTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("McDonald's <unicode><unicode>", 1, "McDonald's <unicode><unicode>", 1))
+  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_probabilityTable"]]
+  jaspTools::expect_snapshot_table(table, "probability")
 })
 
 test_that("Fit measures table results match", {
-  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_fitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("Point estimate", 4504.33615737775, 0.0880578185559675, 0.0628897101084209,
-         "90% CI lower bound", "", 0.087719045837083, 0.0638424260927066,
-         "90% CI upper bound", "", 0.0884396351435885, 0.0682371103290602,
-         "Relative to cutoff", "", 0, ""))
+  table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_fitTable"]]
+  jaspTools::expect_snapshot_table(table, "fit-measures")
 })
 
 
@@ -183,12 +160,8 @@ set.seed(1)
 resultsPlots <- runAnalysis("reliabilityMultidimensionalBayesian", "Reliability.csv", optionsPlots, makeTests = FALSE)
 
 test_that("Bayesian Scale Reliability Statistics table anchors the plot run", {
-  table <- resultsPlots[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("McDonald's <unicode><unicode>", 0.578143408799999, 0.556397832369372,
-         0.59545593378841, "McDonald's <unicode><unicode>", "", "", "",
-         "Average interitem correlation", 0.101362519780686, "", "", "Mean",
-         19.4791909762738, "", "", "SD", 3.57246477368688, "", ""))
+  table <- resultsPlots[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]]
+  jaspTools::expect_snapshot_table(table, "bayesian-scale-reliability-statistics-table-anchors-the-plot-run")
 })
 
 test_that("Posterior plot omega_t matches", {
@@ -249,24 +222,16 @@ set.seed(1)
 resultsMissImp <- runAnalysis("reliabilityMultidimensionalBayesian", "test.csv", optionsMiss, makeTests = FALSE)
 
 test_that("Missing data with Bayesian imputation: scale table matches", {
-  table <- resultsMissImp[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("McDonald's <unicode><unicode>", 0.019340538119256, 0.000442576423266648,
-         0.0593915898253003, "McDonald's <unicode><unicode>", 0.00705767855380868,
-         1.13757216238552e-08, 0.0292217131671469, "Average interitem correlation",
-         0.036435948452956, "", "", "Mean", 10.1825294300143, "", "", "SD",
-         24.5540789060966, "", ""))
+  table <- resultsMissImp[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]]
+  jaspTools::expect_snapshot_table(table, "missing-data-with-bayesian-imputation-scale")
 })
 
 # sum and rest scores exist only for complete rows, so under imputation the scale mean and SD and
 # the item-rest correlations equal the listwise ones below; a missing item used to count as 0
 # (jasp-issues#4726)
 test_that("Missing data with Bayesian imputation: item-rest correlations match", {
-  table <- resultsMissImp[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("contNormal", -0.151944850496581, "contcor1", -0.0815927556893976,
-         "contcor2", 0.0398453253170278, "debMiss30", 0.0260155552428289,
-         "contGamma", 0.167208636470416, "contOutlier", 0.0343903439383511))
+  table <- resultsMissImp[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]]
+  jaspTools::expect_snapshot_table(table, "missing-data-with-bayesian-imputation-item-rest-correlations")
 })
 
 optionsMiss$naAction <- "listwise"
@@ -275,23 +240,15 @@ set.seed(1)
 resultsMissLw <- runAnalysis("reliabilityMultidimensionalBayesian", "test.csv", optionsMiss, makeTests = FALSE)
 
 test_that("Missing data with listwise deletion: scale table matches", {
-  table <- resultsMissLw[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("McDonald's <unicode><unicode>", 0.443076207877799, 0.000936239739393275,
-         0.875328892364313, "McDonald's <unicode><unicode>", 0.0595893661324344,
-         3.26102311674882e-06, 0.184228922172945, "Average interitem correlation",
-         0.0435069256927236, "", "", "Mean", 10.1825294300143, "", "", "SD",
-         24.5540789060966, "", ""))
+  table <- resultsMissLw[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]]
+  jaspTools::expect_snapshot_table(table, "missing-data-with-listwise-deletion-scale")
 })
 
 # listwise deletion must restrict the item-rest correlations to the complete cases the fit used
 # (70 of 100 rows are complete)
 test_that("Missing data with listwise deletion: item-rest correlations use complete cases", {
-  table <- resultsMissLw[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("contNormal", -0.151944850496581, "contcor1", -0.0815927556893976,
-         "contcor2", 0.0398453253170278, "debMiss30", 0.0260155552428289,
-         "contGamma", 0.167208636470416, "contOutlier", 0.0343903439383511))
+  table <- resultsMissLw[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]]
+  jaspTools::expect_snapshot_table(table, "missing-data-with-listwise-deletion-item-rest-correlations-use-complete-cases")
 })
 
 # the synthetic datasets in the PPC must have as many rows as the fit had complete cases (70, not
@@ -419,24 +376,13 @@ set.seed(1)
 resultsRev <- runAnalysis("reliabilityMultidimensionalBayesian", "Reliability.csv", optionsRev, makeTests = FALSE)
 
 test_that("Reverse-scaled item: scale table matches", {
-  table <- resultsRev[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("McDonald's <unicode><unicode>", 0.678836904330263, 0.661472639189372,
-         0.69897175075815, "McDonald's <unicode><unicode>", 0.645234337055706,
-         0.619086701485578, 0.666880329142608, "Average interitem correlation",
-         0.131480124530591, "", "", "Mean", 32.7740178918709, "", "",
-         "SD", 5.08869596388986, "", ""))
+  table <- resultsRev[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]]
+  jaspTools::expect_snapshot_table(table, "reverse-scaled-item-scale")
 })
 
 test_that("Reverse-scaled item: item-rest correlations match and footnote is shown", {
   itemTable <- resultsRev[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]]
-  jaspTools::expect_equal_tables(itemTable[["data"]],
-    list("Question_01", 0.449010913838358, "Question_02", 0.0490884658992861,
-         "Question_03", -0.469882320342349, "Question_04", 0.497239560605097,
-         "Question_05", 0.450668111762472, "Question_06", 0.442440207570404,
-         "Question_07", 0.521075744378894, "Question_08", 0.465121574342944,
-         "Question_09", -0.167026025243398, "Question_10", 0.339092272012501,
-         "Question_11", 0.518948633030988, "Question_12", 0.456211948190079))
+  jaspTools::expect_snapshot_table(itemTable, "reverse-scaled-item-item-rest-correlations-match-and-footnote-is-shown")
   footnotes <- vapply(itemTable[["footnotes"]], function(f) f[["text"]], character(1))
   expect_true(any(grepl("reverse", footnotes, ignore.case = TRUE)))
 })
