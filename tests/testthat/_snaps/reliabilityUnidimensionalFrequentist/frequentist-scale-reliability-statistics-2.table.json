@@ -57,6 +57,13 @@
       "myOrder": 0,
       "rows": null,
       "symbol": "<em>Note.<\/em>",
+      "text": "Reverse scoring used each reverse-scored item's observed minimum and maximum."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
       "text": "Scale scores and rest scores are only computed for the 70 of 100 observations without missing values."
     }
   ],

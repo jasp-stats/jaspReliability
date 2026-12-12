@@ -30,7 +30,15 @@
       "upper": 5.266337393671794
     }
   ],
-  "footnotes": [],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Reverse scoring used each reverse-scored item's observed minimum and maximum."
+    }
+  ],
   "name": "stateContainer_scaleTable",
   "overTitle": false,
   "schema": {

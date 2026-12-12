@@ -29,7 +29,14 @@
       "myOrder": 0,
       "rows": null,
       "symbol": "<em>Note.<\/em>",
-      "text": "The following item correlated negatively with the scale: V3. Variables V1 and V2 correlated perfectly.  Omega calculation with CFA failed.\n                                                    Try changing to PFA in 'Advanced Options'. "
+      "text": "Omega calculation with CFA failed.\n                                                    Try changing to PFA in 'Advanced Options'. "
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The following item correlated negatively with the scale: V3. Variables V1 and V2 correlated perfectly. "
     }
   ],
   "name": "stateContainer_scaleTable",
