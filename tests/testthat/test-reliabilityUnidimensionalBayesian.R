@@ -149,10 +149,10 @@ test_that("Split-half coefficient plot matches", {
 test_that("Probability that Reliability Coefficient is Larger than 0.10 and Smaller than 0.30 table results match", {
   table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.0577777777777778, 0.265959822267112, "McDonald's <unicode>",
-                                      0.02, 0.216415599444382, "Cronbach's <unicode>", 0.0466666666666667,
-                                      0.118807490541185, "Guttman's <unicode>2", 0.0311111111111111,
-                                      0.18514520099322, "Split-half coefficient"))
+                                 list(0.0577777777777778, 0.23, "McDonald's <unicode>",
+                                      0.02, 0.0735, "Cronbach's <unicode>", 0.0466666666666667,
+                                      0.078, "Guttman's <unicode>2", 0.0311111111111111,
+                                      0.0725, "Split-half coefficient"))
 })
 
 test_that("Bayesian Scale Reliability Statistics table results match", {
@@ -260,7 +260,7 @@ test_that("McDonald's omega plot matches with adjusted priors", {
 test_that("Probability that Reliability Statistic is Larger than 0.70 and Smaller than 1.00 table results match with adjusted priors", {
   table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.3, 0.521665798540962, "McDonald's <unicode>", 0.99, 0.103837082022117,
+                                 list(0.3, 0.517, "McDonald's <unicode>", 0.99, 0.073,
                                       "Guttman's <unicode>2"))
 })
 
@@ -349,9 +349,9 @@ test_that("Coefficient omega plot matches", {
 test_that("Probability that Reliability Coefficient is Larger than 0.20 and Smaller than 0.50 table results match", {
   table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.211111111111111, 0.322257519253291, "Coefficient <unicode>",
-                                      0.546666666666667, 0.327288686204119, "Coefficient <unicode>",
-                                      0.206666666666667, 0.233840603713808, "Guttman's <unicode>2"
+                                 list(0.211111111111111, 0.2935, "Coefficient <unicode>",
+                                      0.546666666666667, 0.119, "Coefficient <unicode>",
+                                      0.206666666666667, 0.1615, "Guttman's <unicode>2"
                                  ))
 })
 
@@ -485,4 +485,73 @@ test_that("Bayesian analysis without complete rows gives empty score statistics 
   expect_true(all(vapply(scaleRows, function(x) identical(x[["estimate"]], ""), logical(1))))
   itemTable <- resultsPm[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]]
   expect_true(any(grepl("only 0 of 40 are complete", vapply(itemTable[["footnotes"]], `[[`, "", "text"))))
+})
+
+test_that("Bayesian omega fit measures with imputation report only SRMR", {
+  set.seed(4726)
+  factorScore <- rnorm(80)
+  items <- as.data.frame(replicate(4, factorScore + rnorm(80, sd = 0.7)))
+  items[cbind(seq_len(nrow(items)), rep(1:4, length.out = nrow(items)))] <- NA
+  opts <- jaspTools::analysisOptions("reliabilityUnidimensionalBayesian")
+  opts$variables <- names(items)
+  opts$scaleOmega <- TRUE
+  opts$omegaFitMeasures <- TRUE
+  opts$pointEstimate <- "median"
+  opts$samples <- 200
+  opts$chains <- 2
+  opts$setSeed <- TRUE
+
+  fit <- jaspTools::runAnalysis("reliabilityUnidimensionalBayesian", items, opts, view = FALSE)
+  table <- fit[["results"]][["stateContainer"]][["collection"]][["stateContainer_fitTable"]]
+  expect_identical(fit[["status"]], "complete")
+  expect_length(table[["data"]], 1L)
+  row <- table[["data"]][[1]]
+  expect_identical(row[["estimate"]], "At posterior mean parameters")
+  expect_true(is.finite(row[["srmr"]]))
+  expect_false(any(vapply(row[c("lr", "rmsea", "cfi", "tli")], is.numeric, logical(1))))
+  expect_match(table[["footnotes"]][[1]][["text"]], "unavailable with Bayesian imputation")
+})
+
+test_that("The prior probability of positive alpha includes negative draws in its denominator", {
+  items <- read.csv(testthat::test_path("asrm.csv"))
+  opts <- jaspTools::analysisOptions("reliabilityUnidimensionalBayesian")
+  opts$variables <- names(items)
+  opts$scaleOmega <- FALSE
+  opts$scaleAlpha <- TRUE
+  opts$probabilityTable <- TRUE
+  opts$probabilityTableLowerBound <- 0
+  opts$probabilityTableUpperBound <- 1
+  opts$samples <- 200
+  opts$chains <- 2
+  opts$setSeed <- TRUE
+
+  fit <- jaspTools::runAnalysis("reliabilityUnidimensionalBayesian", items, opts, view = FALSE)
+  table <- fit[["results"]][["stateContainer"]][["collection"]][["stateContainer_probabilityTable"]]
+  probability <- table[["data"]][[1]][["prior"]]
+  expect_gt(probability, 0.2)
+  expect_lt(probability, 0.6)
+})
+
+test_that("Bayesian omega identifies when results use a two-item model", {
+  items <- read.csv(testthat::test_path("asrm.csv"))[, 1:3]
+  opts <- jaspTools::analysisOptions("reliabilityUnidimensionalBayesian")
+  opts$scaleOmega <- TRUE
+  opts$samples <- 200
+  opts$chains <- 2
+  opts$setSeed <- TRUE
+  fitTable <- function(variables, dropItem, outputName) {
+    opts$variables <- variables
+    opts$itemDeletedOmega <- dropItem
+    fit <- jaspTools::runAnalysis("reliabilityUnidimensionalBayesian", items, opts, view = FALSE)
+    fit[["results"]][["stateContainer"]][["collection"]][[outputName]]
+  }
+
+  scale <- fitTable(names(items)[1:2], FALSE, "stateContainer_scaleTable")
+  item <- fitTable(names(items), TRUE, "stateContainer_itemTable")
+  expect_true(is.finite(scale[["data"]][[1]][["estimate"]]))
+  expect_true(is.finite(item[["data"]][[1]][["postMean1"]]))
+  for (table in list(scale, item)) {
+    notes <- vapply(table[["footnotes"]], `[[`, "", "text")
+    expect_true(any(grepl("With two items.*prior determines", notes)))
+  }
 })

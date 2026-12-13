@@ -218,7 +218,8 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
         }
       }
       stateContainer <- .getStateContainerB(jaspResults)
-      stateContainer[["gibbsCor"]] <- createJaspState(out, dependencies = c("coefficientType", "averageInterItemCorrelation", "scaleSplithalf"))
+      stateContainer[["gibbsCor"]] <- createJaspState(out, dependencies = c("coefficientType", "averageInterItemCorrelation", "scaleSplithalf",
+                                                                           "inverseWishartPriorScale", "inverseWishartPriorDf"))
     } else {
       return()
     }
@@ -967,7 +968,7 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
 
     stateContainer <- .getStateContainerB(jaspResults)
     stateContainer[["itemResultsObj"]] <- createJaspState(out, dependencies = c("itemDeletedOmega",  "itemDeletedAlpha",
-                                                                                "itemDeletedLambda2", "itemCiLevel", "itemDeletedSplitHalf",
+                                                                                "itemDeletedLambda2", "itemCiLevel", "itemDeletedSplithalf", "scaleSplithalf",
                                                                                 "itemRestCorrelation", "itemMean", "itemSd", "itemVar",
                                                                                 "inverseWishartPriorScale", "inverseWishartPriorDf", "inverseGammaPriorShape", "inverseGammaPriorScale",
                                                                                 "coefficientType", "pointEstimate", "normalPriorMean"))
@@ -981,8 +982,9 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
 # see https://www.rdocumentation.org/packages/blavaan/versions/0.3-17/topics/blavFitIndices
 
 .BayesianOmegaFitMeasures <- function(jaspResults, dataset, options, model) {
-  if (!is.null(.getStateContainerB(jaspResults)[["omegaFitMeasuresObj"]]$object))
-    return(.getStateContainerB(jaspResults)[["omegaFitMeasuresObj"]]$object)
+  stateContainer <- .getStateContainerB(jaspResults)
+  if (!is.null(stateContainer[["omegaFitMeasuresObj"]]$object))
+    return(stateContainer[["omegaFitMeasuresObj"]]$object)
 
   out <- model[["omegaFitMeasures"]]
   if (is.null(out)) {
@@ -991,12 +993,25 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
 
   if (options[["scaleOmega"]] && options[["omegaFitMeasures"]] && is.null(model[["empty"]])) {
 
+    fitDependencies <- c("scaleOmega", "omegaFitMeasures", "inverseGammaPriorShape", "inverseGammaPriorScale", "normalPriorMean")
     n <- nrow(dataset)
     k <- ncol(dataset)
     pstar <- k * (k + 1) / 2 # unique elements in the covariance matrix, variances + covariances
     # cdat <- .rescale(cov(dataset), n) # rescale to n, not n-1
     dataset <- scale(dataset, scale = FALSE)
     cdat <- cov(dataset, use = model[["use.cases"]])
+    lsm <- apply(model[["singleFactor"]][["loadings"]], 3, mean)
+    psm <- apply(model[["singleFactor"]][["residuals"]], 3, mean)
+    implM <- tcrossprod(lsm) + diag(psm) # mean implied covariance matrix
+
+    # The LR, RMSEA, CFI, and TLI calculations require complete data. SRMR can
+    # still compare the model-implied covariance to the pairwise covariance.
+    if (model[["pairwise"]]) {
+      out <- list(srmr = .SRMR(cdat, implM))
+      stateContainer[["omegaFitMeasuresObj"]] <- createJaspState(out, dependencies = fitDependencies)
+      return(out)
+    }
+
     implieds <- .implCovs(model[["singleFactor"]][["loadings"]],
                           model[["singleFactor"]][["residuals"]],
                           model[["singleFactor"]][["factor_var"]])
@@ -1009,9 +1024,6 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
     LL1 <- sum(.dmultinorm(dataset, cdat)) # loglikelihood saturated model
     LR_obs <- apply(implieds, c(1, 2), .LRblav, data = dataset, basell = LL1, callback = progressbarTick) # loglikelihoods tested model
 
-    lsm <- apply(model[["singleFactor"]][["loadings"]], 3, mean)
-    psm <- apply(model[["singleFactor"]][["residuals"]], 3, mean)
-    implM <- tcrossprod(lsm) + diag(psm) # mean implied covariance matrix
     Dtm <- .LRblav(dataset, implM, LL1) # deviance of the mean model implied cov matrix
     out[["lr"]] <- Dtm
 
@@ -1029,8 +1041,8 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
                                                 a0 = options[["inverseGammaPriorShape"]], b0 = options[["inverseGammaPriorScale"]],
                                                 m0 = options[["normalPriorMean"]]), silent = TRUE)
 
-    if (model[["pairwise"]] && inherits(res_null, "try-error")) {
-      .quitAnalysis(gettext("Sampling the posterior null model failed. Try changing to 'Exclude cases listwise' in 'Advanced Options'"))
+    if (inherits(res_null, "try-error")) {
+      .quitAnalysis(gettext("Sampling the posterior null model failed."))
     }
 
     ps_null <- res_null$psi
@@ -1061,9 +1073,7 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
     out[["tli"]] <- tlis
 
 
-    stateContainer <- .getStateContainerB(jaspResults)
-    stateContainer[["omegaFitMeasuresObj"]] <- createJaspState(out, dependencies = c("scaleOmega", "inverseGammaPriorShape", "inverseGammaPriorScale",
-                                                                                "normalPriorMean", "omegaFitMeasures"))
+    stateContainer[["omegaFitMeasuresObj"]] <- createJaspState(out, dependencies = fitDependencies)
   }
 
   return(out)
@@ -1138,6 +1148,8 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
   }
   if (any(unlist(options[c("scaleMean", "scaleVar", "scaleSd")])) && isTRUE(model[["scoresFootnote"]] != ""))
     scaleTable$addFootnote(model[["scoresFootnote"]])
+  if (options[["scaleOmega"]] && isTRUE(model[["k"]] == 2L))
+    scaleTable$addFootnote(.BayesianTwoItemOmegaNote())
 
   return()
 }
@@ -1155,8 +1167,8 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
   itemTable$info <- gettext("Bayesian item-level reliability: posterior estimates of the scale coefficient if each item were dropped, and item-rest correlations.")
 
   itemTable$dependOn(options = c("itemDeletedOmega",  "itemDeletedAlpha",  "itemDeletedLambda2",
-                                 "itemCiLevel", "itemRestCorrelation", "itemMean", "itemSd",
-                                 "scaleAlpha", "scaleOmega", "scaleLambda2"))
+                                 "itemCiLevel", "itemRestCorrelation", "itemMean", "itemSd", "itemDeletedSplithalf",
+                                 "scaleAlpha", "scaleOmega", "scaleLambda2", "scaleSplithalf"))
 
   itemTable$addColumnInfo(name = "variable", title = gettext("Item"), type = "string")
 
@@ -1237,12 +1249,18 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
   }
   if (options[["itemRestCorrelation"]] && isTRUE(model[["scoresFootnote"]] != ""))
     itemTable$addFootnote(model[["scoresFootnote"]])
+  if (options[["itemDeletedOmega"]] && isTRUE(model[["k"]] == 3L))
+    itemTable$addFootnote(.BayesianTwoItemOmegaNote(), colNames = c("postMean1", "lower1", "upper1"))
 
   itemTable$position <- 2
   stateContainer <- .getStateContainerB(jaspResults)
   stateContainer[["itemTable"]] <- itemTable
 
   return()
+}
+
+.BayesianTwoItemOmegaNote <- function() {
+  gettext("With two items, different factor loadings can fit the same covariance and imply different values of McDonald's omega. The prior determines the relative support for these values.")
 }
 
 
@@ -1265,7 +1283,10 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
   probabilityTable <- createJaspTable(
     gettextf("Probability that Reliability Coefficient is Larger than %1$.2f and Smaller than %2$.2f", low, high))
   probabilityTable$info <- gettext("Posterior and prior probability that each reliability coefficient falls within the specified interval.")
-  probabilityTable$dependOn(options = c("probabilityTableLowerBound", "probabilityTable", "probabilityTableUpperBound"))
+  probabilityTable$dependOn(options = c("probabilityTableLowerBound", "probabilityTable", "probabilityTableUpperBound",
+                                         "scaleOmega", "scaleAlpha", "scaleLambda2", "scaleSplithalf", "coefficientType",
+                                         "inverseWishartPriorScale", "inverseWishartPriorDf", "inverseGammaPriorShape",
+                                         "inverseGammaPriorScale", "normalPriorMean"))
 
   overTitle <- gettext("Probability")
   probabilityTable$addColumnInfo(name = "statistic", title = gettext("Coefficient"), type = "string")
@@ -1281,11 +1302,6 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
 
     n.item <- model[["k"]]
 
-    end <- 512
-    xx <- seq(0, 1, length.out = 512)
-    poslow <- end - sum(xx > low)
-    poshigh <- end - sum(xx > high)
-
     probsPost <- numeric(sum(selected))
     probsPrior <- numeric(sum(selected))
 
@@ -1293,7 +1309,7 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
       nm <- names(idxSelected[i])
 
       samp_tmp <- as.vector(model[[nm]][["samp"]])
-      probsPost[i] <- mean(samp_tmp > low) - mean(samp_tmp > high)
+      probsPost[i] <- mean(samp_tmp > low & samp_tmp < high)
 
       if (nm == "scaleOmega") {
         startProgressbar(2e3)
@@ -1304,8 +1320,7 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
                             options[["inverseGammaPriorShape"]], options[["inverseGammaPriorScale"]], options[["normalPriorMean"]],
                             standardized = options[["coefficientType"]] == "standardized")
 
-      probsPrior[i] <- sum(prior[["y"]][poslow:end]) / sum(prior[["y"]]) -
-        sum(prior[["y"]][poshigh:end]) / sum(prior[["y"]])
+      probsPrior[i] <- mean(prior > low & prior < high)
 
     }
 
@@ -1336,7 +1351,7 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
   fitTable$info <- gettext("Bayesian fit indices for the single-factor model underlying McDonald's omega.")
 
   fitTable$dependOn(options = c("scaleOmega", "omegaFitMeasures", "omegaFitMeasuresCutoffRmsea", "omegaFitMeasuresCutoffCfiTli", "pointEstimate",
-                                "omegaFitMeasuresCiLevel"))
+                                "omegaFitMeasuresCiLevel", "inverseGammaPriorShape", "inverseGammaPriorScale", "normalPriorMean"))
 
   fitTable$addColumnInfo(name = "estimate", title = gettext("Estimate"), type = "string")
 
@@ -1355,25 +1370,31 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
 
   if (options[["scaleOmega"]] && options[["omegaFitMeasures"]] && is.null(model[["empty"]])) {
 
-    pointEstimates <- vapply(model[["omegaFitMeasures"]], .getPointEstFun(options[["pointEstimate"]]), numeric(1))
+    if (model[["pairwise"]]) {
+      fitTable$setData(data.frame(estimate = gettext("At posterior mean parameters"),
+                                 srmr = model[["omegaFitMeasures"]][["srmr"]]))
+      fitTable$addFootnote(gettext("B-LR, B-RMSEA, B-CFI, and B-TLI are unavailable with Bayesian imputation. B-SRMR compares the fitted model to the pairwise covariance matrix."))
+    } else {
+      pointEstimates <- vapply(model[["omegaFitMeasures"]], .getPointEstFun(options[["pointEstimate"]]), numeric(1))
 
-    creds <- vapply(model[["omegaFitMeasures"]][3:5], function(x) coda::HPDinterval(coda::mcmc(c(x))), numeric(2))
-    creds <- cbind(matrix(NA_real_, 2, 2), creds) # no entry for LR and SRMR
+      creds <- vapply(model[["omegaFitMeasures"]][3:5], function(x) coda::HPDinterval(coda::mcmc(c(x))), numeric(2))
+      creds <- cbind(matrix(NA_real_, 2, 2), creds) # no entry for LR and SRMR
 
-    cutoffs_saturated <- vapply(model[["omegaFitMeasures"]][3], function(x) mean(x < options[["omegaFitMeasuresCutoffRmsea"]]),
-                                numeric(1))
-    cutoffs_null <- vapply(model[["omegaFitMeasures"]][-(1:3)], function(x) mean(x > options[["omegaFitMeasuresCutoffCfiTli"]]),
-                           numeric(1))
-    cutoffs <- c(NA_real_, NA_real_, cutoffs_saturated, cutoffs_null) # no entry for LR and SRMR
+      cutoffs_saturated <- vapply(model[["omegaFitMeasures"]][3], function(x) mean(x < options[["omegaFitMeasuresCutoffRmsea"]]),
+                                  numeric(1))
+      cutoffs_null <- vapply(model[["omegaFitMeasures"]][-(1:3)], function(x) mean(x > options[["omegaFitMeasuresCutoffCfiTli"]]),
+                             numeric(1))
+      cutoffs <- c(NA_real_, NA_real_, cutoffs_saturated, cutoffs_null) # no entry for LR and SRMR
 
-    df <- data.frame(estimate = c(pointEstimate, intervalLow, intervalUp, "Relative to cutoff"))
-    dfnums <- rbind(pointEstimates, creds, cutoffs)
-    df <- cbind(df, dfnums)
-    fitTable$setData(df)
+      df <- data.frame(estimate = c(pointEstimate, intervalLow, intervalUp, "Relative to cutoff"))
+      dfnums <- rbind(pointEstimates, creds, cutoffs)
+      df <- cbind(df, dfnums)
+      fitTable$setData(df)
 
-    fitTable$addFootnote(gettext("'Relative to cutoff'-row denotes the probability that the B-RMSEA is smaller than
+      fitTable$addFootnote(gettext("'Relative to cutoff'-row denotes the probability that the B-RMSEA is smaller than
                          the corresponding cutoff and the probabilities that the B-CFI/TLI are larger than the
                          corresponding cutoff."))
+    }
 
     fitTable$position <- 4
     stateContainer <- .getStateContainerB(jaspResults)
@@ -1430,7 +1451,8 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
   plotContainer$info <- gettext("Posterior density plots for each selected reliability coefficient, with optional prior overlay and shading of the posterior probability region; the credible interval is shown as a separate error bar.")
   plotContainer$dependOn(options = c("posteriorPlot", "posteriorPlotShaded", "probabilityTable", "probabilityTableLowerBound",
                                      "probabilityTableUpperBound", "posteriorPlotFixedRange", "posteriorPlotPriorDisplayed", "scaleCiLevel",
-                                     "scaleAlpha", "scaleOmega", "scaleLambda2"))
+                                     "scaleAlpha", "scaleOmega", "scaleLambda2", "scaleSplithalf", "coefficientType",
+                                     "inverseWishartPriorScale", "inverseWishartPriorDf"))
 
   derivedOptions <- model[["derivedOptions"]]
   selected <- derivedOptions[["selectedEstimatorsPlots"]]
@@ -1470,6 +1492,7 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
           prior <- .samplePrior(n.item, nm, progressbarTick, options[["inverseWishartPriorScale"]], options[["inverseWishartPriorDf"]],
                                 options[["inverseGammaPriorShape"]], options[["inverseGammaPriorScale"]], options[["normalPriorMean"]],
                                 standardized = options[["coefficientType"]] == "standardized")
+          prior <- stats::density(prior, from = 0, to = 1, n = 512)
         } else {
           prior <- NULL
         }
@@ -1593,7 +1616,8 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
   plotContainerItem$info <- gettext("Ridgeline plots showing the posterior distribution of each reliability coefficient when each item is dropped.")
   plotContainerItem$dependOn(options = c("variables", "itemDeletedPlot",
                                          "itemCiLevel", "itemDeletedPlotOrderedType", "itemDeletedPlotOrdered",
-                                         "itemDeletedOmega", "itemDeletedAlpha", "itemDeletedLambda2"))
+                                         "itemDeletedOmega", "itemDeletedAlpha", "itemDeletedLambda2", "itemDeletedSplithalf",
+                                         "scaleSplithalf", "coefficientType", "inverseWishartPriorScale", "inverseWishartPriorDf"))
 
   derivedOptions <- model[["derivedOptions"]]
 
@@ -1855,16 +1879,18 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
 
 
 .getStateContainerB <- function(jaspResults) {
-  if (!is.null(jaspResults[["stateContainer"]]))
-    return(jaspResults[["stateContainer"]])
+  container <- jaspResults[["stateContainer"]]
+  # Older results have caches with incomplete dependencies and fit measures
+  # that omitted incomplete observations from the likelihood.
+  if (!is.null(container) && identical(container[["stateVersion"]]$object, 1L))
+    return(container)
 
-  jaspResults[["stateContainer"]] <- createJaspContainer(dependencies = c("variables", "reverseScaledItems",
-                                                                          "samples", "burnin", "thinning",
-                                                                          "chains", "naAction", "setSeed",
-                                                                          "seed", "samplesSavingDisabled")
-  )
-
-  return(jaspResults[["stateContainer"]])
+  container <- createJaspContainer(dependencies = c("variables", "reverseScaledItems",
+                                                     "samples", "burnin", "thinning", "chains", "naAction",
+                                                     "setSeed", "seed", "samplesSavingDisabled"))
+  jaspResults[["stateContainer"]] <- container
+  container[["stateVersion"]] <- createJaspState(1L, dependencies = NULL)
+  return(container)
 }
 
 
@@ -1893,8 +1919,7 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
       prioromega[i] <- Bayesrel:::omegaBasic(lambda, psi)
       callback()
     }
-    out <- density(prioromega, from = 0, to = 1, n = 512)
-    return(out)
+    return(prioromega)
   }
 
   v0 <- df0
@@ -1909,25 +1934,17 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
   }
 
   if (estimate == "scaleAlpha") {
-    prioralpha <- apply(m, MARGIN = 1, Bayesrel:::applyalpha, callback)
-    out <- density(prioralpha, from = 0, to = 1, n = 512)
-    return(out)
-
+    return(apply(m, MARGIN = 1, Bayesrel:::applyalpha, callback))
   }
   if (estimate == "scaleLambda2") {
-    priorlambda2 <- apply(m, MARGIN = 1, Bayesrel:::applylambda2, callback)
-    out <- density(priorlambda2, from = 0, to = 1, n = 512)
-    return(out)
+    return(apply(m, MARGIN = 1, Bayesrel:::applylambda2, callback))
 
   }
 
   if (estimate == "scaleSplithalf") {
     nit <- k
     splits <- split(seq_len(nit), 1:2)
-    priorsplithalf <- apply(m, MARGIN = 1, .splithalfCor, splits = splits, standardized = standardized, callback = callback)
-    out <- density(priorsplithalf, from = 0, to = 1, n = 512)
-    return(out)
-
+    return(apply(m, MARGIN = 1, .splithalfCor, splits = splits, standardized = standardized, callback = callback))
   }
 
 }
@@ -2078,6 +2095,8 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
     opts[["itemDeletedAlpha"]] <- FALSE
   if (!options[["scaleLambda2"]])
     opts[["itemDeletedLambda2"]] <- FALSE
+  if (!options[["scaleSplithalf"]])
+    opts[["itemDeletedSplithalf"]] <- FALSE
 
   return(opts)
 
