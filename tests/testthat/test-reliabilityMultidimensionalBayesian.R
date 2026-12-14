@@ -39,9 +39,9 @@ test_that("Analysis completes without errors", {
 test_that("Bayesian Scale Reliability Statistics table results match", {
   table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-    list("McDonald's <unicode><unicode>", 0.780189088627406, 0.767445970684284,
-         1.01484927321525, 0.793349865861184, "McDonald's <unicode><unicode>",
-         0.763321734422218, 0.749481389834821, 1.02186376750489, 0.777016384422387,
+    list("McDonald's <unicode><unicode>", 0.780380795351946, 0.767652027520672,
+         1.01486425499288, 0.793523069431538, "McDonald's <unicode><unicode>",
+         0.763660439221053, 0.749833654885959, 1.02192670654188, 0.77731844325575,
          "Average interitem correlation", 0.130074006470925, "", "",
          "", "Mean", 61.437183975107, "", "", "", "SD", 9.01983558246063,
          "", "", ""))
@@ -73,9 +73,9 @@ test_that("Probability table results match", {
 test_that("Fit measures table results match", {
   table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_fitTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-    list("Point estimate", 4504.33615737775, 0.0880578185559675, 0.0628897101084209,
-         "90% CI lower bound", "", 0.087719045837083, 0.0638424260927066,
-         "90% CI upper bound", "", 0.0884396351435885, 0.0682371103290602,
+    list("Point estimate", 4503.08026459505, 0.0880965067072958, 0.0628829222721198,
+         "90% CI lower bound", "", 0.0877595042082952, 0.0639588533395291,
+         "90% CI upper bound", "", 0.0884781857435831, 0.0683775484070531,
          "Relative to cutoff", "", 0, ""))
 })
 
@@ -172,6 +172,11 @@ optionsPlots$burnin  <- 30
 optionsPlots$chains  <- 2
 optionsPlots$setSeed <- TRUE
 optionsPlots$seed    <- 1
+# Retain the effective priors used when these plots were recorded.
+optionsPlots$igScaleManifest <- 2
+optionsPlots$igShapeLatent   <- 1
+optionsPlots$igShapeGFactor  <- 1
+optionsPlots$igScaleGFactor  <- 0.5
 optionsPlots$posteriorPlot               <- TRUE
 optionsPlots$posteriorPlotFixedRange     <- TRUE
 optionsPlots$posteriorPlotPriorDisplayed <- TRUE
@@ -251,9 +256,9 @@ resultsMissImp <- runAnalysis("reliabilityMultidimensionalBayesian", "test.csv",
 test_that("Missing data with Bayesian imputation: scale table matches", {
   table <- resultsMissImp[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-    list("McDonald's <unicode><unicode>", 0.019340538119256, 0.000442576423266648,
-         0.0593915898253003, "McDonald's <unicode><unicode>", 0.00705767855380868,
-         1.13757216238552e-08, 0.0292217131671469, "Average interitem correlation",
+    list("McDonald's <unicode><unicode>", 0.0189590941784241, 0.000798584526943168,
+         0.0702009240352086, "McDonald's <unicode><unicode>", 0.0120369346226752,
+         2.23975488394815e-06, 0.0483277687344087, "Average interitem correlation",
          0.036435948452956, "", "", "Mean", 10.1825294300143, "", "", "SD",
          24.5540789060966, "", ""))
 })
@@ -277,9 +282,9 @@ resultsMissLw <- runAnalysis("reliabilityMultidimensionalBayesian", "test.csv", 
 test_that("Missing data with listwise deletion: scale table matches", {
   table <- resultsMissLw[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-    list("McDonald's <unicode><unicode>", 0.443076207877799, 0.000936239739393275,
-         0.875328892364313, "McDonald's <unicode><unicode>", 0.0595893661324344,
-         3.26102311674882e-06, 0.184228922172945, "Average interitem correlation",
+    list("McDonald's <unicode><unicode>", 0.426627479189726, 0.000971124661888752,
+         0.866516604110888, "McDonald's <unicode><unicode>", 0.115473157146952,
+         8.82837127962123e-06, 0.342923833184272, "Average interitem correlation",
          0.0435069256927236, "", "", "Mean", 10.1825294300143, "", "", "SD",
          24.5540789060966, "", ""))
 })
@@ -303,11 +308,11 @@ test_that("Missing data with listwise deletion: posterior predictive check uses 
                c(579.294364694806, 11.0000135411597, 2.68537227911255,
                  1.67302612601514, 1.20324526241216, 0.267431151515681))
   expect_equal(ppcFrame[["eigen_sim_low"]],
-               c(364.35061005767, 6.93249897760065, 1.88382296469919,
-                 1.03381919139404, 0.672801386134565, 0.353654268997077))
+               c(363.471299373054, 7.02188419919264, 1.82185421793439,
+                 0.983610780847429, 0.650563551823208, 0.296993606521272))
   expect_equal(ppcFrame[["eigen_sim_up"]],
-               c(929.87330888715, 16.5523066387851, 4.06967367128528,
-                 2.13052156049937, 1.34949670295412, 0.947055199562322))
+               c(821.562632620245, 16.9772427372411, 4.0591232914619,
+                 2.04282032236123, 1.34159832204768, 0.949330504570916))
 })
 
 # listwise deletion can leave too few rows to analyse even when every column on its own has enough
@@ -421,9 +426,9 @@ resultsRev <- runAnalysis("reliabilityMultidimensionalBayesian", "Reliability.cs
 test_that("Reverse-scaled item: scale table matches", {
   table <- resultsRev[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-    list("McDonald's <unicode><unicode>", 0.678836904330263, 0.661472639189372,
-         0.69897175075815, "McDonald's <unicode><unicode>", 0.645234337055706,
-         0.619086701485578, 0.666880329142608, "Average interitem correlation",
+    list("McDonald's <unicode><unicode>", 0.67915750698157, 0.661794486190298,
+         0.699260356597357, "McDonald's <unicode><unicode>", 0.645944223046968,
+         0.622363192394322, 0.670197333028663, "Average interitem correlation",
          0.131480124530591, "", "", "Mean", 32.7740178918709, "", "",
          "SD", 5.08869596388986, "", ""))
 })
@@ -558,7 +563,7 @@ test_that("Scale SD and item-rest correlations ignore incomplete rows", {
                tolerance = 1e-10)  # a1: 0.8850
 })
 
-test_that("No complete rows gives empty score statistics instead of an error", {
+test_that("Imputation with no complete rows reports B-SRMR and leaves likelihood-based indices blank", {
   set.seed(4726)
   factorScore    <- rnorm(40)
   plannedMissing <- as.data.frame(sapply(1:6, function(j) factorScore + rnorm(40, sd = 0.7)))
@@ -568,11 +573,12 @@ test_that("No complete rows gives empty score statistics instead of an error", {
   optionsPm$factors <- list(list(indicators = c("a1", "a2", "a3"), name = "Factor1", title = "Factor 1"),
                             list(indicators = c("b1", "b2", "b3"), name = "Factor2", title = "Factor 2"))
   optionsPm$itemRestCorrelation <- TRUE
+  optionsPm$fitMeasures         <- TRUE
   optionsPm$setSeed             <- TRUE
   optionsPm$samples             <- 100
   optionsPm$burnin              <- 30
   optionsPm$chains              <- 2
-  resultsPm <- runAnalysis("reliabilityMultidimensionalBayesian", plannedMissing, optionsPm, makeTests = FALSE)
+  resultsPm <- runAnalysis("reliabilityMultidimensionalBayesian", plannedMissing, optionsPm, view = FALSE, makeTests = FALSE)
   expect_identical(resultsPm[["status"]], "complete")
 
   scaleTable <- resultsPm[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]]
@@ -582,4 +588,63 @@ test_that("No complete rows gives empty score statistics instead of an error", {
   expect_true(any(grepl("only 0 of 40 are complete", vapply(scaleTable[["footnotes"]], `[[`, "", "text"))))
   itemRows <- resultsPm[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]][["data"]]
   expect_true(all(vapply(itemRows, function(x) identical(x[["itemRestCorrelation"]], ""), logical(1))))
+
+  fitTable <- resultsPm[["results"]][["stateContainer"]][["collection"]][["stateContainer_fitTable"]]
+  fitRows  <- fitTable[["data"]]
+  expect_length(fitRows, 3L)
+  expect_true(all(vapply(fitRows, function(x) isBlank(x[["lr"]]) && isBlank(x[["rmsea"]]), logical(1))))
+  expect_true(all(vapply(fitRows, function(x) is.finite(x[["srmr"]]), logical(1))))
+  expect_match(fitTable[["footnotes"]][[1]][["text"]], "unavailable with Bayesian imputation")
+})
+
+test_that("Listwise fit measures agree with fitting the complete cases directly", {
+  opts <- optionsDel
+  dataset <- read.csv(testthat::test_path("Reliability.csv"))
+  selected <- unlist(lapply(opts$factors, `[[`, "indicators"), use.names = FALSE)
+  dataset <- dataset[complete.cases(dataset[, selected]), selected]
+  dataset[seq(1, nrow(dataset), by = 4), selected[1]] <- NA_real_
+  opts$naAction <- "listwise"
+  opts$fitMeasures <- TRUE
+  opts$itemDroppedOmegaT <- FALSE
+  opts$itemDroppedOmegaH <- FALSE
+  resultsListwise <- runAnalysis("reliabilityMultidimensionalBayesian", dataset, opts, view = FALSE, makeTests = FALSE)
+  resultsComplete <- runAnalysis("reliabilityMultidimensionalBayesian", dataset[complete.cases(dataset), ],
+                                 opts, view = FALSE, makeTests = FALSE)
+  tables <- function(result) result[["results"]][["stateContainer"]][["collection"]]
+  listwiseFit <- tables(resultsListwise)[["stateContainer_fitTable"]]
+  expect_true(is.finite(listwiseFit[["data"]][[1]][["lr"]]))
+  expect_equal(listwiseFit[["data"]], tables(resultsComplete)[["stateContainer_fitTable"]][["data"]])
+})
+
+test_that("Two-item bi-factor groups are rejected in full and item-dropped fits", {
+  opts <- optionsDel
+  opts$modelType <- "biFactor"
+  opts$factors[[2]][["indicators"]] <- paste0("Question_", sprintf("%02d", 4:7))
+  opts$factors[[3]][["indicators"]] <- paste0("Question_", sprintf("%02d", 8:11))
+  resultsThree <- runAnalysis("reliabilityMultidimensionalBayesian", "Reliability.csv", opts, view = FALSE, makeTests = FALSE)
+  tables <- resultsThree[["results"]][["stateContainer"]][["collection"]]
+  expect_true(is.finite(tables[["stateContainer_scaleTable"]][["data"]][[1]][["estimate"]]))
+  itemTable <- tables[["stateContainer_itemTable"]]
+  rows <- itemTable[["data"]]
+  expect_true(all(vapply(rows[1:3], function(x) isBlank(x[["omegaT"]]) && isBlank(x[["omegaH"]]), logical(1))))
+  expect_true(all(vapply(rows[4:11], function(x) is.finite(x[["omegaT"]]), logical(1))))
+  expect_match(itemTable[["footnotes"]][[1]][["text"]], "fewer than three items")
+
+  opts$factors[[1]][["indicators"]] <- opts$factors[[1]][["indicators"]][1:2]
+  resultsTwo <- runAnalysis("reliabilityMultidimensionalBayesian", "Reliability.csv", opts, view = FALSE, makeTests = FALSE)
+  scaleTable <- resultsTwo[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]]
+  expect_match(scaleTable[["error"]][["errorMessage"]], "at least three items per group factor")
+  expect_length(scaleTable[["data"]], 0L)
+})
+
+test_that("Bayesian multidimensional fits pass the specified inverse-gamma priors to the sampler", {
+  opts <- optionsDel
+  opts$igScaleManifest <- 4
+  opts$igShapeLatent <- 3
+  opts$igShapeGFactor <- 5
+  opts$igScaleGFactor <- 0.75
+  vars <- unlist(lapply(opts$factors, `[[`, "indicators"), use.names = FALSE)
+  dataset <- read.csv(testthat::test_path("Reliability.csv"))[, vars]
+  invisible(capture.output(fit <- jaspReliability:::.multiDimFitOmega(dataset, opts, function() {})))
+  expect_equal(fit[["prior_params"]][c("b0", "c0", "p0", "R0")], list(b0 = 4, c0 = 3, p0 = 10, R0 = 1.5))
 })
