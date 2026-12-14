@@ -1,0 +1,41 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "cKappa": 0.633093525179856,
+      "ratings": "Average kappa"
+    },
+    {
+      "cKappa": 0.633093525179856,
+      "ratings": "V1 - V2"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "30 subjects/items and 2 raters/measurements."
+    }
+  ],
+  "name": "cohensKappa",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "ratings",
+        "title": "Ratings",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "cKappa",
+        "title": "kappa",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Cohen's kappa"
+}

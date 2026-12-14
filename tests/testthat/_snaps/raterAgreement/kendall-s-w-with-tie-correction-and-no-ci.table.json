@@ -1,0 +1,93 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "F": 1.3781046603017253,
+      "W": 0.31477197719771977,
+      "chisq": 124.64970297029703,
+      "df": 99,
+      "df1": 98.5,
+      "df2": 295.5,
+      "p": 0.041629745023559775,
+      "pF": 0.021499191597313255
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "100 subjects/items and 4 raters/measurements."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Chi-square test is valid for large samples only."
+    }
+  ],
+  "name": "kendallW",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "W",
+        "title": "W",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "chisq",
+        "overTitle": "Chi-square test",
+        "title": "χ²",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "overTitle": "Chi-square test",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "overTitle": "Chi-square test",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "F",
+        "overTitle": "F test",
+        "title": "F",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "df1",
+        "overTitle": "F test",
+        "title": "df1",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "df2",
+        "overTitle": "F test",
+        "title": "df2",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pF",
+        "overTitle": "F test",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Kendall's W"
+}

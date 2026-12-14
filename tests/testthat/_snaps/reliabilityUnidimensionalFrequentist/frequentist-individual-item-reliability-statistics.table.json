@@ -1,0 +1,214 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lower2": 0.5904107724125837,
+      "lower3": 0.601267685347127,
+      "lower5": 0.4997464299328277,
+      "lower6": 2.4787714039502386,
+      "lower8": 0.7814017659579349,
+      "pointEstimate2": 0.7228474433452435,
+      "pointEstimate3": 0.7293170861311649,
+      "pointEstimate5": 0.6499922317785262,
+      "pointEstimate6": 2.6794871794871793,
+      "pointEstimate8": 0.9044419926204875,
+      "upper2": 0.8552841142779034,
+      "upper3": 0.8573664869152027,
+      "upper5": 0.762266302693691,
+      "upper6": 2.88020295502412,
+      "upper8": 1.073833333658966,
+      "variable": "asrm_1"
+    },
+    {
+      "lower2": 0.6070661210734469,
+      "lower3": 0.611182594693247,
+      "lower5": 0.47516888455922457,
+      "lower6": 2.4058496344073097,
+      "lower8": 0.7159131416768625,
+      "pointEstimate2": 0.7318807269161227,
+      "pointEstimate3": 0.7347307503155962,
+      "pointEstimate5": 0.6309800092911637,
+      "pointEstimate6": 2.58974358974359,
+      "pointEstimate8": 0.828641470508619,
+      "upper2": 0.8566953327587985,
+      "upper3": 0.8582789059379454,
+      "upper5": 0.7484228701167174,
+      "upper6": 2.77363754507987,
+      "upper8": 0.9838362658352553,
+      "variable": "asrm_2"
+    },
+    {
+      "lower2": 0.6975119246391583,
+      "lower3": 0.7052392849784592,
+      "lower5": 0.23328469817295863,
+      "lower6": 1.749910961072455,
+      "lower8": 0.7739707096534376,
+      "pointEstimate2": 0.7930010846606154,
+      "pointEstimate3": 0.7972086617007442,
+      "pointEstimate5": 0.43332047936684653,
+      "pointEstimate6": 1.9487179487179487,
+      "pointEstimate8": 0.8958408354896547,
+      "upper2": 0.8884902446820724,
+      "upper3": 0.8891780384230292,
+      "upper5": 0.598171292118922,
+      "upper6": 2.147524936363442,
+      "upper8": 1.0636212810226588,
+      "variable": "asrm_3"
+    },
+    {
+      "lower2": 0.6440622738064676,
+      "lower3": 0.6631496411652712,
+      "lower5": 0.33626223481585216,
+      "lower6": 2.2767548350421065,
+      "lower8": 0.7193766991064895,
+      "pointEstimate2": 0.7654256553003942,
+      "pointEstimate3": 0.7744368506679501,
+      "pointEstimate5": 0.5198902824014042,
+      "pointEstimate6": 2.4615384615384617,
+      "pointEstimate8": 0.8326504028142263,
+      "upper2": 0.8867890367943208,
+      "upper3": 0.885724060170629,
+      "upper5": 0.665435729129832,
+      "upper6": 2.646322088034817,
+      "upper8": 0.9885960239814583,
+      "variable": "asrm_4"
+    },
+    {
+      "lower2": 0.5915111122328935,
+      "lower3": 0.6112055092250082,
+      "lower5": 0.46192077618738936,
+      "lower6": 2.6422301329552633,
+      "lower8": 0.8438017416390708,
+      "pointEstimate2": 0.7328284974050101,
+      "pointEstimate3": 0.7426627515996461,
+      "pointEstimate5": 0.6206535712623069,
+      "pointEstimate6": 2.858974358974359,
+      "pointEstimate8": 0.9766675247388201,
+      "upper2": 0.8741458825771267,
+      "upper3": 0.8741199939742841,
+      "upper5": 0.7408607139499601,
+      "upper6": 3.0757185849934547,
+      "upper8": 1.1595858579366238,
+      "variable": "asrm_5"
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_itemTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "Item",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pointEstimate2",
+        "overTitle": "Cronbach's α           (if item dropped)",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower2",
+        "overTitle": "Cronbach's α           (if item dropped)",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper2",
+        "overTitle": "Cronbach's α           (if item dropped)",
+        "title": "Upper 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pointEstimate3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Upper 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pointEstimate5",
+        "overTitle": "Item-rest correlation",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower5",
+        "overTitle": "Item-rest correlation",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper5",
+        "overTitle": "Item-rest correlation",
+        "title": "Upper 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pointEstimate6",
+        "overTitle": "Mean",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower6",
+        "overTitle": "Mean",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper6",
+        "overTitle": "Mean",
+        "title": "Upper 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pointEstimate8",
+        "overTitle": "SD",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower8",
+        "overTitle": "SD",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper8",
+        "overTitle": "SD",
+        "title": "Upper 95% CI",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Frequentist Individual Item Reliability Statistics"
+}

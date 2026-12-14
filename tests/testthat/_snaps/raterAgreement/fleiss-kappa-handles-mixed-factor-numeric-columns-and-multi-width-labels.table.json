@@ -1,0 +1,45 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "fKappa": 0.33333333333333326,
+      "ratings": "Overall"
+    },
+    {
+      "fKappa": 0.33333333333333326,
+      "ratings": "7"
+    },
+    {
+      "fKappa": 0.33333333333333326,
+      "ratings": "10"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "4 subjects/items and 3 raters/measurements."
+    }
+  ],
+  "name": "fleissKappa",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "ratings",
+        "title": "Ratings",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "fKappa",
+        "title": "Fleiss' kappa",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fleiss' kappa"
+}

@@ -1,0 +1,58 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lower3": 0.7114428520973571,
+      "pointEstimate3": 0.7929928026428199,
+      "upper3": 0.8745427531882827,
+      "variable": "contNormal"
+    },
+    {
+      "lower3": -0.30728137085823193,
+      "pointEstimate3": 0.06181949754670938,
+      "upper3": 0.43092036595165073,
+      "variable": "contcor1"
+    },
+    {
+      "lower3": -0.007329886411219344,
+      "pointEstimate3": 0.2771527273989412,
+      "upper3": 0.5616353412091017,
+      "variable": "contcor2"
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_itemTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "Item",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pointEstimate3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Upper 95% CI",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Frequentist Individual Item Reliability Statistics"
+}

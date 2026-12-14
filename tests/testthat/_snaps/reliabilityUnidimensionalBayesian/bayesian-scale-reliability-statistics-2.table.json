@@ -1,0 +1,74 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coefficient": "McDonald's ω",
+      "estimate": 0.6587996349731579,
+      "lower": 0.5260118166259028,
+      "rHat": 1.0277808784067393,
+      "upper": 0.7958945362830312
+    },
+    {
+      "coefficient": "Guttman's λ2",
+      "estimate": 0.7892705055363852,
+      "lower": 0.7152155585872892,
+      "rHat": 0.9903438395236167,
+      "upper": 0.8596606503717936
+    },
+    {
+      "coefficient": "Average interitem correlation",
+      "estimate": 0.4192185817771619,
+      "lower": 0.3167435097745311,
+      "rHat": 0.9975965206479711,
+      "upper": 0.5072303425092932
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": " Of the observations, 63 complete cases were used. "
+    }
+  ],
+  "name": "stateContainer_scaleTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coefficient",
+        "title": "Coefficient",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Posterior mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rHat",
+        "title": "R-hat",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayesian Scale Reliability Statistics"
+}

@@ -1,0 +1,87 @@
+{
+  "casesAcrossColumns": false,
+  "citation": [
+    "Calle-Alonso, F., & Pérez Sánchez, C. J. (2015). A Monte Carlo-based Bayesian approach for measuring agreement in a qualitative scale. Applied Psychological Measurement, 39(3), 189-207. DOI: 10.1177/0146621614554080",
+    "Pfadt, J. M., Bartoš, F., Godmann, H. R., et al. (2026). A methodological metamorphosis: The rapid rise of Bayesian inference and open science practices in psychology. PsyArXiv. DOI: 10.31234/osf.io/ck3js_v2"
+  ],
+  "data": [
+    {
+      "expected": 0.4973091680718822,
+      "lower": 0.10145695131211942,
+      "mean": 0.2248625405900999,
+      "observed": 0.6103140990765755,
+      "ratings": "V1 - V2",
+      "upper": 0.3613890773475824
+    },
+    {
+      "expected": 0.5492707192081973,
+      "lower": 0.008318616612756994,
+      "mean": 0.1014777441648015,
+      "observed": 0.594926522649455,
+      "ratings": "V1 - V3",
+      "upper": 0.2128733421641366
+    },
+    {
+      "expected": 0.48120823704865984,
+      "lower": -0.015251905651247118,
+      "mean": 0.06559974365669796,
+      "observed": 0.515139967514635,
+      "ratings": "V2 - V3",
+      "upper": 0.15383635707456464
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "200 subjects/items and 3 raters/measurements. Dirichlet prior with concentration 0.001 on each cell of a pair's agreement table; 5000 posterior samples. Credible intervals are highest posterior density intervals."
+    }
+  ],
+  "name": "cohensKappa",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "ratings",
+        "title": "Ratings",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Posterior mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% Credible Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% Credible Interval",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "observed",
+        "title": "Observed agreement",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "expected",
+        "title": "Chance agreement",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Cohen's kappa"
+}

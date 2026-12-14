@@ -1,0 +1,130 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lower1": 0.4998642436249055,
+      "lower2": 0.3719879724108049,
+      "lower3": 0.5196867057942613,
+      "postMean1": 0.6206706354166648,
+      "postMean2": 0.5533487004223374,
+      "postMean3": 0.6209922692079779,
+      "upper1": 0.7146126867394714,
+      "upper2": 0.6744151564454375,
+      "upper3": 0.710080098725572,
+      "variable": "contNormal"
+    },
+    {
+      "lower1": 5.733127272984015e-06,
+      "lower2": -0.10711429087775937,
+      "lower3": -0.0031654793906685983,
+      "postMean1": 0.1615641481443938,
+      "postMean2": 0.1948041300302206,
+      "postMean3": 0.2208074577911941,
+      "upper1": 0.37225540561557713,
+      "upper2": 0.44536674029648426,
+      "upper3": 0.4395046151862153,
+      "variable": "contcor1"
+    },
+    {
+      "lower1": 0.03930679873464784,
+      "lower2": 0.018990573418784462,
+      "lower3": 0.0792132799731724,
+      "postMean1": 0.28063449840981214,
+      "postMean2": 0.29936067637611874,
+      "postMean3": 0.3144350408625741,
+      "upper1": 0.45689648932653576,
+      "upper2": 0.4984675712966301,
+      "upper3": 0.4943793200174357,
+      "variable": "contcor2"
+    },
+    {
+      "lower1": 0.5189946715511281,
+      "lower2": 0.38155571365377805,
+      "lower3": 0.5236179830894193,
+      "postMean1": 0.627501070070124,
+      "postMean2": 0.5424029920304071,
+      "postMean3": 0.6145518635811058,
+      "upper1": 0.7148840244795024,
+      "upper2": 0.6929294874406393,
+      "upper3": 0.707153922148802,
+      "variable": "facFive"
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_itemTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "Item",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postMean1",
+        "overTitle": "McDonald's ω           (if item dropped)",
+        "title": "Posterior median",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower1",
+        "overTitle": "McDonald's ω           (if item dropped)",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper1",
+        "overTitle": "McDonald's ω           (if item dropped)",
+        "title": "Upper 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postMean2",
+        "overTitle": "Cronbach's α           (if item dropped)",
+        "title": "Posterior median",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower2",
+        "overTitle": "Cronbach's α           (if item dropped)",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper2",
+        "overTitle": "Cronbach's α           (if item dropped)",
+        "title": "Upper 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postMean3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Posterior median",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Upper 95% CI",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayesian Individual Item Reliability Statistics"
+}

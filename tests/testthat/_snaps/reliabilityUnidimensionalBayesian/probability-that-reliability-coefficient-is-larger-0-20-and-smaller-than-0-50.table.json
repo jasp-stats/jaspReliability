@@ -1,0 +1,48 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "posterior": 0.21111111111111114,
+      "prior": 0.3222575192532923,
+      "statistic": "McDonald's ω"
+    },
+    {
+      "posterior": 0.5466666666666666,
+      "prior": 0.3272886862041189,
+      "statistic": "Cronbach's α"
+    },
+    {
+      "posterior": 0.20666666666666667,
+      "prior": 0.23384060371380777,
+      "statistic": "Guttman's λ2"
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_probabilityTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "statistic",
+        "title": "Coefficient",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "prior",
+        "overTitle": "Probability",
+        "title": "Prior",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "posterior",
+        "overTitle": "Probability",
+        "title": "Posterior",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Probability that Reliability Coefficient is Larger than 0.20 and Smaller than 0.50"
+}

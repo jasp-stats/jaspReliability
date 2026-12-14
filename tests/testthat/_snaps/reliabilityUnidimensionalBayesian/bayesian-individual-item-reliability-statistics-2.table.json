@@ -1,0 +1,142 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lower1": 0.36531770666326835,
+      "lower3": 0.6296647468411264,
+      "lower5": 0.5694746292230851,
+      "postMean1": 0.5478332619437876,
+      "postMean3": 0.7134186172852921,
+      "postMean5": 0.7155743602436374,
+      "upper1": 0.7193585029633557,
+      "upper3": 0.8008961529831927,
+      "upper5": 0.8080798723445346,
+      "variable": "asrm_1"
+    },
+    {
+      "lower1": 0.42518023810435257,
+      "lower3": 0.6475465153588424,
+      "lower5": 0.5062446671891566,
+      "postMean1": 0.5905851842237421,
+      "postMean3": 0.7379066439279356,
+      "postMean5": 0.6264139411624113,
+      "upper1": 0.7206177214414057,
+      "upper3": 0.8211304767446355,
+      "upper5": 0.7545372734159843,
+      "variable": "asrm_2"
+    },
+    {
+      "lower1": 0.5115583462410411,
+      "lower3": 0.710291628124685,
+      "lower5": 0.3268974319515865,
+      "postMean1": 0.6472997971060819,
+      "postMean3": 0.7846231650704719,
+      "postMean5": 0.4929871613742924,
+      "upper1": 0.8000232433140422,
+      "upper3": 0.8507353287448989,
+      "upper5": 0.6469353113785147,
+      "variable": "asrm_3"
+    },
+    {
+      "lower1": 0.41964122025140116,
+      "lower3": 0.6876638758300528,
+      "lower5": 0.4313631547716827,
+      "postMean1": 0.6157300184744187,
+      "postMean3": 0.7670342903528535,
+      "postMean5": 0.5809230156206417,
+      "upper1": 0.72516307294578,
+      "upper3": 0.8494440657206928,
+      "upper5": 0.716515367604935,
+      "variable": "asrm_4"
+    },
+    {
+      "lower1": 0.3809081662531138,
+      "lower3": 0.6249339851825411,
+      "lower5": 0.553082199033924,
+      "postMean1": 0.5591206716476171,
+      "postMean3": 0.7335533609696218,
+      "postMean5": 0.6582180711508689,
+      "upper1": 0.7176782394511813,
+      "upper3": 0.8130505606953601,
+      "upper5": 0.7795289637345842,
+      "variable": "asrm_5"
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_itemTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "Item",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postMean1",
+        "overTitle": "McDonald's ω           (if item dropped)",
+        "title": "Posterior mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower1",
+        "overTitle": "McDonald's ω           (if item dropped)",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper1",
+        "overTitle": "McDonald's ω           (if item dropped)",
+        "title": "Upper 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postMean3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Posterior mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Upper 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postMean5",
+        "overTitle": "Item-rest correlation",
+        "title": "Posterior mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower5",
+        "overTitle": "Item-rest correlation",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper5",
+        "overTitle": "Item-rest correlation",
+        "title": "Upper 95% CI",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayesian Individual Item Reliability Statistics"
+}
