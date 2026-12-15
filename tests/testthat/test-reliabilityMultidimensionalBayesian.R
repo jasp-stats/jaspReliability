@@ -648,3 +648,39 @@ test_that("Bayesian multidimensional fits pass the specified inverse-gamma prior
   invisible(capture.output(fit <- jaspReliability:::.multiDimFitOmega(dataset, opts, function() {})))
   expect_equal(fit[["prior_params"]][c("b0", "c0", "p0", "R0")], list(b0 = 4, c0 = 3, p0 = 10, R0 = 1.5))
 })
+
+test_that("Two three-item groups are rejected in full and item-dropped bi-factor fits", {
+  opts <- optionsDel
+  opts$modelType <- "biFactor"
+  opts$factors <- opts$factors[1:2]
+  collection <- function(result) result[["results"]][["stateContainer"]][["collection"]]
+  short <- runAnalysis("reliabilityMultidimensionalBayesian", "Reliability.csv", opts, view = FALSE)
+  expect_match(collection(short)[["stateContainer_scaleTable"]][["error"]][["errorMessage"]], "at least four items")
+
+  opts$factors[[2]][["indicators"]] <- c(opts$factors[[2]][["indicators"]], "Question_07")
+  longer <- runAnalysis("reliabilityMultidimensionalBayesian", "Reliability.csv", opts, view = FALSE)
+  tables <- collection(longer)
+  expect_true(is.finite(tables[["stateContainer_scaleTable"]][["data"]][[1]][["estimate"]]))
+  item <- tables[["stateContainer_itemTable"]]
+  expect_true(all(vapply(item[["data"]], function(row) isBlank(row[["omegaT"]]) && isBlank(row[["omegaH"]]), logical(1))))
+  expect_match(item[["footnotes"]][[1]][["text"]], "both groups.*three items")
+})
+
+test_that("Predictive check explains missing item overlap and preserves omega estimates", {
+  opts <- optionsDel
+  opts$itemDroppedOmegaT <- FALSE
+  opts$itemDroppedOmegaH <- FALSE
+  opts$fitMeasures <- TRUE
+  opts$posteriorPredictiveCheck <- TRUE
+  variables <- unlist(lapply(opts$factors, `[[`, "indicators"), use.names = FALSE)
+  dataset <- read.csv(testthat::test_path("Reliability.csv"))[, variables]
+  dataset <- head(dataset[complete.cases(dataset), ], 120)
+  dataset[1:60, 1] <- NA
+  dataset[61:120, 9] <- NA
+  results <- runAnalysis("reliabilityMultidimensionalBayesian", dataset, opts, view = FALSE)
+  tables <- results[["results"]][["stateContainer"]][["collection"]]
+  expect_identical(results[["status"]], "complete")
+  expect_true(is.finite(tables[["stateContainer_scaleTable"]][["data"]][[1]][["estimate"]]))
+  expect_match(tables[["stateContainer_fitTable"]][["error"]][["errorMessage"]], "paired observations")
+  expect_match(tables[["stateContainer_ppcPlot"]][["error"]][["errorMessage"]], "paired observations")
+})

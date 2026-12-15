@@ -81,8 +81,20 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
   return(sizes[sizes > 0L])
 }
 
-.multiDimMinimumGroupSize <- function(options) {
-  if (options[["modelType"]] == "biFactor") 3L else 2L
+.multiDimBifactorError <- function(options) {
+  if (options[["modelType"]] != "biFactor")
+    return(NULL)
+
+  sizes <- .multiDimFactorSizes(options)
+  if (any(sizes < 3L))
+    return(gettext("The bi-factor model requires at least three items per group factor. Add items to the group or select the second-order or correlated-factors model."))
+
+  # With only two groups, one group must admit two disjoint pairs of indicators
+  # to separate the general and group loadings (Fang et al., Theorem 1).
+  if (length(sizes) == 2L && all(sizes == 3L))
+    return(gettext("The bi-factor model with two group factors requires at least four items in one of the groups. Add an item or select another model."))
+
+  return(NULL)
 }
 
 # The general factor of the second-order model is identified only through the correlations among
@@ -140,13 +152,13 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
 
 .getStateContainerMD <- function(jaspResults) {
   container <- jaspResults[["stateContainer"]]
-  # Refit saved analyses whose results used the previous priors and fit diagnostics.
-  if (!is.null(container) && identical(container[["stateVersion"]]$object, 1L))
+  # Rebuild results saved before the current identification and fit checks.
+  if (!is.null(container) && identical(container[["stateVersion"]]$object, 2L))
     return(container)
 
   container <- createJaspContainer(dependencies = .multiDimBaseDependencies)
   jaspResults[["stateContainer"]] <- container
-  container[["stateVersion"]] <- createJaspState(1L)
+  container[["stateVersion"]] <- createJaspState(2L)
   return(container)
 }
 
@@ -187,12 +199,9 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
     return(model)
   }
 
-  # Two items identify only the product of their group loadings. Changing those loadings
-  # and their residual variances can change omega_t without changing the fitted covariance.
-  if (any(.multiDimFactorSizes(options) < .multiDimMinimumGroupSize(options))) {
-    model[["error"]] <- gettext("The bi-factor model requires at least three items per group factor. Add items to the group or select the second-order or correlated-factors model.")
+  model[["error"]] <- .multiDimBifactorError(options)
+  if (!is.null(model[["error"]]))
     return(model)
-  }
 
   jaspBase::.setSeedJASP(options)
   startProgressbar(options[["chains"]] * options[["samples"]],
@@ -425,7 +434,7 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
     # the omega_h columns of an unidentified model are empty for a different reason, given on the scale table
     if (anyNA(c(if (showOmegaT) df[["omegaT"]], if (showOmegaH && .multiDimOmegaHEstimable(options)) df[["omegaH"]]))) {
       footnote <- if (options[["modelType"]] == "biFactor")
-        gettext("Empty cells indicate that the model could not be estimated without this item, for instance because a bi-factor group would be left with fewer than three items.")
+        gettext("Empty cells indicate that the model could not be estimated without this item. A bi-factor group would be left with fewer than three items, both groups of a two-group model would be left with only three items, or the refit failed.")
       else
         gettext("Empty cells indicate that the model could not be estimated without this item, for instance because a factor would be left with fewer than two items.")
     }
@@ -454,7 +463,7 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
 
 # omega-if-item-deleted for multidimensional models: Bayesrel has no built-in support, so refit the
 # full Gibbs sampler once per item with that item removed from its factor(s). Skip refits
-# that would leave a factor below the model's minimum group size.
+# that would fail the model's minimum item requirements.
 .multiDimItemDeletedOmega <- function(jaspResults, dataset, options, allItems) {
 
   sc <- .getStateContainerMD(jaspResults)
@@ -464,7 +473,6 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
   k           <- length(allItems)
   omtChains   <- vector("list", k)
   omhChains   <- vector("list", k)
-  minimumSize <- .multiDimMinimumGroupSize(options)
   reducedOpts <- options
 
   startProgressbar(k, label = gettext("Computing item statistics (refitting the model once per item)"))
@@ -474,7 +482,7 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
       f[["indicators"]] <- setdiff(unlist(f[["indicators"]]), item)
       f
     })
-    if (any(.multiDimFactorSizes(reducedOpts) < minimumSize)) {
+    if (!.multiDimReady(reducedOpts) || !is.null(.multiDimBifactorError(reducedOpts))) {
       progressbarTick()
       next
     }
@@ -748,6 +756,10 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
   # eigenvalue bands are too narrow; mirrors the n.data branch in Bayesrel::multiFit
   ppcData  <- .multiDimAnalysisData(dataset, options)
   cdat     <- cov(ppcData, use = if (pairwise) "pairwise.complete.obs" else "complete.obs")
+  if (any(!is.finite(cdat))) {
+    plot$setError(gettext("The posterior predictive check requires at least two paired observations for each pair of items."))
+    return()
+  }
   k        <- ncol(cdat)
   n        <- nrow(ppcData)
   nsamp    <- dim(implCovs)[1]
