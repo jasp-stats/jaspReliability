@@ -25,6 +25,7 @@ raterAgreementBayesianInternal <- function(jaspResults, dataset, options) {
 
   ready <- length(options[["variables"]]) > 1
 
+  sourceDataset <- dataset
   dataset <- .raterAgreementHandleData(dataset, options)
 
   if (!options[["cohensKappa"]] && !options[["fleissKappa"]])
@@ -33,7 +34,7 @@ raterAgreementBayesianInternal <- function(jaspResults, dataset, options) {
   for (coefficient in c("cohensKappa", "fleissKappa")) {
     if (!options[[coefficient]])
       next
-    .raterAgreementBayesianComputeSamples(jaspResults, dataset, options, ready, coefficient)
+    .raterAgreementBayesianComputeSamples(jaspResults, dataset, sourceDataset, options, ready, coefficient)
     .raterAgreementBayesianTable(jaspResults, options, ready, coefficient)
     if (options[["posteriorPlot"]])
       .raterAgreementBayesianPosteriorPlots(jaspResults, options, ready, coefficient)
@@ -85,7 +86,7 @@ raterAgreementBayesianInternal <- function(jaspResults, dataset, options) {
   return(dependencies)
 }
 
-.raterAgreementBayesianComputeSamples <- function(jaspResults, dataset, options, ready, coefficient) {
+.raterAgreementBayesianComputeSamples <- function(jaspResults, dataset, sourceDataset, options, ready, coefficient) {
   stateName <- paste0(coefficient, "Samples")
   if (!ready || !is.null(jaspResults[[stateName]]))
     return()
@@ -94,11 +95,92 @@ raterAgreementBayesianInternal <- function(jaspResults, dataset, options) {
   samplesState$dependOn(.raterAgreementBayesianSampleDependencies(coefficient))
   jaspResults[[stateName]] <- samplesState
 
-  samplesState$object <- .raterAgreementBayesianFit(dataset, options, coefficient)
+  samplesState$object <- .raterAgreementBayesianFit(dataset, sourceDataset, options, coefficient)
   return()
 }
 
-.raterAgreementBayesianFit <- function(dataset, options, coefficient) {
+# Use the original category declarations, before a row-mode transpose assigns
+# a common factor order. Subjects with fewer than two selected raters cannot
+# contribute an ordinal comparison in row mode.
+.raterAgreementBayesianOrderSource <- function(dataset, raters, ratersInRows) {
+  if (!ratersInRows)
+    return(dataset[, raters, drop = FALSE])
+
+  ratings <- dataset[raters, , drop = FALSE]
+  return(ratings[, colSums(!is.na(ratings)) >= 2L, drop = FALSE])
+}
+
+.raterAgreementBayesianOrderGroups <- function(n, neighbors) {
+  groups <- list()
+  pending <- seq_len(n)
+  while (length(pending) > 0L) {
+    connected <- pending[1L]
+    i <- 1L
+    while (i <= length(connected)) {
+      connected <- union(connected, intersect(neighbors(connected[i]), pending))
+      i <- i + 1L
+    }
+    groups[[length(groups) + 1L]] <- connected
+    pending <- setdiff(pending, connected)
+  }
+  return(groups)
+}
+
+.raterAgreementBayesianPairOrders <- function(dataset, ratings, possiblePairs, ratersInRows) {
+  orders <- vector("list", ncol(possiblePairs))
+  estimable <- which(apply(possiblePairs, 2, function(pair) {
+    joint <- ratings[stats::complete.cases(ratings[, pair]), pair, drop = FALSE]
+    nrow(joint) >= 3L && length(unique(as.vector(joint))) >= 2L
+  }))
+  if (length(estimable) == 0L)
+    return(orders)
+
+  pairs <- possiblePairs[, estimable, drop = FALSE]
+  categoryOrder <- function(group) {
+    raters <- unique(as.vector(pairs[, group, drop = FALSE]))
+    source <- .raterAgreementBayesianOrderSource(dataset, raters, ratersInRows)
+    .raterAgreementUnionLevels(source)
+  }
+
+  # A noncontributing rater can make an otherwise shared scale ambiguous.
+  eligible <- unique(as.vector(pairs))
+  if (length(eligible) < ncol(ratings) || ratersInRows) {
+    shared <- categoryOrder(seq_len(ncol(pairs)))
+    if (shared[["ordered"]]) {
+      orders[estimable] <- rep(list(shared), length(estimable))
+      return(orders)
+    }
+  }
+
+  individualOrders <- lapply(seq_len(ncol(pairs)), categoryOrder)
+  panels <- .raterAgreementBayesianOrderGroups(ncol(pairs), function(j) {
+    which(pairs[1L, ] %in% pairs[, j] | pairs[2L, ] %in% pairs[, j])
+  })
+  panelOrders <- lapply(panels, categoryOrder)
+  labels <- lapply(panelOrders, `[[`, "levels")
+
+  # Two common labels can anchor category spacing across independently rated panels.
+  groups <- .raterAgreementBayesianOrderGroups(length(panels), function(i) {
+    which(vapply(labels, function(known) sum(known %in% labels[[i]]) >= 2L, logical(1L)))
+  })
+  for (group in groups) {
+    indices <- unlist(panels[group], use.names = FALSE)
+    shared <- if (length(group) == 1L) panelOrders[[group]] else categoryOrder(indices)
+    if (shared[["ordered"]]) {
+      orders[estimable[indices]] <- rep(list(shared), length(indices))
+      next
+    }
+    # Keep a panel's own order if the panels' combined declarations are ambiguous.
+    for (panel in group) {
+      indices <- panels[[panel]]
+      order <- panelOrders[[panel]]
+      orders[estimable[indices]] <- if (order[["ordered"]]) rep(list(order), length(indices)) else individualOrders[indices]
+    }
+  }
+  return(orders)
+}
+
+.raterAgreementBayesianFit <- function(dataset, sourceDataset, options, coefficient) {
 
   weighted <- .raterAgreementBayesianWeighted(options, coefficient)
 
@@ -108,29 +190,38 @@ raterAgreementBayesianInternal <- function(jaspResults, dataset, options) {
   if (weighted && any(options[["variables.types"]] == "nominal"))
     return(list(error = gettext("Weighted Cohen's kappa requires ordinal variables. Remove nominal variables or change their type.")))
 
-  # all raters share one set of category codes; for weighted kappa the codes are the positions on the common
-  # ordinal scale, so a pair that never uses an interior category still gets the right distances
-  unionLevels <- .raterAgreementUnionLevels(dataset)
-  if (weighted && !unionLevels[["ordered"]])
-    return(list(error = .raterAgreementAmbiguousOrderMessage(gettext("Weighted Cohen's kappa"))))
-
+  # Retain shared ordinal distances whenever the available declarations determine them.
+  unionLevels   <- .raterAgreementUnionLevels(dataset)
   codes         <- .raterAgreementUnionCodes(dataset, unionLevels[["levels"]])
   possiblePairs <- utils::combn(ncol(dataset), 2)
+  ratersInRows  <- options[["dataStructure"]] == "ratersInRows"
+  pairOrders    <- if (weighted && !unionLevels[["ordered"]])
+    .raterAgreementBayesianPairOrders(sourceDataset, codes, possiblePairs, ratersInRows) else NULL
 
   pairs <- lapply(seq_len(ncol(possiblePairs)), function(j) {
-    pair    <- possiblePairs[, j]
-    ratings <- codes[stats::complete.cases(codes[, pair]), pair, drop = FALSE]
-    # the seed is set per pair, so a pair's posterior does not depend on which other raters are in the analysis
+    pair       <- possiblePairs[, j]
+    label      <- paste(colnames(dataset)[pair], collapse = " - ")
+    complete   <- stats::complete.cases(codes[, pair])
+    ratings    <- codes[complete, pair, drop = FALSE]
+    pairLevels <- unionLevels
+    if (!is.null(pairOrders[[j]])) {
+      pairLevels <- pairOrders[[j]]
+      if (!pairLevels[["ordered"]])
+        return(list(label = label, n = nrow(ratings), failedFor = gettext("the pair's ordinal category orders are contradictory or ambiguous")))
+      ratings <- .raterAgreementUnionCodes(dataset[complete, pair, drop = FALSE], pairLevels[["levels"]])
+    }
+
+    # Reset the seed for reproducible draws regardless of the order in which pairs are fitted.
     jaspBase::.setSeedJASP(options)
     pairFit <- .raterAgreementBayesianPairSamples(
       ratings        = ratings,
-      nLevels        = length(unionLevels[["levels"]]),
+      nLevels        = length(pairLevels[["levels"]]),
       weightExponent = if (weighted) ifelse(options[["weightType"]] == "quadratic", 2, 1) else NULL,
       chance         = if (coefficient == "fleissKappa") "pooled" else "cohen",
       prior          = options[["dirichletPriorConcentration"]],
       samples        = options[["samples"]]
     )
-    pairFit[["label"]] <- paste(colnames(dataset)[pair], collapse = " - ")
+    pairFit[["label"]] <- label
     return(pairFit)
   })
 
@@ -339,8 +430,15 @@ raterAgreementBayesianInternal <- function(jaspResults, dataset, options) {
     stop(gettext("The posterior samples do not vary, so their density cannot be plotted."))
 
   density    <- stats::density(kappa)
+  if (min(density[["x"]]) < -1 || max(density[["x"]]) > 1) {
+    # Reflect the kernel mass that spills beyond the attainable bounds.
+    x <- seq(max(-1, min(density[["x"]])), min(1, max(density[["x"]])), length.out = length(density[["x"]]))
+    kernel <- stats::approxfun(density[["x"]], density[["y"]], yleft = 0, yright = 0, ties = mean)
+    density[["x"]] <- x
+    density[["y"]] <- kernel(x) + kernel(-2 - x) + kernel(2 - x)
+  }
   plotData   <- data.frame(x = density[["x"]], y = density[["y"]])
-  xBreaks    <- jaspGraphs::getPrettyAxisBreaks(plotData[["x"]])
+  xBreaks    <- unique(pmax(-1, pmin(1, jaspGraphs::getPrettyAxisBreaks(plotData[["x"]]))))
   yBreaks    <- jaspGraphs::getPrettyAxisBreaks(c(0, plotData[["y"]]))
 
   plotObject <- ggplot2::ggplot(plotData, ggplot2::aes(x = x, y = y))
