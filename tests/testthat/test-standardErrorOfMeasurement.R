@@ -408,3 +408,16 @@ test_that("A short upper tail joins the whole previous score group", {
   expect_equal(vapply(rows, function(row) row[["counts"]], numeric(1)), c(8, 8, 3))
   expect_equal(vapply(rows, function(row) row[["anova"]], numeric(1)), rep(expected, 3))
 })
+
+test_that("Each fractional sum score gets a separate bar with its observed count", {
+  items <- 0.1 * binaryItems
+  opts <- modifyList(binomialOptions, list(histogramCounts = TRUE, lord = FALSE, keats = FALSE,
+                                            lord2 = FALSE, irt = FALSE, pointPlots = FALSE))
+  result <- jaspTools::runAnalysis("standardErrorOfMeasurement", items, opts, view = FALSE)
+  expect_identical(result[["status"]], "complete")
+  plot <- result[["results"]][["semMainContainer"]][["collection"]][["semMainContainer_histPlot"]]
+  bars <- ggplot2::ggplot_build(result[["state"]][["figures"]][[plot[["data"]]]][["obj"]])[["data"]][[1]]
+  expected <- table(rowSums(binaryItems))
+  expect_equal(bars[["x"]], 0.1 * as.numeric(names(expected)))
+  expect_equal(bars[["y"]], as.numeric(expected))
+})
