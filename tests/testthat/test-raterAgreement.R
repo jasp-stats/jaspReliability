@@ -18,38 +18,18 @@ results <- runAnalysis("raterAgreement", testthat::test_path("binaryTestDt.csv")
 test_that("Cohen's kappa table results match", {
   # pairs are enumerated in combn() order (V1-V2, V1-V3, V1-V4, ...); the kappas are
   # unchanged, each pair is computed on its own pairwise-complete data
-  table <- results[["results"]][["cohensKappa"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("", "", "", 0.114984433765595, "Average kappa", 0.0924679737811612,
-                                      0.357606541867125, 0.0676386326935962, 0.225037257824143, "V1 - V2",
-                                      -0.00101486089827026, 0.203411665159256, 0.052150582273454,
-                                      0.101198402130493, "V1 - V3", 0.0576342926736923, 0.309887992795108,
-                                      0.0643516161804914, 0.1837611427344, "V1 - V4", -0.0240223485028134,
-                                      0.221356704625165, 0.0625978474766621, 0.0986671780611757, "V1 - V5",
-                                      -0.0200019787491091, 0.151023173354119, 0.0436296670378263,
-                                      0.0655105973025049, "V2 - V3", -0.0882775571852617, 0.1399093155876,
-                                      0.0582120065911339, 0.025815879201169, "V2 - V4", 0.0762065929175585,
-                                      0.337621571800286, 0.0666887200338209, 0.206914082358922, "V2 - V5",
-                                      -0.0325092696700619, 0.257559504097391, 0.0739984959048937,
-                                      0.112525117213664, "V3 - V4", -0.0317077880237179, 0.0969460355453043,
-                                      0.0328204560348627, 0.0326191237607932, "V3 - V5", 0.00907597751537416,
-                                      0.186515136621999, 0.0452659233807975, 0.0977955570686868, "V4 - V5"))
+  table <- results[["results"]][["cohensKappa"]]
+  jaspTools::expect_snapshot_table(table, "cohen-s-kappa")
 })
 
 test_that("Fleiss' kappa table results match", {
-  table <- results[["results"]][["fleissKappa"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.0196745608144574, 0.132375743553728, 0.0287508300224502, 0.0760251521840934,
-                                      "Overall", 0.0196745608144574, 0.132375743553728, 0.0287508300224502,
-                                      0.0760251521840926, 0, 0.0196745608144574, 0.132375743553728, 0.0287508300224502,
-                                      0.0760251521840925, 1))
+  table <- results[["results"]][["fleissKappa"]]
+  jaspTools::expect_snapshot_table(table, "fleiss-kappa")
 })
 
 test_that("Krippendorff's alpha table results match", {
-  table <- results[["results"]][["krippendorffsAlpha"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.0185772616601603, 0.122651916792232, 0.027013088507356,
-                                      0.0769491270319086, "Nominal"))
+  table <- results[["results"]][["krippendorffsAlpha"]]
+  jaspTools::expect_snapshot_table(table, "krippendorff-s-alpha")
 })
 
 test_that("Krippendorff's alpha and its bootstrap exclude subjects without rating pairs", {
@@ -157,27 +137,13 @@ test_that("Weighted Cohen's kappa refuses raters without a common ordinal scale"
 
 test_that("Fleiss' kappa table results match", {
   # the categories follow the order of the data columns, which JASP reads sorted by name
-  table <- results[["results"]][["fleissKappa"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(-0.208827673231227, -0.194677438389887, 0.00274673380371983,
-                                      -0.201752555810557, "Overall", -0.236413853130583,
-                                      -0.105049561503563, 0.0254994171092839, -0.170731707317073,
-                                      0, -0.303360741033866, -0.158177720504596,
-                                      0.0281818015520752, -0.230769230769231, 1,
-                                      -0.289759521799951, -0.146788701550303, 0.0277523863970075,
-                                      -0.218274111675127, "control", -0.24958813078537,
-                                      -0.114943888919064, 0.0261360956024525, -0.182266009852217,
-                                      "experimental", -0.26287080673002, -0.125188894762518,
-                                      0.0267257445549299, -0.194029850746269, "f",
-                                      -0.276261798002564, -0.135798503504974, 0.0272656449524942,
-                                      -0.206030150753769, "m"))
+  table <- results[["results"]][["fleissKappa"]]
+  jaspTools::expect_snapshot_table(table, "fleiss-kappa-2")
 })
 
 test_that("Krippendorff's alpha table results match", {
-  table <- results[["results"]][["krippendorffsAlpha"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(-0.21326674013505, -0.197322606655909, 0.0032166733779595,
-                                      -0.199079048349962, "Nominal"))
+  table <- results[["results"]][["krippendorffsAlpha"]]
+  jaspTools::expect_snapshot_table(table, "krippendorff-s-alpha-2")
 })
 
 
@@ -190,10 +156,9 @@ test_that("Fleiss' kappa table results match", {
   options$ci <- FALSE
   set.seed(1)
   results <- runAnalysis("raterAgreement", testthat::test_path("Fleiss1971.csv"), options)
-  table <- results[["results"]][["fleissKappa"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.430244520060141, "Overall", 0.244755244755245, 1, 0.244755244755245,
-                                      2, 0.52, 3, 0.471127272727273, 4, 0.566117806823969, 5))
+  snapshotTableNode <- results[["results"]][["fleissKappa"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "fleiss-kappa-3")
 })
 
 
@@ -214,10 +179,9 @@ results <- runAnalysis("raterAgreement", "debug.csv", options, makeTests = F)
 
 test_that("Kendall's W table results match", {
   # CI requested but tie correction off: no CI columns, explanatory footnote instead
-  table <- results[["results"]][["kendallW"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.926742171157389, 0.316646331299797, 94.0439603960396, 99,
-                                      98.3333333333333, 196.666666666667, 0.621972149059366, 0.660376274732495))
+  snapshotTableNode <- results[["results"]][["kendallW"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "kendall-s-w")
   footnotes <- sapply(results[["results"]][["kendallW"]][["footnotes"]], `[[`, "text")
   expect_true(any(grepl("Bootstrap CIs are only available with the tie correction", footnotes)))
 })
@@ -234,10 +198,8 @@ test_that("Kendall's W with tie correction and no CI results match", {
   options2$ci                 <- FALSE
   set.seed(1)
   results2 <- runAnalysis("raterAgreement", "debug.csv", options2)
-  table <- results2[["results"]][["kendallW"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(1.37810466030173, 0.31477197719772, 124.649702970297, 99, 98.5, 295.5,
-         0.0416297450235598, 0.0214991915973132))
+  table <- results2[["results"]][["kendallW"]]
+  jaspTools::expect_snapshot_table(table, "kendall-s-w-with-tie-correction-and-no-ci")
 })
 
 
@@ -252,11 +214,10 @@ test_that("Kendall's W matches DescTools reference (anxiety ratings, tie correct
   options$correctForTies  <- TRUE
   options$ci              <- FALSE
   results <- runAnalysis("raterAgreement", testthat::test_path("anxietyRatings.csv"), options)
-  table <- results[["results"]][["kendallW"]][["data"]]
+  snapshotTableNode <- results[["results"]][["kendallW"]]
+  table <- snapshotTableNode[["data"]]
   # F test cross-validated against vegan::kendall.global (Legendre, 2005)
-  jaspTools::expect_equal_tables(table,
-    list(2.34458536585366, 0.53965687595437, 30.7604419293991, 19, 18.3333333333333,
-         36.6666666666667, 0.0428834731269479, 0.013806204775388))
+  jaspTools::expect_snapshot_table(snapshotTableNode, "kendall-s-w-matches-desc-tools-reference-anxiety-ratings-tie-correction")
 })
 
 test_that("Cohen's kappa table results match with linear weighting", {
@@ -271,10 +232,9 @@ test_that("Cohen's kappa table results match with linear weighting", {
   options$weightType <- "linear"
   set.seed(1)
   results <- runAnalysis("raterAgreement", testthat::test_path("Fleiss1971.csv"), options)
-  table <- results[["results"]][["cohensKappa"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.633093525179856, "Average kappa", 0.633093525179856, "V1 - V2"
-                                 ))
+  snapshotTableNode <- results[["results"]][["cohensKappa"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "cohen-s-kappa-table-results-match-with-linear-weighting")
 })
 
 
@@ -296,11 +256,8 @@ test_that("Kendall's W and Krippendorff's alpha respect ordered factor levels", 
   options$ci                       <- FALSE
   results <- runAnalysis("raterAgreement", df, options)
   # References: irr::kendall and the normalized coincidence matrix on the level codes.
-  jaspTools::expect_equal_tables(results[["results"]][["kendallW"]][["data"]],
-    list(7, 0.777777777777778, 11.6666666666667, 5, 4.33333333333333, 8.66666666666667,
-         0.0396519759960316, 0.00776230190368293))
-  jaspTools::expect_equal_tables(results[["results"]][["krippendorffsAlpha"]][["data"]],
-    list(0.685185185185185, "Ordinal"))
+  jaspTools::expect_snapshot_table(results[["results"]][["kendallW"]], "kendall-s-w-and-krippendorff-s-alpha-respect-ordered-factor-levels-kendall-w")
+  jaspTools::expect_snapshot_table(results[["results"]][["krippendorffsAlpha"]], "kendall-s-w-and-krippendorff-s-respect-ordered-factor-levels-krippendorffs-alpha")
 })
 
 # ==== Ties without correction: result matches irr and the ties warning is shown ====
@@ -312,9 +269,7 @@ test_that("Uncorrected Kendall's W on tied data matches irr and warns about ties
   options$correctForTies <- FALSE
   options$ci             <- FALSE
   results <- runAnalysis("raterAgreement", testthat::test_path("anxietyRatings.csv"), options)
-  jaspTools::expect_equal_tables(results[["results"]][["kendallW"]][["data"]],
-    list(2.01543106340154, 0.501921470342523, 28.6095238095238, 19, 18.3333333333333,
-         36.6666666666667, 0.0723803546937571, 0.0349217756891712))
+  jaspTools::expect_snapshot_table(results[["results"]][["kendallW"]], "uncorrected-kendall-s-w-on-tied-data-matches-irr-and-warns-about-ties")
   footnotes <- sapply(results[["results"]][["kendallW"]][["footnotes"]], `[[`, "text")
   expect_true(any(grepl("Ties are present", footnotes)))
 })
@@ -336,9 +291,7 @@ test_that("Kendall's W bootstrap CI handles incomplete rows and failed replicate
   set.seed(1)
   results <- runAnalysis("raterAgreement", df, options)
   expect_identical(results[["status"]], "complete")
-  jaspTools::expect_equal_tables(results[["results"]][["kendallW"]][["data"]],
-    list(0.111111111111111, 1, 1.6, 0.362804049198973, 0.444444444444444, 2.66666666666667, 2,
-         1.33333333333333, 2.66666666666667, 0.263597138115727, 0.325271609713338))
+  jaspTools::expect_snapshot_table(results[["results"]][["kendallW"]], "kendall-s-w-bootstrap-ci-handles-incomplete-rows-and-failed-replicates")
   footnotes <- sapply(results[["results"]][["kendallW"]][["footnotes"]], `[[`, "text")
   expect_true(any(grepl("bootstrap samples could not be computed", footnotes)))
 })
@@ -360,9 +313,7 @@ test_that("Kendall's W with raters in rows matches raters-in-columns reference",
   results <- runAnalysis("raterAgreement", df, options)
   expect_identical(results[["status"]], "complete")
   # reference: irr::kendall(t(df), correct = TRUE)
-  jaspTools::expect_equal_tables(results[["results"]][["kendallW"]][["data"]],
-    list(0.5, 0.2, 1.8, 3, 2.33333333333333, 4.66666666666667,
-         0.614934935782537, 0.660869392065187))
+  jaspTools::expect_snapshot_table(results[["results"]][["kendallW"]], "kendall-s-w-with-raters-in-rows-matches-raters-in-columns-reference")
 })
 
 # ==== Coefficient-specific variable type validation ====
@@ -407,10 +358,7 @@ test_that("Fleiss' kappa drops categories that only occur in incomplete rows", {
   options$ci            <- TRUE
   results <- runAnalysis("raterAgreement", df, options)
   expect_identical(results[["status"]], "complete")
-  jaspTools::expect_equal_tables(results[["results"]][["fleissKappa"]][["data"]],
-    list(-0.361264698891558, 1.46126469889156, 0.464939512194866, 0.55, "Overall",
-         -0.361264698891558, 1.46126469889156, 0.464939512194866, 0.55, "A",
-         -0.361264698891558, 1.46126469889156, 0.464939512194866, 0.55, "B"))
+  jaspTools::expect_snapshot_table(results[["results"]][["fleissKappa"]], "fleiss-kappa-drops-categories-that-only-occur-in-incomplete-rows")
 })
 
 test_that("Fleiss' kappa reports subject-level standard errors at zero kappa", {
@@ -425,10 +373,7 @@ test_that("Fleiss' kappa reports subject-level standard errors at zero kappa", {
   options$ci            <- TRUE
   results <- runAnalysis("raterAgreement", df, options)
   # Balanced two-rater design: sd(c(1, -1, -1, 1)) / sqrt(4) = 1 / sqrt(3).
-  jaspTools::expect_equal_tables(results[["results"]][["fleissKappa"]][["data"]],
-    list(-1.13158573407617, 1.13158573407617, 0.577350269189626, 0, "Overall",
-         -1.13158573407617, 1.13158573407617, 0.577350269189626, 0, "A",
-         -1.13158573407617, 1.13158573407617, 0.577350269189626, 0, "B"))
+  jaspTools::expect_snapshot_table(results[["results"]][["fleissKappa"]], "fleiss-kappa-s-es-are-exact-for-zero-kappa")
 })
 
 # ==== Weighted Cohen's kappa: declared ordinal order, not alphabetical label order ====
@@ -447,8 +392,7 @@ test_that("Weighted Cohen's kappa respects ordered factor levels", {
   options$ci              <- FALSE
   results <- runAnalysis("raterAgreement", df, options)
   # reference: psych::cohen.kappa on the level codes, w.exp = 2 (alphabetical labels give 0.275)
-  jaspTools::expect_equal_tables(results[["results"]][["cohensKappa"]][["data"]],
-    list(0.710144927536232, "Average kappa", 0.710144927536232, "r1 - r2"))
+  jaspTools::expect_snapshot_table(results[["results"]][["cohensKappa"]], "weighted-cohen-s-kappa-respects-ordered-factor-levels")
 })
 
 # ==== Raters in rows with labelled ordered factors: level order must survive the transpose ====
@@ -474,11 +418,8 @@ test_that("Row-mode ordered factors keep their declared level order", {
   results <- runAnalysis("raterAgreement", rowMode, options)
   expect_identical(results[["status"]], "complete")
   # references identical to the column-mode ordered-factor test above
-  jaspTools::expect_equal_tables(results[["results"]][["kendallW"]][["data"]],
-    list(7, 0.777777777777778, 11.6666666666667, 5, 4.33333333333333, 8.66666666666667,
-         0.0396519759960316, 0.00776230190368293))
-  jaspTools::expect_equal_tables(results[["results"]][["krippendorffsAlpha"]][["data"]],
-    list(0.685185185185185, "Ordinal"))
+  jaspTools::expect_snapshot_table(results[["results"]][["kendallW"]], "row-mode-ordered-factors-keep-their-declared-level-order-kendall-w")
+  jaspTools::expect_snapshot_table(results[["results"]][["krippendorffsAlpha"]], "row-mode-ordered-factors-keep-their-declared-level-order-krippendorffs-alpha")
 })
 
 # ==== Degenerate inputs show table errors instead of crashing ====
@@ -533,8 +474,7 @@ test_that("Kendall's W suppresses the F test outside its domain (n = 2, m = 2)",
   options$ci            <- FALSE
   results <- runAnalysis("raterAgreement", df, options)
   expect_identical(results[["status"]], "complete")
-  jaspTools::expect_equal_tables(results[["results"]][["kendallW"]][["data"]],
-    list("", 0, 0, 1, "", "", 1, ""))
+  jaspTools::expect_snapshot_table(results[["results"]][["kendallW"]], "kendall-s-w-suppresses-the-f-test-outside-its-domain-n-2-m-2")
   footnotes <- sapply(results[["results"]][["kendallW"]][["footnotes"]], `[[`, "text")
   expect_true(any(grepl("F test is not available", footnotes)))
 })
@@ -580,8 +520,7 @@ test_that("Uncorrected Kendall's W with CI shows no CI and explains why", {
   results <- runAnalysis("raterAgreement", df, options)
   # no CI columns (resampling introduces ties, incompatible with the uncorrected W);
   # F test undefined at perfect concordance (W = 1)
-  jaspTools::expect_equal_tables(results[["results"]][["kendallW"]][["data"]],
-    list("", 1, 12, 4, "", "", 0.0173512652366645, ""))
+  jaspTools::expect_snapshot_table(results[["results"]][["kendallW"]], "uncorrected-kendall-s-w-with-ci-shows-no-ci-and-explains-why")
   footnotes <- sapply(results[["results"]][["kendallW"]][["footnotes"]], `[[`, "text")
   expect_true(any(grepl("Bootstrap CIs are only available with the tie correction", footnotes)))
   expect_true(any(grepl("undefined for perfect concordance", footnotes)))
@@ -600,8 +539,7 @@ test_that("Corrected Kendall's W bootstrap CI is not distorted by resampling tie
   set.seed(1)
   results <- runAnalysis("raterAgreement", df, options)
   # every corrected replicate keeps W = 1: SE = 0, CI = [1, 1]
-  jaspTools::expect_equal_tables(results[["results"]][["kendallW"]][["data"]],
-    list(1, 1, "", 0, 1, 12, 4, "", "", 0.0173512652366645, ""))
+  jaspTools::expect_snapshot_table(results[["results"]][["kendallW"]], "corrected-kendall-s-w-bootstrap-ci-is-not-distorted-by-resampling-ties")
 })
 
 # ==== Krippendorff interval method uses actual numeric label values, not level codes ====
@@ -620,8 +558,7 @@ test_that("Krippendorff's alpha interval method parses numeric labels as scores"
   options$ci                       <- FALSE
   results <- runAnalysis("raterAgreement", df, options)
   # Reference: the normalized coincidence matrix with distances between numeric scores.
-  jaspTools::expect_equal_tables(results[["results"]][["krippendorffsAlpha"]][["data"]],
-    list(0.79399884593191, "Interval"))
+  jaspTools::expect_snapshot_table(results[["results"]][["krippendorffsAlpha"]], "krippendorff-s-alpha-interval-method-parses-numeric-labels-as-scores")
 })
 
 test_that("Krippendorff's alpha interval method rejects non-numeric labels", {
@@ -653,11 +590,8 @@ test_that("Union level codes are ordered by value when a rater misses a category
   options$ci                       <- FALSE
   results <- runAnalysis("raterAgreement", df, options)
   # The numeric label order determines both Kendall's ranks and alpha's distances.
-  jaspTools::expect_equal_tables(results[["results"]][["kendallW"]][["data"]],
-    list(6.80645161290323, 0.772893772893773, 11.5934065934066, 5, 4.33333333333333,
-         8.66666666666667, 0.0408043931372446, 0.00848102504588204))
-  jaspTools::expect_equal_tables(results[["results"]][["krippendorffsAlpha"]][["data"]],
-    list(0.662698412698413, "Ordinal"))
+  jaspTools::expect_snapshot_table(results[["results"]][["kendallW"]], "union-level-codes-are-ordered-by-value-when-a-rater-misses-a-category-kendall-w")
+  jaspTools::expect_snapshot_table(results[["results"]][["krippendorffsAlpha"]], "union-level-codes-are-ordered-by-a-rater-misses-a-category-krippendorffs-alpha")
 })
 
 # ==== Fleiss' kappa with mixed factor and numeric columns ====
@@ -674,8 +608,7 @@ test_that("Fleiss' kappa handles mixed factor/numeric columns and multi-width la
   options$ci            <- FALSE
   results <- runAnalysis("raterAgreement", df, options)
   expect_identical(results[["status"]], "complete")
-  jaspTools::expect_equal_tables(results[["results"]][["fleissKappa"]][["data"]],
-    list(0.333333333333333, "Overall", 0.333333333333333, "7", 0.333333333333333, "10"))
+  jaspTools::expect_snapshot_table(results[["results"]][["fleissKappa"]], "fleiss-kappa-handles-mixed-factor-numeric-columns-and-multi-width-labels")
 })
 
 # ==== Raters in rows with mixed column types is refused ====
@@ -883,11 +816,7 @@ test_that("Weighted Cohen's kappa with CI matches psych on a shared ordinal scal
   options$ciLevel         <- 0.95
   results <- runAnalysis("raterAgreement", df, options)
   # reference: psych::cohen.kappa(w.exp = 2) on the level codes, per pair
-  jaspTools::expect_equal_tables(results[["results"]][["cohensKappa"]][["data"]],
-    list("", "", "", 0.293053004014425, "Average kappa",
-         0.43904800204193, 0.981241853030534, 0.138317299518093, 0.710144927536232, "r1 - r2",
-         -0.455696679422334, 0.765555834351911, 0.311549733415341, 0.154929577464788, "r1 - r3",
-         -0.547150588633365, 0.575319602717872, 0.286349698312096, 0.0140845070422532, "r2 - r3"))
+  jaspTools::expect_snapshot_table(results[["results"]][["cohensKappa"]], "weighted-cohen-s-kappa-with-ci-matches-psych-on-a-shared-ordinal-scale")
 })
 
 # ==== Round 4: factor levels stay authoritative even when labels look numeric ====
@@ -911,8 +840,7 @@ test_that("Weighted Cohen's kappa uses declared factor order, not label value, f
   # identical declared order to the low/medium/high test above -> identical average kappa
   # (0.710144927536232), even though the labels ("1","3","2") look numeric. Sorting by
   # label value instead would give 0.166666666666667.
-  jaspTools::expect_equal_tables(results[["results"]][["cohensKappa"]][["data"]],
-    list(0.710144927536232, "Average kappa", 0.710144927536232, "r1 - r2"))
+  jaspTools::expect_snapshot_table(results[["results"]][["cohensKappa"]], "weighted-cohen-s-kappa-uses-declared-not-label-value-for-numeric-looking-levels")
 })
 
 test_that("Krippendorff's alpha and Kendall's W use declared factor order for numeric-looking levels", {
@@ -936,11 +864,8 @@ test_that("Krippendorff's alpha and Kendall's W use declared factor order for nu
   # same references as "Kendall's W and Krippendorff's alpha respect ordered factor levels"
   # above: Kendall ranks within raters (label-value-independent), Krippendorff uses the
   # declared factor order regardless of the numeric-looking labels
-  jaspTools::expect_equal_tables(results[["results"]][["kendallW"]][["data"]],
-    list(7, 0.777777777777778, 11.6666666666667, 5, 4.33333333333333, 8.66666666666667,
-         0.0396519759960316, 0.00776230190368293))
-  jaspTools::expect_equal_tables(results[["results"]][["krippendorffsAlpha"]][["data"]],
-    list(0.685185185185185, "Ordinal"))
+  jaspTools::expect_snapshot_table(results[["results"]][["kendallW"]], "krippendorff-s-alpha-and-kendall-s-w-order-for-numeric-looking-levels-kendall-w")
+  jaspTools::expect_snapshot_table(results[["results"]][["krippendorffsAlpha"]], "krippendorff-s-alpha-and-kendall-for-numeric-looking-levels-krippendorffs-alpha")
 })
 
 test_that("Contradictory numeric-looking factor orders are refused, not silently sorted", {
@@ -989,9 +914,7 @@ test_that("Weighted Cohen's kappa keeps an unused interior category in the scale
   results <- runAnalysis("raterAgreement", df, options)
   # reference: psych::cohen.kappa(codes, w.exp = 2, levels = 1:4) per pair; without the levels
   # argument, psych collapses the r1 - r2 confusion matrix to only {A,C,D} and gives 0.577464788732394
-  jaspTools::expect_equal_tables(results[["results"]][["cohensKappa"]][["data"]],
-    list(0.712682379349046, "Average kappa", 0.545454545454546, "r1 - r2",
-         0.777777777777778, "r1 - r3", 0.814814814814815, "r2 - r3"))
+  jaspTools::expect_snapshot_table(results[["results"]][["cohensKappa"]], "weighted-cohen-s-kappa-keeps-an-unused-category-in-the-scale-for-each-pair")
 })
 
 # ==== Round 4: row-mode Kendall must respect an ambiguous merged ordinal scale ====

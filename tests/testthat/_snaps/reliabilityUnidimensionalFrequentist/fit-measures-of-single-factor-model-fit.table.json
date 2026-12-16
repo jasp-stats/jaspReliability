@@ -1,0 +1,53 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "measure": "Chi-Square",
+      "value": 12.788508304246937
+    },
+    {
+      "measure": "df",
+      "value": 5
+    },
+    {
+      "measure": "p.value",
+      "value": 0.025443371270983395
+    },
+    {
+      "measure": "RMSEA",
+      "value": 0.15724319758922964
+    },
+    {
+      "measure": "Lower 90% CI RMSEA",
+      "value": 0.050731650607451294
+    },
+    {
+      "measure": "Upper 90% CI RMSEA",
+      "value": 0.26656054819957475
+    },
+    {
+      "measure": "SRMR",
+      "value": 0.07080262898018574
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_fitTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "measure",
+        "title": "Fit measure",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "value",
+        "title": "Value",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fit Measures of Single Factor Model Fit"
+}

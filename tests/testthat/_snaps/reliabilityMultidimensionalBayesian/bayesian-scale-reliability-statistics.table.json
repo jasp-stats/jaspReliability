@@ -1,0 +1,80 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coefficient": "McDonald's ωₜ",
+      "estimate": 0.7803807953519457,
+      "lower": 0.7676520275206715,
+      "rHat": 1.0148642549928766,
+      "upper": 0.7935230694315376
+    },
+    {
+      "coefficient": "McDonald's ωₕ",
+      "estimate": 0.7636604392210529,
+      "lower": 0.7498336548859587,
+      "rHat": 1.0219267065418762,
+      "upper": 0.7773184432557497
+    },
+    {
+      "coefficient": "Average interitem correlation",
+      "estimate": 0.13007400647092426,
+      "lower": "",
+      "rHat": "",
+      "upper": ""
+    },
+    {
+      "coefficient": "Mean",
+      "estimate": 61.43718397510696,
+      "lower": "",
+      "rHat": "",
+      "upper": ""
+    },
+    {
+      "coefficient": "SD",
+      "estimate": 9.019835582460606,
+      "lower": "",
+      "rHat": "",
+      "upper": ""
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_scaleTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coefficient",
+        "title": "Coefficient",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Posterior mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rHat",
+        "title": "R-hat",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayesian Scale Reliability Statistics"
+}

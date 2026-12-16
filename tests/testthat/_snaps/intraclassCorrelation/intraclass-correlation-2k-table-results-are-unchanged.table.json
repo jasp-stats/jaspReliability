@@ -1,0 +1,51 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ICC": 0.530723127097394,
+      "lower bound": 0.3477982647772343,
+      "type": "ICC2,k",
+      "upper bound": 0.6692765848530547
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "100 subjects and 3 raters/measurements. ICC type as referenced by Shrout & Fleiss (1979)."
+    }
+  ],
+  "name": "table",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "type",
+        "title": "Type",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ICC",
+        "title": "Point Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower bound",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper bound",
+        "title": "Upper 95% CI",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Intraclass Correlation"
+}

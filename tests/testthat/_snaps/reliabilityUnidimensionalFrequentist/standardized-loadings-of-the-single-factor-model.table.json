@@ -1,0 +1,45 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "loadings": 0.8449677393555765,
+      "variable": "asrm_1"
+    },
+    {
+      "loadings": 0.7549808530550706,
+      "variable": "asrm_2"
+    },
+    {
+      "loadings": 0.4438054101379246,
+      "variable": "asrm_3"
+    },
+    {
+      "loadings": 0.5515354609466674,
+      "variable": "asrm_4"
+    },
+    {
+      "loadings": 0.6545993586753921,
+      "variable": "asrm_5"
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_loadTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "Item",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "loadings",
+        "title": "Standardized loading",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Standardized Loadings of the Single-Factor Model"
+}

@@ -1,0 +1,69 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coefficient": "McDonald's ωₜ",
+      "estimate": 0.8642873320859343,
+      "lower": 0.8459898303487997,
+      "upper": 0.882584833823069
+    },
+    {
+      "coefficient": "McDonald's ωₕ",
+      "estimate": 0.6441394617557504,
+      "lower": 0.5946198871923456,
+      "upper": 0.6936590363191553
+    },
+    {
+      "coefficient": "Average interitem correlation",
+      "estimate": 0.1846810848968103,
+      "lower": "",
+      "upper": ""
+    },
+    {
+      "coefficient": "Mean",
+      "estimate": 39.93679458239278,
+      "lower": "",
+      "upper": ""
+    },
+    {
+      "coefficient": "SD",
+      "estimate": 7.74337116131411,
+      "lower": "",
+      "upper": ""
+    }
+  ],
+  "footnotes": [],
+  "name": "stateContainer_scaleTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "coefficient",
+        "title": "Coefficient",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Frequentist Scale Reliability Statistics"
+}

@@ -1,0 +1,123 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "loweranova": -0.07934524625086146,
+      "lowerfeldt": -0.08542789686973515,
+      "lowerkeats": "",
+      "score": 0,
+      "upperanova": 0.07934524625086146,
+      "upperfeldt": 0.08542789686973515,
+      "upperkeats": ""
+    },
+    {
+      "loweranova": 0.9206547537491385,
+      "lowerfeldt": 0.9145721031302648,
+      "lowerkeats": 0.8884915412448129,
+      "score": 1,
+      "upperanova": 1.0793452462508615,
+      "upperfeldt": 1.085427896869735,
+      "upperkeats": 1.1115084587551871
+    },
+    {
+      "loweranova": 1.8710420211579235,
+      "lowerfeldt": 1.8682803701196775,
+      "lowerkeats": 1.863430587022804,
+      "score": 2,
+      "upperanova": 2.1289579788420765,
+      "upperfeldt": 2.1317196298803225,
+      "upperkeats": 2.136569412977196
+    },
+    {
+      "loweranova": 2.8729710134440083,
+      "lowerfeldt": 2.8702441142606063,
+      "lowerkeats": 2.863430587022804,
+      "score": 3,
+      "upperanova": 3.1270289865559917,
+      "upperfeldt": 3.1297558857393937,
+      "upperkeats": 3.136569412977196
+    },
+    {
+      "loweranova": 3.8844514670463557,
+      "lowerfeldt": 3.8833117220169755,
+      "lowerkeats": 3.888491541244813,
+      "score": 4,
+      "upperanova": 4.115548532953644,
+      "upperfeldt": 4.116688277983024,
+      "upperkeats": 4.111508458755187
+    },
+    {
+      "loweranova": "",
+      "lowerfeldt": 4.938339448329212,
+      "lowerkeats": "",
+      "score": 5,
+      "upperanova": "",
+      "upperfeldt": 5.061660551670788,
+      "upperkeats": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "No confidence interval is reported where the conditional SEM equals zero."
+    }
+  ],
+  "name": "semMainContainer_ciTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "score",
+        "title": "Sum Score",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerfeldt",
+        "overTitle": "Feldt",
+        "title": "Lower 10% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperfeldt",
+        "overTitle": "Feldt",
+        "title": "Upper 10% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "loweranova",
+        "overTitle": "ANOVA",
+        "title": "Lower 10% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperanova",
+        "overTitle": "ANOVA",
+        "title": "Upper 10% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerkeats",
+        "overTitle": "Keats",
+        "title": "Lower 10% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperkeats",
+        "overTitle": "Keats",
+        "title": "Upper 10% CI",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Sum Score CI Table"
+}

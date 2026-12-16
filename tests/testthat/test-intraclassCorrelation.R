@@ -11,11 +11,8 @@ test_that("Intraclass Correlation 1 table results are unchanged", {
   options$averagedRating <- FALSE
 
   results <- runAnalysis("intraclassCorrelation", dataset, options)
-  table <- results[["results"]][["table"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(0.27073667055252, 0.146823952706178, "ICC1,1", 0.400742182294983)
-  )
+  table <- results[["results"]][["table"]]
+  jaspTools::expect_snapshot_table(table, "intraclass-correlation-1-table-results-are-unchanged")
 })
 
 test_that("Intraclass Correlation 2 table results are unchanged", {
@@ -23,11 +20,8 @@ test_that("Intraclass Correlation 2 table results are unchanged", {
   options$averagedRating <- FALSE
 
   results <- runAnalysis("intraclassCorrelation", dataset, options)
-  table <- results[["results"]][["table"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(0.273772717560708, 0.150927677929081, "ICC2,1", 0.402827567320664)
-  )
+  table <- results[["results"]][["table"]]
+  jaspTools::expect_snapshot_table(table, "intraclass-correlation-2-table-results-are-unchanged")
 })
 
 test_that("Intraclass Correlation 3 table results are unchanged", {
@@ -35,11 +29,8 @@ test_that("Intraclass Correlation 3 table results are unchanged", {
   options$averagedRating <- FALSE
 
   results <- runAnalysis("intraclassCorrelation", dataset, options)
-  table <- results[["results"]][["table"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(0.277235249748641, 0.152965516172874, "ICC3,1", 0.407143992802804)
-  )
+  table <- results[["results"]][["table"]]
+  jaspTools::expect_snapshot_table(table, "intraclass-correlation-3-table-results-are-unchanged")
 })
 
 test_that("Intraclass Correlation 1k table results are unchanged", {
@@ -47,11 +38,8 @@ test_that("Intraclass Correlation 1k table results are unchanged", {
   options$averagedRating <- TRUE
 
   results <- runAnalysis("intraclassCorrelation", dataset, options)
-  table <- results[["results"]][["table"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(0.526905000559601, 0.340488208789802, "ICC1,k", 0.667353306260078)
-  )
+  table <- results[["results"]][["table"]]
+  jaspTools::expect_snapshot_table(table, "intraclass-correlation-1k-table-results-are-unchanged")
 })
 
 test_that("Intraclass Correlation 2k table results are unchanged", {
@@ -59,11 +47,8 @@ test_that("Intraclass Correlation 2k table results are unchanged", {
   options$averagedRating <- TRUE
 
   results <- runAnalysis("intraclassCorrelation", dataset, options)
-  table <- results[["results"]][["table"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(0.530723127116256, 0.347798264799376, "ICC2,k", 0.669276584867931)
-  )
+  table <- results[["results"]][["table"]]
+  jaspTools::expect_snapshot_table(table, "intraclass-correlation-2k-table-results-are-unchanged")
 })
 
 test_that("Intraclass Correlation 3k table results are unchanged", {
@@ -71,11 +56,8 @@ test_that("Intraclass Correlation 3k table results are unchanged", {
   options$averagedRating <- TRUE
 
   results <- runAnalysis("intraclassCorrelation", dataset, options)
-  table <- results[["results"]][["table"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(0.535041192171159, 0.351394167955669, "ICC3,k", 0.673229381497943)
-  )
+  table <- results[["results"]][["table"]]
+  jaspTools::expect_snapshot_table(table, "intraclass-correlation-3k-table-results-are-unchanged")
 })
 
 # ==== Replicate Shrout & Fleiss ====

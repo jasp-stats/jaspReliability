@@ -1,0 +1,102 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "CIL": -0.2088276732312269,
+      "CIU": -0.1946774383898872,
+      "SE": 0.0027467338037198245,
+      "fKappa": -0.20175255581055704,
+      "ratings": "Overall"
+    },
+    {
+      "CIL": -0.23641385313058283,
+      "CIU": -0.10504956150356343,
+      "SE": 0.02549941710928392,
+      "fKappa": -0.17073170731707318,
+      "ratings": "0"
+    },
+    {
+      "CIL": -0.3033607410338658,
+      "CIU": -0.1581777205045958,
+      "SE": 0.028181801552075125,
+      "fKappa": -0.23076923076923078,
+      "ratings": "1"
+    },
+    {
+      "CIL": -0.28975952179995074,
+      "CIU": -0.14678870155030305,
+      "SE": 0.02775238639700752,
+      "fKappa": -0.21827411167512692,
+      "ratings": "control"
+    },
+    {
+      "CIL": -0.2495881307853694,
+      "CIU": -0.11494388891906406,
+      "SE": 0.026136095602452492,
+      "fKappa": -0.18226600985221675,
+      "ratings": "experimental"
+    },
+    {
+      "CIL": -0.2628708067300195,
+      "CIU": -0.12518889476251777,
+      "SE": 0.026725744554929886,
+      "fKappa": -0.19402985074626866,
+      "ratings": "f"
+    },
+    {
+      "CIL": -0.27626179800256356,
+      "CIU": -0.13579850350497413,
+      "SE": 0.027265644952494193,
+      "fKappa": -0.20603015075376888,
+      "ratings": "m"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "80 subjects/items and 3 raters/measurements. Based on listwise complete cases. Confidence intervals are asymptotic."
+    }
+  ],
+  "name": "fleissKappa",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "ratings",
+        "title": "Ratings",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "fKappa",
+        "title": "Fleiss' kappa",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SE",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "CIL",
+        "overTitle": "99% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "CIU",
+        "overTitle": "99% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fleiss' kappa"
+}

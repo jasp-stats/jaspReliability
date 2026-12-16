@@ -1,0 +1,262 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lower1": 4.9262740258841e-06,
+      "lower2": -0.03026046201109326,
+      "lower3": -0.0073018917496535584,
+      "lower4": -0.026396664390248174,
+      "lower5": -0.005612488581540918,
+      "postMean1": 0.032266172293469175,
+      "postMean2": 0.021212506697576343,
+      "postMean3": 0.03259738542778019,
+      "postMean4": 0.03317313638200022,
+      "postMean5": 0.18190172378728597,
+      "postMean6": -0.18874858754,
+      "postMean7": 1.1202393681252965,
+      "postMean8": 1.0584136091931624,
+      "upper1": 0.09087641112890754,
+      "upper2": 0.07161084982819688,
+      "upper3": 0.0783885886016254,
+      "upper4": 0.08807677178642202,
+      "upper5": 0.3514952385304348,
+      "variable": "contNormal"
+    },
+    {
+      "lower1": 9.400246406265539e-07,
+      "lower2": -0.015761794710441514,
+      "lower3": -0.001112438563224246,
+      "lower4": -0.01904594491065886,
+      "lower5": -0.058815213750636496,
+      "postMean1": 0.03723777195739294,
+      "postMean2": 0.026301898281370674,
+      "postMean3": 0.03851767985829724,
+      "postMean4": 0.04085777173655642,
+      "postMean5": 0.1330225011750362,
+      "postMean6": 0.05254867287000001,
+      "postMean7": 1.023817441242514,
+      "postMean8": 1.0118386438768359,
+      "upper1": 0.101904192043363,
+      "upper2": 0.06840257751314649,
+      "upper3": 0.07309913793307156,
+      "upper4": 0.0888028726342832,
+      "upper5": 0.29330331226188644,
+      "variable": "contcor1"
+    },
+    {
+      "lower1": 3.8728900298039584e-08,
+      "lower2": -0.0046364752772527495,
+      "lower3": 0.008750191716747742,
+      "lower4": -0.013432009505338655,
+      "lower5": -0.1323183401240716,
+      "postMean1": 0.047298607591050715,
+      "postMean2": 0.038667431651618046,
+      "postMean3": 0.04866159474291286,
+      "postMean4": 0.04183611948032533,
+      "postMean5": 0.03286303347165966,
+      "postMean6": 0.06968807083999999,
+      "postMean7": 1.008315893032151,
+      "postMean8": 1.004149338013102,
+      "upper1": 0.10955190558304498,
+      "upper2": 0.08072919347712007,
+      "upper3": 0.08762325470943182,
+      "upper4": 0.09317324543203115,
+      "upper5": 0.24106322980171813,
+      "variable": "contcor2"
+    },
+    {
+      "lower1": 3.0607632937563247e-08,
+      "lower2": -0.01480543562800148,
+      "lower3": 0.0021066241823039034,
+      "lower4": -0.0056844300979662764,
+      "lower5": -0.07060149037976868,
+      "postMean1": 0.031576559029450724,
+      "postMean2": 0.03084307222358957,
+      "postMean3": 0.04082280919059105,
+      "postMean4": 0.03087870159555835,
+      "postMean5": 0.07012629469643653,
+      "postMean6": 3,
+      "postMean7": 2.0202020202020203,
+      "postMean8": 1.4213381090374029,
+      "upper1": 0.08784353865635047,
+      "upper2": 0.07189482604262427,
+      "upper3": 0.07863233587027563,
+      "upper4": 0.07294316372208089,
+      "upper5": 0.2641332243228011,
+      "variable": "facFive"
+    },
+    {
+      "lower1": 0.358369568041053,
+      "lower2": 0.285237073953381,
+      "lower3": 0.38010239162854054,
+      "lower4": 0.4351908120548535,
+      "lower5": -0.05690568500186258,
+      "postMean1": 0.4798692574127753,
+      "postMean2": 0.43400431827676367,
+      "postMean3": 0.49143554854350796,
+      "postMean4": 0.5570343935080818,
+      "postMean5": 0.13069420377534227,
+      "postMean6": 15.988206802457146,
+      "postMean7": 579.1581704227399,
+      "postMean8": 24.06570527582227,
+      "upper1": 0.6001665599930904,
+      "upper2": 0.5702581964807845,
+      "upper3": 0.6102859766347826,
+      "upper4": 0.7011014069168653,
+      "upper5": 0.2900483466930028,
+      "variable": "debMiss30"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Scale scores and rest scores are only computed for the 70 of 100 observations without missing values."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The following item was reverse scaled: debMiss30. "
+    }
+  ],
+  "name": "stateContainer_itemTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "Item",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postMean1",
+        "overTitle": "McDonald's ω           (if item dropped)",
+        "title": "Posterior mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower1",
+        "overTitle": "McDonald's ω           (if item dropped)",
+        "title": "Lower 90% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper1",
+        "overTitle": "McDonald's ω           (if item dropped)",
+        "title": "Upper 90% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postMean2",
+        "overTitle": "Cronbach's α           (if item dropped)",
+        "title": "Posterior mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower2",
+        "overTitle": "Cronbach's α           (if item dropped)",
+        "title": "Lower 90% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper2",
+        "overTitle": "Cronbach's α           (if item dropped)",
+        "title": "Upper 90% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postMean3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Posterior mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Lower 90% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper3",
+        "overTitle": "Guttman's λ2           (if item dropped)",
+        "title": "Upper 90% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postMean4",
+        "overTitle": "Split-half coefficient (if item dropped)",
+        "title": "Posterior mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower4",
+        "overTitle": "Split-half coefficient (if item dropped)",
+        "title": "Lower 90% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper4",
+        "overTitle": "Split-half coefficient (if item dropped)",
+        "title": "Upper 90% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postMean5",
+        "overTitle": "Item-rest correlation",
+        "title": "Posterior mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower5",
+        "overTitle": "Item-rest correlation",
+        "title": "Lower 90% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper5",
+        "overTitle": "Item-rest correlation",
+        "title": "Upper 90% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postMean6",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postMean7",
+        "title": "Variance",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "postMean8",
+        "title": "SD",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bayesian Individual Item Reliability Statistics"
+}
