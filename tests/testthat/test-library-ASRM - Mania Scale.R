@@ -6,7 +6,7 @@ context("Library: ASRM - Mania Scale")
 test_that("reliabilityUnidimensionalBayesian results match", {
 
   # Load from JASP example file
-  jaspFile <- libraryExamplePath("ASRM - Mania Scale.jasp")
+  jaspFile <- jaspTools::examplePath("ASRM - Mania Scale.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
