@@ -3,17 +3,17 @@
   "data": [
     {
       "posterior": 0.21111111111111114,
-      "prior": 0.3222575192532923,
+      "prior": 0.314,
       "statistic": "McDonald's ω"
     },
     {
       "posterior": 0.5466666666666666,
-      "prior": 0.3272886862041189,
+      "prior": 0.078,
       "statistic": "Cronbach's α"
     },
     {
       "posterior": 0.20666666666666667,
-      "prior": 0.23384060371380777,
+      "prior": 0.21,
       "statistic": "Guttman's λ2"
     }
   ],

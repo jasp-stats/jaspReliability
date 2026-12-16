@@ -6,7 +6,7 @@ context("Library: Fear of Statistics")
 test_that("reliabilityUnidimensionalFrequentist results match", {
 
   # Load from JASP example file
-  jaspFile <- libraryExamplePath("Fear of Statistics.jasp")
+  jaspFile <- jaspTools::examplePath("Fear of Statistics.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
