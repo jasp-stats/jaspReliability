@@ -6,7 +6,7 @@ context("Library: ADD symptoms")
 test_that("standardErrorOfMeasurement results match", {
 
   # Load from JASP example file
-  jaspFile <- libraryExamplePath("ADD symptoms.jasp")
+  jaspFile <- jaspTools::examplePath("ADD symptoms.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
