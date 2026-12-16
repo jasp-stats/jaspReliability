@@ -31,6 +31,7 @@
 * Bayesian Reliability updates standardized estimates after changes to the covariance prior and refreshes item results when split-half if item dropped is selected. Prior probabilities use the full sample of prior draws.
 * Bayesian Reliability reports B-SRMR with imputation and leaves likelihood-based fit indices blank. Fit diagnostics account for the estimated factor variance and use the selected credible level. Scale and item tables explain the prior dependence of omega when the model has two items.
 * Bayesian Reliability standardizes priors for standardized coefficients and refreshes the scale and item tables when the posterior point estimate changes.
+* Bayesian Rater Agreement preserves weighted Cohen's kappa for pairs with a defined ordinal scale when other raters use incompatible categories. Its posterior density plots stay within the bounds of kappa.
 * Rater Agreement uses subject-level standard errors for Fleiss' kappa confidence intervals. Krippendorff's alpha uses the actual number of paired ratings in its finite-sample correction and excludes items with fewer than two ratings from the estimate, bootstrap, and subject count.
 * Intraclass Correlation excludes subjects with no ratings, uses a one-way model for ICC(1), and explains why a design with one rating per subject cannot estimate interrater reliability.
 * Classical Multidimensional Reliability now requires at least three items per bi-factor group and skips item-dropped refits that leave a group with two items. This prevents reporting omega from an unidentified model.
