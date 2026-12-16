@@ -3,15 +3,15 @@
   "data": [
     {
       "coefficient": "McDonald's ωₜ",
-      "estimate": 0.44307620787779806,
-      "lower": 0.0009362397393932879,
-      "upper": 0.8753288923643118
+      "estimate": 0.4266274791897262,
+      "lower": 0.0009711246618887524,
+      "upper": 0.866516604110888
     },
     {
       "coefficient": "McDonald's ωₕ",
-      "estimate": 0.059589366132434186,
-      "lower": 3.26102311674939e-06,
-      "upper": 0.18422892217294365
+      "estimate": 0.11547315714695211,
+      "lower": 8.828371279621235e-06,
+      "upper": 0.34292383318427233
     },
     {
       "coefficient": "Average interitem correlation",

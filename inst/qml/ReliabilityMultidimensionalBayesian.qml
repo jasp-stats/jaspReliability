@@ -30,7 +30,7 @@ Form
 		initNumberFactors: 2
 		allowedColumns: ["scale"]
 		keepAvailableVariables: true
-		info: qsTr("Assign the items to their factors. The analysis requires at least two factors with at least two items each. An item may be assigned to more than one factor (cross-loading); the bi-factor model does not support cross-loadings.")
+		info: qsTr("Assign the items to at least two factors. The bi-factor model requires at least three items per factor, with at least four items in one factor for a two-factor model. Cross-loadings are available in the second-order and correlated-factors models, which require at least two items per factor.")
 	}
 
 	DropDown
@@ -295,6 +295,7 @@ Form
 			Group
 			{
 				title: qsTr("Residual variances: Inverse gamma")
+				visible: modelType.currentValue === "secondOrder"
 				IntegerField
 				{
 					name:			"igShapeLatent"
@@ -324,7 +325,7 @@ Form
 				{
 					name:			"loadMeanLatent"
 					label:			qsTr("mean")
-					info:			qsTr("Mean of the normal prior on the structural loadings of the group factors on the general factor.")
+					info:			qsTr("Mean of the normal prior on the general-factor loadings.")
 					defaultValue:	0
 					min:			-10
 					max:			10
@@ -334,7 +335,7 @@ Form
 				{
 					name:			"loadScaleLatent"
 					label:			qsTr("variance scaling")
-					info:			qsTr("Scales the variance of the normal prior on the structural loadings of the group factors on the general factor. Larger values mean a less informative prior.")
+					info:			qsTr("Scales the variance of the normal prior on the general-factor loadings. Larger values mean a less informative prior.")
 					defaultValue:	2.5
 					min:			0
 					inclusive:		JASP.MaxOnly
@@ -357,14 +358,16 @@ Form
 					max:			100
 					fieldWidth: 	40
 				}
-				IntegerField
+				DoubleField
 				{
 					name:			"igScaleGFactor"
 					label:			qsTr("scale")
 					info:			qsTr("Scale parameter of the inverse gamma prior on the general factor variance.")
 					defaultValue:	1
-					min:			1
+					min:			0
+					inclusive:		JASP.MaxOnly
 					max:			100
+					decimals:		2
 					fieldWidth: 	40
 				}
 			}

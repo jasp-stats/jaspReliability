@@ -149,6 +149,11 @@ optionsPlots$burnin  <- 30
 optionsPlots$chains  <- 2
 optionsPlots$setSeed <- TRUE
 optionsPlots$seed    <- 1
+# Retain the effective priors used when these plots were recorded.
+optionsPlots$igScaleManifest <- 2
+optionsPlots$igShapeLatent   <- 1
+optionsPlots$igShapeGFactor  <- 1
+optionsPlots$igScaleGFactor  <- 0.5
 optionsPlots$posteriorPlot               <- TRUE
 optionsPlots$posteriorPlotFixedRange     <- TRUE
 optionsPlots$posteriorPlotPriorDisplayed <- TRUE
@@ -260,11 +265,11 @@ test_that("Missing data with listwise deletion: posterior predictive check uses 
                c(579.294364694806, 11.0000135411597, 2.68537227911255,
                  1.67302612601514, 1.20324526241216, 0.267431151515681))
   expect_equal(ppcFrame[["eigen_sim_low"]],
-               c(364.35061005767, 6.93249897760065, 1.88382296469919,
-                 1.03381919139404, 0.672801386134565, 0.353654268997077))
+               c(363.471299373054, 7.02188419919264, 1.82185421793439,
+                 0.983610780847429, 0.650563551823208, 0.296993606521272))
   expect_equal(ppcFrame[["eigen_sim_up"]],
-               c(929.87330888715, 16.5523066387851, 4.06967367128528,
-                 2.13052156049937, 1.34949670295412, 0.947055199562322))
+               c(821.562632620245, 16.9772427372411, 4.0591232914619,
+                 2.04282032236123, 1.34159832204768, 0.949330504570916))
 })
 
 # listwise deletion can leave too few rows to analyse even when every column on its own has enough
@@ -504,7 +509,7 @@ test_that("Scale SD and item-rest correlations ignore incomplete rows", {
                tolerance = 1e-10)  # a1: 0.8850
 })
 
-test_that("No complete rows gives empty score statistics instead of an error", {
+test_that("Imputation with no complete rows reports B-SRMR and leaves likelihood-based indices blank", {
   set.seed(4726)
   factorScore    <- rnorm(40)
   plannedMissing <- as.data.frame(sapply(1:6, function(j) factorScore + rnorm(40, sd = 0.7)))
@@ -514,11 +519,12 @@ test_that("No complete rows gives empty score statistics instead of an error", {
   optionsPm$factors <- list(list(indicators = c("a1", "a2", "a3"), name = "Factor1", title = "Factor 1"),
                             list(indicators = c("b1", "b2", "b3"), name = "Factor2", title = "Factor 2"))
   optionsPm$itemRestCorrelation <- TRUE
+  optionsPm$fitMeasures         <- TRUE
   optionsPm$setSeed             <- TRUE
   optionsPm$samples             <- 100
   optionsPm$burnin              <- 30
   optionsPm$chains              <- 2
-  resultsPm <- runAnalysis("reliabilityMultidimensionalBayesian", plannedMissing, optionsPm, makeTests = FALSE)
+  resultsPm <- runAnalysis("reliabilityMultidimensionalBayesian", plannedMissing, optionsPm, view = FALSE, makeTests = FALSE)
   expect_identical(resultsPm[["status"]], "complete")
 
   scaleTable <- resultsPm[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]]
@@ -528,4 +534,99 @@ test_that("No complete rows gives empty score statistics instead of an error", {
   expect_true(any(grepl("only 0 of 40 are complete", vapply(scaleTable[["footnotes"]], `[[`, "", "text"))))
   itemRows <- resultsPm[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]][["data"]]
   expect_true(all(vapply(itemRows, function(x) identical(x[["itemRestCorrelation"]], ""), logical(1))))
+
+  fitTable <- resultsPm[["results"]][["stateContainer"]][["collection"]][["stateContainer_fitTable"]]
+  fitRows  <- fitTable[["data"]]
+  expect_length(fitRows, 3L)
+  expect_true(all(vapply(fitRows, function(x) isBlank(x[["lr"]]) && isBlank(x[["rmsea"]]), logical(1))))
+  expect_true(all(vapply(fitRows, function(x) is.finite(x[["srmr"]]), logical(1))))
+  expect_match(fitTable[["footnotes"]][[1]][["text"]], "unavailable with Bayesian imputation")
+})
+
+test_that("Listwise fit measures agree with fitting the complete cases directly", {
+  opts <- optionsDel
+  dataset <- read.csv(testthat::test_path("Reliability.csv"))
+  selected <- unlist(lapply(opts$factors, `[[`, "indicators"), use.names = FALSE)
+  dataset <- dataset[complete.cases(dataset[, selected]), selected]
+  dataset[seq(1, nrow(dataset), by = 4), selected[1]] <- NA_real_
+  opts$naAction <- "listwise"
+  opts$fitMeasures <- TRUE
+  opts$itemDroppedOmegaT <- FALSE
+  opts$itemDroppedOmegaH <- FALSE
+  resultsListwise <- runAnalysis("reliabilityMultidimensionalBayesian", dataset, opts, view = FALSE, makeTests = FALSE)
+  resultsComplete <- runAnalysis("reliabilityMultidimensionalBayesian", dataset[complete.cases(dataset), ],
+                                 opts, view = FALSE, makeTests = FALSE)
+  tables <- function(result) result[["results"]][["stateContainer"]][["collection"]]
+  listwiseFit <- tables(resultsListwise)[["stateContainer_fitTable"]]
+  expect_true(is.finite(listwiseFit[["data"]][[1]][["lr"]]))
+  expect_equal(listwiseFit[["data"]], tables(resultsComplete)[["stateContainer_fitTable"]][["data"]])
+})
+
+test_that("Two-item bi-factor groups are rejected in full and item-dropped fits", {
+  opts <- optionsDel
+  opts$modelType <- "biFactor"
+  opts$factors[[2]][["indicators"]] <- paste0("Question_", sprintf("%02d", 4:7))
+  opts$factors[[3]][["indicators"]] <- paste0("Question_", sprintf("%02d", 8:11))
+  resultsThree <- runAnalysis("reliabilityMultidimensionalBayesian", "Reliability.csv", opts, view = FALSE, makeTests = FALSE)
+  tables <- resultsThree[["results"]][["stateContainer"]][["collection"]]
+  expect_true(is.finite(tables[["stateContainer_scaleTable"]][["data"]][[1]][["estimate"]]))
+  itemTable <- tables[["stateContainer_itemTable"]]
+  rows <- itemTable[["data"]]
+  expect_true(all(vapply(rows[1:3], function(x) isBlank(x[["omegaT"]]) && isBlank(x[["omegaH"]]), logical(1))))
+  expect_true(all(vapply(rows[4:11], function(x) is.finite(x[["omegaT"]]), logical(1))))
+  expect_match(itemTable[["footnotes"]][[1]][["text"]], "fewer than three items")
+
+  opts$factors[[1]][["indicators"]] <- opts$factors[[1]][["indicators"]][1:2]
+  resultsTwo <- runAnalysis("reliabilityMultidimensionalBayesian", "Reliability.csv", opts, view = FALSE, makeTests = FALSE)
+  scaleTable <- resultsTwo[["results"]][["stateContainer"]][["collection"]][["stateContainer_scaleTable"]]
+  expect_match(scaleTable[["error"]][["errorMessage"]], "at least three items per group factor")
+  expect_length(scaleTable[["data"]], 0L)
+})
+
+test_that("Bayesian multidimensional fits pass the specified inverse-gamma priors to the sampler", {
+  opts <- optionsDel
+  opts$igScaleManifest <- 4
+  opts$igShapeLatent <- 3
+  opts$igShapeGFactor <- 5
+  opts$igScaleGFactor <- 0.75
+  vars <- unlist(lapply(opts$factors, `[[`, "indicators"), use.names = FALSE)
+  dataset <- read.csv(testthat::test_path("Reliability.csv"))[, vars]
+  invisible(capture.output(fit <- jaspReliability:::.multiDimFitOmega(dataset, opts, function() {})))
+  expect_equal(fit[["prior_params"]][c("b0", "c0", "p0", "R0")], list(b0 = 4, c0 = 3, p0 = 10, R0 = 1.5))
+})
+
+test_that("Two three-item groups are rejected in full and item-dropped bi-factor fits", {
+  opts <- optionsDel
+  opts$modelType <- "biFactor"
+  opts$factors <- opts$factors[1:2]
+  collection <- function(result) result[["results"]][["stateContainer"]][["collection"]]
+  short <- runAnalysis("reliabilityMultidimensionalBayesian", "Reliability.csv", opts, view = FALSE)
+  expect_match(collection(short)[["stateContainer_scaleTable"]][["error"]][["errorMessage"]], "at least four items")
+
+  opts$factors[[2]][["indicators"]] <- c(opts$factors[[2]][["indicators"]], "Question_07")
+  longer <- runAnalysis("reliabilityMultidimensionalBayesian", "Reliability.csv", opts, view = FALSE)
+  tables <- collection(longer)
+  expect_true(is.finite(tables[["stateContainer_scaleTable"]][["data"]][[1]][["estimate"]]))
+  item <- tables[["stateContainer_itemTable"]]
+  expect_true(all(vapply(item[["data"]], function(row) isBlank(row[["omegaT"]]) && isBlank(row[["omegaH"]]), logical(1))))
+  expect_match(item[["footnotes"]][[1]][["text"]], "both groups.*three items")
+})
+
+test_that("Predictive check explains missing item overlap and preserves omega estimates", {
+  opts <- optionsDel
+  opts$itemDroppedOmegaT <- FALSE
+  opts$itemDroppedOmegaH <- FALSE
+  opts$fitMeasures <- TRUE
+  opts$posteriorPredictiveCheck <- TRUE
+  variables <- unlist(lapply(opts$factors, `[[`, "indicators"), use.names = FALSE)
+  dataset <- read.csv(testthat::test_path("Reliability.csv"))[, variables]
+  dataset <- head(dataset[complete.cases(dataset), ], 120)
+  dataset[1:60, 1] <- NA
+  dataset[61:120, 9] <- NA
+  results <- runAnalysis("reliabilityMultidimensionalBayesian", dataset, opts, view = FALSE)
+  tables <- results[["results"]][["stateContainer"]][["collection"]]
+  expect_identical(results[["status"]], "complete")
+  expect_true(is.finite(tables[["stateContainer_scaleTable"]][["data"]][[1]][["estimate"]]))
+  expect_match(tables[["stateContainer_fitTable"]][["error"]][["errorMessage"]], "paired observations")
+  expect_match(tables[["stateContainer_ppcPlot"]][["error"]][["errorMessage"]], "paired observations")
 })

@@ -70,11 +70,31 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
 # single item is under-identified and makes Bayesrel stop with an opaque "invalid 'n' argument".
 # Empty factors are ignored, since .multiDimBuildModel leaves them out of the syntax.
 .multiDimReady <- function(options) {
-  sizes <- vapply(options[["factors"]], function(f) length(unlist(f[["indicators"]])), integer(1))
-  sizes <- sizes[sizes > 0L]
+  sizes <- .multiDimFactorSizes(options)
   if (length(sizes) < 2L)
     return(FALSE)
   return(all(sizes >= 2L))
+}
+
+.multiDimFactorSizes <- function(options) {
+  sizes <- vapply(options[["factors"]], function(f) length(unlist(f[["indicators"]])), integer(1))
+  return(sizes[sizes > 0L])
+}
+
+.multiDimBifactorError <- function(options) {
+  if (options[["modelType"]] != "biFactor")
+    return(NULL)
+
+  sizes <- .multiDimFactorSizes(options)
+  if (any(sizes < 3L))
+    return(gettext("The bi-factor model requires at least three items per group factor. Add items to the group or select the second-order or correlated-factors model."))
+
+  # With only two groups, one group must admit two disjoint pairs of indicators
+  # to separate the general and group loadings (Fang et al., Theorem 1).
+  if (length(sizes) == 2L && all(sizes == 3L))
+    return(gettext("The bi-factor model with two group factors requires at least four items in one of the groups. Add an item or select another model."))
+
+  return(NULL)
 }
 
 # The general factor of the second-order model is identified only through the correlations among
@@ -89,8 +109,7 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
 .multiDimGeneralFactorUnidentified <- function(options) {
   if (options[["modelType"]] != "secondOrder")
     return(FALSE)
-  nFactors <- sum(vapply(options[["factors"]], function(f) length(unlist(f[["indicators"]])) > 0L, logical(1)))
-  return(nFactors < 3L)
+  return(length(.multiDimFactorSizes(options)) < 3L)
 }
 
 # whether McDonald's omega_h exists at all for the model the user selected
@@ -132,11 +151,15 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
 }
 
 .getStateContainerMD <- function(jaspResults) {
-  if (!is.null(jaspResults[["stateContainer"]]))
-    return(jaspResults[["stateContainer"]])
+  container <- jaspResults[["stateContainer"]]
+  # Rebuild results saved before the current identification and fit checks.
+  if (!is.null(container) && identical(container[["stateVersion"]]$object, 2L))
+    return(container)
 
-  jaspResults[["stateContainer"]] <- createJaspContainer(dependencies = .multiDimBaseDependencies)
-  return(jaspResults[["stateContainer"]])
+  container <- createJaspContainer(dependencies = .multiDimBaseDependencies)
+  jaspResults[["stateContainer"]] <- container
+  container[["stateVersion"]] <- createJaspState(2L)
+  return(container)
 }
 
 # descriptive statistics computed outside the sampler (scale scores, item-rest correlations) must
@@ -176,48 +199,15 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
     return(model)
   }
 
-  modelSyntax <- .multiDimBuildModel(options)
-  missing     <- if (options[["naAction"]] == "listwise") "listwise" else "impute"
-
-  # the g-factor priors differ between models: the second-order/bi-factor models use an inverse-gamma on
-  # the g-factor variance (p0 = shape, R0 = scale), whereas the correlated model uses an inverse-Wishart
-  # on the latent correlation matrix (p0 = degrees of freedom, R0 = scale matrix). For the correlated
-  # case we expose only the df (latentCorDf, clamped to >= number of factors so the prior stays proper)
-  # and let Bayesrel build its default scale matrix.
-  correlated <- options[["modelType"]] == "correlated"
-  nFactors   <- sum(vapply(options[["factors"]], function(f) length(unlist(f[["indicators"]])) > 0L, logical(1)))
-  p0 <- if (correlated) max(options[["latentCorDf"]], nFactors) else options[["igShapeGFactor"]]
-  R0 <- if (correlated) NA else options[["igScaleGFactor"]]
+  model[["error"]] <- .multiDimBifactorError(options)
+  if (!is.null(model[["error"]]))
+    return(model)
 
   jaspBase::.setSeedJASP(options)
   startProgressbar(options[["chains"]] * options[["samples"]],
                    label = gettext("Sampling the posterior distribution of the omega coefficients"))
 
-  fit <- try(Bayesrel::bomegas(
-    data       = as.matrix(dataset),
-    model      = modelSyntax,
-    model.type = options[["modelType"]],
-    n.iter     = options[["samples"]],
-    n.burnin   = options[["burnin"]],
-    n.chains   = options[["chains"]],
-    thin       = options[["thinning"]],
-    interval   = options[["ciLevel"]],
-    missing    = missing,
-    a0         = options[["igShapeManifest"]],
-    b0         = options[["igScaleManifest"]],
-    l0         = options[["loadMeanManifest"]],
-    A0         = options[["loadScaleManifest"]],
-    c0         = options[["igShapeLatent"]],
-    d0         = options[["igScaleLatent"]],
-    beta0      = options[["loadMeanLatent"]],
-    B0         = options[["loadScaleLatent"]],
-    p0         = p0,
-    R0         = R0,
-    param.out  = FALSE,   # only omega_t/omega_h/implCovs are used; TRUE also crashes bi-factor in Bayesrel <= 0.7.8
-    callback   = progressbarTick,
-    disableMcmcCheck = TRUE   # MCMC bounds are validated in .checkErrors
-  ), silent = TRUE)
-
+  fit <- .multiDimFitOmega(dataset, options, progressbarTick)
   if (inherits(fit, "try-error")) {
     model[["error"]] <- jaspBase::.extractErrorMessage(fit)
     return(model)
@@ -231,6 +221,50 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
   }
 
   return(model)
+}
+
+.multiDimFitOmega <- function(dataset, options, callback) {
+
+  missing <- if (options[["naAction"]] == "listwise") "listwise" else "impute"
+  b0 <- options[["igScaleManifest"]]
+  c0 <- options[["igShapeLatent"]]
+  # Bayesrel 0.8.0 stores these arguments in the opposite order from their names.
+  if (utils::packageVersion("Bayesrel") == "0.8.0") {
+    b0 <- options[["igShapeLatent"]]
+    c0 <- options[["igScaleManifest"]]
+  }
+
+  # Bayesrel uses an inverse gamma with shape p0 / 2 and scale R0 / 2 for the general factor.
+  # The correlated model instead uses inverse-Wishart degrees of freedom and a default scale matrix.
+  correlated <- options[["modelType"]] == "correlated"
+  p0 <- if (correlated) max(options[["latentCorDf"]], length(.multiDimFactorSizes(options))) else 2 * options[["igShapeGFactor"]]
+  R0 <- if (correlated) NA else 2 * options[["igScaleGFactor"]]
+
+  try(Bayesrel::bomegas(
+    data       = as.matrix(dataset),
+    model      = .multiDimBuildModel(options),
+    model.type = options[["modelType"]],
+    n.iter     = options[["samples"]],
+    n.burnin   = options[["burnin"]],
+    n.chains   = options[["chains"]],
+    thin       = options[["thinning"]],
+    interval   = options[["ciLevel"]],
+    missing    = missing,
+    a0         = options[["igShapeManifest"]],
+    b0         = b0,
+    l0         = options[["loadMeanManifest"]],
+    A0         = options[["loadScaleManifest"]],
+    c0         = c0,
+    d0         = options[["igScaleLatent"]],
+    beta0      = options[["loadMeanLatent"]],
+    B0         = options[["loadScaleLatent"]],
+    p0         = p0,
+    R0         = R0,
+    param.out  = FALSE,   # only omega_t/omega_h/implCovs are used; TRUE also crashes bi-factor in Bayesrel <= 0.7.8
+    callback   = callback,
+    disableMcmcCheck = TRUE   # MCMC bounds are validated in .checkErrors
+  ), silent = TRUE)
+
 }
 
 
@@ -259,7 +293,10 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
   stateContainer[["scaleTable"]] <- scaleTable
 
   if (!ready) {
-    scaleTable$addFootnote(gettext("Please assign at least two factors with at least two items each."))
+    scaleTable$addFootnote(if (options[["modelType"]] == "biFactor")
+      gettext("Please assign at least two factors with at least three items each.")
+    else
+      gettext("Please assign at least two factors with at least two items each."))
     return()
   }
   if (!is.null(model[["error"]])) {
@@ -373,7 +410,7 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
 
   footnote <- ""
   if (showOmegaT || showOmegaH) {
-    del      <- .multiDimItemDeletedOmega(jaspResults, dataset, options, ready, allItems)
+    del      <- .multiDimItemDeletedOmega(jaspResults, dataset, options, allItems)
     pointFun <- .getPointEstFun(options[["pointEstimate"]])
     ciValue  <- options[["ciLevel"]]
 
@@ -395,8 +432,12 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
     if (showOmegaT) df <- addOmegaData(df, "omegaT", del[["omtChains"]])
     if (showOmegaH) df <- addOmegaData(df, "omegaH", del[["omhChains"]])
     # the omega_h columns of an unidentified model are empty for a different reason, given on the scale table
-    if (anyNA(c(if (showOmegaT) df[["omegaT"]], if (showOmegaH && .multiDimOmegaHEstimable(options)) df[["omegaH"]])))
-      footnote <- gettext("Empty cells indicate that dropping the item would leave a factor with fewer than two items.")
+    if (anyNA(c(if (showOmegaT) df[["omegaT"]], if (showOmegaH && .multiDimOmegaHEstimable(options)) df[["omegaH"]]))) {
+      footnote <- if (options[["modelType"]] == "biFactor")
+        gettext("Empty cells indicate that the model could not be estimated without this item. A bi-factor group would be left with fewer than three items, both groups of a two-group model would be left with only three items, or the refit failed.")
+      else
+        gettext("Empty cells indicate that the model could not be estimated without this item, for instance because a factor would be left with fewer than two items.")
+    }
   }
   if (showRest) {
     restData <- .multiDimAnalysisData(dataset, options)
@@ -421,51 +462,34 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
 
 
 # omega-if-item-deleted for multidimensional models: Bayesrel has no built-in support, so refit the
-# full Gibbs sampler once per item with that item removed from its factor(s). Items whose removal would
-# leave a factor with < 2 indicators are skipped (NA), since the reduced model would be under-identified.
-.multiDimItemDeletedOmega <- function(jaspResults, dataset, options, ready, allItems) {
+# full Gibbs sampler once per item with that item removed from its factor(s). Skip refits
+# that would fail the model's minimum item requirements.
+.multiDimItemDeletedOmega <- function(jaspResults, dataset, options, allItems) {
 
   sc <- .getStateContainerMD(jaspResults)
   if (!is.null(sc[["itemDeletedObj"]]$object))
     return(sc[["itemDeletedObj"]]$object)
 
-  k          <- length(allItems)
-  omtChains  <- vector("list", k)
-  omhChains  <- vector("list", k)
-  correlated <- options[["modelType"]] == "correlated"
-  facs       <- options[["factors"]]
-  missing    <- if (options[["naAction"]] == "listwise") "listwise" else "impute"
+  k           <- length(allItems)
+  omtChains   <- vector("list", k)
+  omhChains   <- vector("list", k)
+  reducedOpts <- options
 
   startProgressbar(k, label = gettext("Computing item statistics (refitting the model once per item)"))
   for (i in seq_len(k)) {
-    item    <- allItems[i]
-    reduced <- lapply(facs, function(f) setdiff(unlist(f[["indicators"]]), item))
-    sizes   <- vapply(reduced, length, integer(1))
-    if (any(sizes[sizes > 0L] < 2L)) {       # would under-identify a factor
+    item <- allItems[i]
+    reducedOpts[["factors"]] <- lapply(options[["factors"]], function(f) {
+      f[["indicators"]] <- setdiff(unlist(f[["indicators"]]), item)
+      f
+    })
+    if (!.multiDimReady(reducedOpts) || !is.null(.multiDimBifactorError(reducedOpts))) {
       progressbarTick()
       next
     }
-    lines <- character(0); fi <- 0L
-    for (f in reduced) {
-      if (length(f) == 0L) next
-      fi    <- fi + 1L
-      lines <- c(lines, sprintf("f%d =~ %s", fi, paste(f, collapse = " + ")))
-    }
-    p0     <- if (correlated) max(options[["latentCorDf"]], fi) else options[["igShapeGFactor"]]
-    R0     <- if (correlated) NA else options[["igScaleGFactor"]]
-    datRed <- as.matrix(dataset[, setdiff(allItems, item), drop = FALSE])
+    datRed <- dataset[, setdiff(allItems, item), drop = FALSE]
 
     jaspBase::.setSeedJASP(options)
-    fitRed <- try(Bayesrel::bomegas(
-      data     = datRed, model = paste(lines, collapse = "\n"), model.type = options[["modelType"]],
-      n.iter   = options[["samples"]], n.burnin = options[["burnin"]], n.chains = options[["chains"]],
-      thin     = options[["thinning"]], interval = options[["ciLevel"]], missing = missing,
-      a0       = options[["igShapeManifest"]], b0 = options[["igScaleManifest"]], l0 = options[["loadMeanManifest"]],
-      A0       = options[["loadScaleManifest"]],
-      c0       = options[["igShapeLatent"]], d0 = options[["igScaleLatent"]], beta0 = options[["loadMeanLatent"]],
-      B0       = options[["loadScaleLatent"]],
-      p0       = p0, R0 = R0, param.out = FALSE, callback = function(){}, disableMcmcCheck = TRUE
-    ), silent = TRUE)
+    fitRed <- .multiDimFitOmega(datRed, reducedOpts, function() {})
 
     if (!inherits(fitRed, "try-error")) {
       omtChains[[i]] <- as.vector(fitRed[["omega_t"]][["chains"]])
@@ -563,28 +587,47 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
     return()
   }
 
-  ciFit  <- options[["fitMeasuresCiLevel"]]
-  fitOut <- try(Bayesrel::multiFit(model[["fit"]], data = as.matrix(dataset), ppc = FALSE,
-                                   cutoff = options[["fitMeasuresCutoffRmsea"]], ci = ciFit), silent = TRUE)
-  if (inherits(fitOut, "try-error")) {
-    fitTable$setError(jaspBase::.extractErrorMessage(fitOut))
-    return()
+  ciFit    <- options[["fitMeasuresCiLevel"]]
+  fitData  <- .multiDimAnalysisData(dataset, options)
+  imputed  <- anyNA(fitData)
+  if (imputed) {
+    # multiFit's likelihood discards incomplete rows. B-SRMR uses pairwise covariances.
+    observed <- cov(fitData, use = "pairwise.complete.obs")
+    if (any(!is.finite(observed))) {
+      fitTable$setError(gettext("B-SRMR requires at least two paired observations for each pair of items."))
+      return()
+    }
+    implied <- model[["fit"]][["implCovs"]]
+    fitOut  <- list(srmr_pointEst = .SRMR(observed, apply(implied, c(2, 3), mean)),
+                    srmr_samp = apply(implied, 1, .SRMR, cdat = observed),
+                    LR = NA_real_, rmsea_pointEst = NA_real_, rmsea_ci = rep(NA_real_, 2), p_rmsea = NA_real_)
+  } else {
+    fitOut <- try(Bayesrel::multiFit(model[["fit"]], data = as.matrix(fitData), ppc = FALSE,
+                                    cutoff = options[["fitMeasuresCutoffRmsea"]], ci = ciFit), silent = TRUE)
+    if (inherits(fitOut, "try-error")) {
+      fitTable$setError(jaspBase::.extractErrorMessage(fitOut))
+      return()
+    }
   }
-
   srmrCi <- as.numeric(coda::HPDinterval(coda::mcmc(fitOut[["srmr_samp"]]), prob = ciFit))
-  cred   <- gettextf("%s%% CI", format(100 * ciFit, digits = 3, drop0trailing = TRUE))
+  cred   <- gettextf("%1$s%% CI", format(100 * ciFit, digits = 3, drop0trailing = TRUE))
 
   df <- data.frame(
-    estimate = c(gettext("Point estimate"), gettextf("%s lower bound", cred),
-                 gettextf("%s upper bound", cred), gettext("Relative to cutoff")),
+    estimate = c(gettext("Point estimate"), gettextf("%1$s lower bound", cred),
+                 gettextf("%1$s upper bound", cred), gettext("Relative to cutoff")),
     lr    = c(fitOut[["LR"]],            NA_real_,        NA_real_,         NA_real_),
     srmr  = c(fitOut[["srmr_pointEst"]], srmrCi[1],       srmrCi[2],        NA_real_),
     rmsea = c(fitOut[["rmsea_pointEst"]], fitOut[["rmsea_ci"]][1], fitOut[["rmsea_ci"]][2], fitOut[["p_rmsea"]]),
     stringsAsFactors = FALSE
   )
-  fitTable$setData(df)
-  fitTable$addFootnote(gettextf("'Relative to cutoff' denotes the posterior probability that the B-RMSEA is smaller than the cutoff of %.2f.",
-                                options[["fitMeasuresCutoffRmsea"]]))
+  if (imputed) {
+    fitTable$setData(df[1:3, ])
+    fitTable$addFootnote(gettext("B-LR and B-RMSEA are unavailable with Bayesian imputation. B-SRMR compares the fitted model to the pairwise covariance matrix."))
+  } else {
+    fitTable$setData(df)
+    fitTable$addFootnote(gettextf("'Relative to cutoff' denotes the posterior probability that the B-RMSEA is smaller than the cutoff of %1$.2f.",
+                                  options[["fitMeasuresCutoffRmsea"]]))
+  }
 
   return()
 }
@@ -713,6 +756,10 @@ reliabilityMultidimensionalBayesianInternal <- function(jaspResults, dataset, op
   # eigenvalue bands are too narrow; mirrors the n.data branch in Bayesrel::multiFit
   ppcData  <- .multiDimAnalysisData(dataset, options)
   cdat     <- cov(ppcData, use = if (pairwise) "pairwise.complete.obs" else "complete.obs")
+  if (any(!is.finite(cdat))) {
+    plot$setError(gettext("The posterior predictive check requires at least two paired observations for each pair of items."))
+    return()
+  }
   k        <- ncol(cdat)
   n        <- nrow(ppcData)
   nsamp    <- dim(implCovs)[1]
