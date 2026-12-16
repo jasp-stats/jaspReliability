@@ -61,7 +61,7 @@ reliabilityMultidimensionalBayesian(
 
 \item{ciLevel, }{Width of the credible interval for the reliability coefficients.}
 
-\item{factors, }{Assign the items to their factors. The analysis requires at least two factors with at least two items each. An item may be assigned to more than one factor (cross-loading); the bi-factor model does not support cross-loadings.}
+\item{factors, }{Assign the items to at least two factors. The bi-factor model requires at least three items per factor, with at least four items in one factor for a two-factor model. Cross-loadings are available in the second-order and correlated-factors models, which require at least two items per factor.}
 
 \item{fitMeasures, }{Bayesian fit measures for the factor model: B-LR, B-SRMR, and B-RMSEA with a posterior probability relative to the cutoff.
 Defaults to \code{FALSE}.}
@@ -93,11 +93,11 @@ Defaults to \code{FALSE}.}
 
 \item{latentCorDf, }{Degrees of freedom of the inverse Wishart prior on the latent correlation matrix. Values below the number of factors are raised to the number of factors to keep the prior proper.}
 
-\item{loadMeanLatent, }{Mean of the normal prior on the structural loadings of the group factors on the general factor.}
+\item{loadMeanLatent, }{Mean of the normal prior on the general-factor loadings.}
 
 \item{loadMeanManifest, }{Mean of the normal prior on the item factor loadings.}
 
-\item{loadScaleLatent, }{Scales the variance of the normal prior on the structural loadings of the group factors on the general factor. Larger values mean a less informative prior.}
+\item{loadScaleLatent, }{Scales the variance of the normal prior on the general-factor loadings. Larger values mean a less informative prior.}
 
 \item{loadScaleManifest, }{Scales the variance of the normal prior on the item factor loadings. The prior is conditional on the item residual variance, so a loading has prior standard deviation sqrt(residual variance x variance scaling); larger values mean a less informative prior.}
 

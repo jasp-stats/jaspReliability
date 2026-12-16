@@ -22,7 +22,7 @@
 #' @param burnin, Initial samples discarded while the chain converges to the posterior.
 #' @param chains, Number of independent MCMC chains. Multiple chains enable R-hat convergence diagnostics.
 #' @param ciLevel, Width of the credible interval for the reliability coefficients.
-#' @param factors, Assign the items to their factors. The analysis requires at least two factors with at least two items each. An item may be assigned to more than one factor (cross-loading); the bi-factor model does not support cross-loadings.
+#' @param factors, Assign the items to at least two factors. The bi-factor model requires at least three items per factor, with at least four items in one factor for a two-factor model. Cross-loadings are available in the second-order and correlated-factors models, which require at least two items per factor.
 #' @param fitMeasures, Bayesian fit measures for the factor model: B-LR, B-SRMR, and B-RMSEA with a posterior probability relative to the cutoff.
 #'    Defaults to \code{FALSE}.
 #' @param fitMeasuresCiLevel, Width of the credible interval for the fit measures.
@@ -40,9 +40,9 @@
 #' @param itemRestCorrelation, Pearson correlation between each item and the sum of the remaining items.
 #'    Defaults to \code{FALSE}.
 #' @param latentCorDf, Degrees of freedom of the inverse Wishart prior on the latent correlation matrix. Values below the number of factors are raised to the number of factors to keep the prior proper.
-#' @param loadMeanLatent, Mean of the normal prior on the structural loadings of the group factors on the general factor.
+#' @param loadMeanLatent, Mean of the normal prior on the general-factor loadings.
 #' @param loadMeanManifest, Mean of the normal prior on the item factor loadings.
-#' @param loadScaleLatent, Scales the variance of the normal prior on the structural loadings of the group factors on the general factor. Larger values mean a less informative prior.
+#' @param loadScaleLatent, Scales the variance of the normal prior on the general-factor loadings. Larger values mean a less informative prior.
 #' @param loadScaleManifest, Scales the variance of the normal prior on the item factor loadings. The prior is conditional on the item residual variance, so a loading has prior standard deviation sqrt(residual variance x variance scaling); larger values mean a less informative prior.
 #' @param meanSdScoresMethod, Whether the mean and standard deviation in the scale table are based on participants' sum scores or mean scores across items.
 #' \itemize{
