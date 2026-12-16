@@ -3,22 +3,22 @@
   "data": [
     {
       "posterior": 0.057777777777777775,
-      "prior": 0.26595982226711234,
+      "prior": 0.23,
       "statistic": "McDonald's ω"
     },
     {
       "posterior": 0.02,
-      "prior": 0.21641559944438205,
+      "prior": 0.0735,
       "statistic": "Cronbach's α"
     },
     {
       "posterior": 0.04666666666666667,
-      "prior": 0.11880749054118522,
+      "prior": 0.078,
       "statistic": "Guttman's λ2"
     },
     {
       "posterior": 0.03111111111111111,
-      "prior": 0.18514520099322007,
+      "prior": 0.0725,
       "statistic": "Split-half coefficient"
     }
   ],

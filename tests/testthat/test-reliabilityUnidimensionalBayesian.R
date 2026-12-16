@@ -295,11 +295,40 @@ options$omegaFitMeasuresCutoffCfiTli <- .85
 options$omegaPosteriorPredictiveCheck <- TRUE
 
 set.seed(1)
-results <- runAnalysis("reliabilityUnidimensionalBayesian", testthat::test_path("asrm.csv"), options)
+results <- runAnalysis("reliabilityUnidimensionalBayesian", testthat::test_path("asrm.csv"), options, view = FALSE)
 
 test_that("Fit Measures for the Single-Factor Model table results match", {
   table <- results[["results"]][["stateContainer"]][["collection"]][["stateContainer_fitTable"]]
   jaspTools::expect_snapshot_table(table, "fit-measures-for-the-single-factor-model")
+})
+
+test_that("Fit measures honor the selected interval level and explain estimates at mean parameters", {
+  opts <- options
+  opts$omegaFitMeasuresCiLevel <- .80
+  opts$pointEstimate <- "median"
+  opts$omegaPosteriorPredictiveCheck <- FALSE
+  narrower <- runAnalysis("reliabilityUnidimensionalBayesian", testthat::test_path("asrm.csv"), opts, view = FALSE)
+  measures <- c("rmsea", "cfi", "tli")
+
+  checkIntervals <- function(fit, level) {
+    expect_identical(fit[["status"]], "complete")
+    fitStates <- Filter(function(state) all(measures %in% names(state)), fit[["state"]][["other"]])
+    expect_length(fitStates, 1L)
+    expected <- vapply(fitStates[[1L]][measures], function(draws) {
+      coda::HPDinterval(coda::mcmc(as.vector(draws)), prob = level)
+    }, numeric(2))
+    table <- fit[["results"]][["stateContainer"]][["collection"]][["stateContainer_fitTable"]]
+    actual <- vapply(measures, function(measure) vapply(table[["data"]][2:3], `[[`, numeric(1), measure), numeric(2))
+    expect_equal(actual, expected)
+  }
+
+  checkIntervals(results, .90)
+  checkIntervals(narrower, .80)
+
+  medianTable <- narrower[["results"]][["stateContainer"]][["collection"]][["stateContainer_fitTable"]]
+  note <- Filter(function(footnote) grepl("posterior mean model parameters", footnote[["text"]]), medianTable[["footnotes"]])
+  expect_length(note, 1L)
+  expect_setequal(unlist(note[[1L]][["cols"]]), c("lr", "srmr"))
 })
 
 test_that("Posterior Predictive Check Omega plot matches", {
@@ -393,4 +422,107 @@ test_that("Bayesian analysis without complete rows gives empty score statistics 
   expect_true(all(vapply(scaleRows, function(x) identical(x[["estimate"]], ""), logical(1))))
   itemTable <- resultsPm[["results"]][["stateContainer"]][["collection"]][["stateContainer_itemTable"]]
   expect_true(any(grepl("only 0 of 40 are complete", vapply(itemTable[["footnotes"]], `[[`, "", "text"))))
+})
+
+test_that("Bayesian omega fit measures with imputation report only SRMR", {
+  set.seed(4726)
+  factorScore <- rnorm(80)
+  items <- as.data.frame(replicate(4, factorScore + rnorm(80, sd = 0.7)))
+  items[cbind(seq_len(nrow(items)), rep(1:4, length.out = nrow(items)))] <- NA
+  opts <- jaspTools::analysisOptions("reliabilityUnidimensionalBayesian")
+  opts$variables <- names(items)
+  opts$scaleOmega <- TRUE
+  opts$omegaFitMeasures <- TRUE
+  opts$pointEstimate <- "median"
+  opts$samples <- 200
+  opts$chains <- 2
+  opts$setSeed <- TRUE
+
+  fit <- jaspTools::runAnalysis("reliabilityUnidimensionalBayesian", items, opts, view = FALSE)
+  table <- fit[["results"]][["stateContainer"]][["collection"]][["stateContainer_fitTable"]]
+  expect_identical(fit[["status"]], "complete")
+  expect_length(table[["data"]], 1L)
+  row <- table[["data"]][[1]]
+  expect_identical(row[["estimate"]], "At posterior mean parameters")
+  factorStates <- Filter(function(state) all(c("loadings", "residuals", "factor_var") %in% names(state)),
+                         fit[["state"]][["other"]])
+  expect_length(factorStates, 1L)
+  draws <- factorStates[[1L]]
+  loadings <- colMeans(matrix(draws[["loadings"]], ncol = ncol(items)))
+  residuals <- colMeans(matrix(draws[["residuals"]], ncol = ncol(items)))
+  implied <- outer(loadings, loadings) * mean(draws[["factor_var"]]) + diag(residuals)
+  observed <- cov(items, use = "pairwise.complete.obs")
+  standardized <- (observed - implied) / outer(sqrt(diag(observed)), sqrt(diag(observed)))
+  expect_equal(row[["srmr"]], sqrt(mean(standardized[lower.tri(standardized, diag = TRUE)]^2)))
+  expect_false(any(vapply(row[c("lr", "rmsea", "cfi", "tli")], is.numeric, logical(1))))
+  expect_match(table[["footnotes"]][[1]][["text"]], "unavailable with Bayesian imputation")
+})
+
+test_that("The prior probability of positive alpha includes negative draws in its denominator", {
+  items <- read.csv(testthat::test_path("asrm.csv"))
+  opts <- jaspTools::analysisOptions("reliabilityUnidimensionalBayesian")
+  opts$variables <- names(items)
+  opts$scaleOmega <- FALSE
+  opts$scaleAlpha <- TRUE
+  opts$probabilityTable <- TRUE
+  opts$probabilityTableLowerBound <- 0
+  opts$probabilityTableUpperBound <- 1
+  opts$samples <- 200
+  opts$chains <- 2
+  opts$setSeed <- TRUE
+
+  fit <- jaspTools::runAnalysis("reliabilityUnidimensionalBayesian", items, opts, view = FALSE)
+  table <- fit[["results"]][["stateContainer"]][["collection"]][["stateContainer_probabilityTable"]]
+  probability <- table[["data"]][[1]][["prior"]]
+  expect_gt(probability, 0.2)
+  expect_lt(probability, 0.6)
+})
+
+test_that("Bayesian omega identifies when results use a two-item model", {
+  items <- read.csv(testthat::test_path("asrm.csv"))[, 1:3]
+  opts <- jaspTools::analysisOptions("reliabilityUnidimensionalBayesian")
+  opts$scaleOmega <- TRUE
+  opts$samples <- 200
+  opts$chains <- 2
+  opts$setSeed <- TRUE
+  fitTable <- function(variables, dropItem, outputName) {
+    opts$variables <- variables
+    opts$itemDeletedOmega <- dropItem
+    fit <- jaspTools::runAnalysis("reliabilityUnidimensionalBayesian", items, opts, view = FALSE)
+    fit[["results"]][["stateContainer"]][["collection"]][[outputName]]
+  }
+
+  scale <- fitTable(names(items)[1:2], FALSE, "stateContainer_scaleTable")
+  item <- fitTable(names(items), TRUE, "stateContainer_itemTable")
+  expect_true(is.finite(scale[["data"]][[1]][["estimate"]]))
+  expect_true(is.finite(item[["data"]][[1]][["postMean1"]]))
+  for (table in list(scale, item)) {
+    notes <- vapply(table[["footnotes"]], `[[`, "", "text")
+    expect_true(any(grepl("With two items.*prior determines", notes)))
+  }
+})
+
+test_that("Standardized priors apply the same transformations as the posterior coefficients", {
+  set.seed(42)
+  correlations <- replicate(2000, stats::cov2cor(LaplacesDemon::rinvwishart(5, diag(3))), simplify = FALSE)
+  for (coefficient in c("scaleAlpha", "scaleLambda2")) {
+    transform <- if (coefficient == "scaleAlpha") Bayesrel:::applyalpha else Bayesrel:::applylambda2
+    expected <- vapply(correlations, transform, numeric(1))
+    set.seed(42)
+    observed <- jaspReliability:::.samplePrior(3, coefficient, k0 = 1, df0 = 5, a0 = 2, b0 = 1, m0 = 0,
+                                                standardized = TRUE)
+    expect_equal(observed, expected)
+  }
+
+  set.seed(42)
+  expected <- replicate(2000, {
+    residuals <- 1 / stats::rgamma(3, shape = 2, rate = 1)
+    loadings <- stats::rnorm(3, mean = 0, sd = sqrt(residuals))
+    standardized <- loadings / sqrt(diag(tcrossprod(loadings) + diag(residuals)))
+    sum(standardized)^2 / (sum(standardized)^2 + sum(1 - standardized^2))
+  })
+  set.seed(42)
+  observed <- jaspReliability:::.samplePrior(3, "scaleOmega", k0 = 1, df0 = 5, a0 = 2, b0 = 1, m0 = 0,
+                                              standardized = TRUE)
+  expect_equal(observed, expected)
 })
