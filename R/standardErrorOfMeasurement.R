@@ -36,7 +36,7 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
 
   .semSumScoreCiTable(jaspResults, dataset, options, ready)
 
-  .semHistPlot(jaspResults, dataset, options, ready)
+  .semHistPlot(jaspResults, options, ready)
 
   .semPointPlots(jaspResults, dataset, options, ready)
 
@@ -388,15 +388,29 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
 
 #### Output plots ####
 
-.semHistPlot <- function(jaspResults, dataset, options, ready) {
+.semHistPlot <- function(jaspResults, options, ready) {
 
-  if (!is.null(jaspResults[["semMainContainer"]][["histPlot"]]) || !options[["histogramCounts"]]) return()
+  container <- jaspResults[["semMainContainer"]]
+  if (!options[["histogramCounts"]] || !ready || container$getError()) return()
 
-  if (!ready || jaspResults[["semMainContainer"]]$getError()) return()
+  if (!is.null(container[["histPlot"]]) && identical(container[["histogramVersion"]]$object, 1L))
+    return()
 
-  ss <- data.frame(scores = rowSums(dataset))
-  p <- ggplot2::ggplot(ss) +
-    ggplot2::geom_histogram(ggplot2::aes(scores), bins = nrow(unique(ss)), binwidth = .5) +
+  counts <- container[["countsState"]]$object
+  scores <- counts[["scores"]]
+  if (all(scores == trunc(scores))) {
+    ss <- data.frame(scores = counts[["observedScores"]])
+    p <- ggplot2::ggplot(ss) +
+      ggplot2::geom_histogram(ggplot2::aes(scores), bins = nrow(unique(ss)), binwidth = .5)
+  } else {
+    gaps <- diff(scores)
+    widths <- 0.5 * pmin(1, c(Inf, gaps), c(gaps, Inf))
+    scoreCounts <- data.frame(score = scores, count = counts[["counts"]], width = widths)
+    p <- ggplot2::ggplot(scoreCounts, ggplot2::aes(x = score, y = count)) +
+      ggplot2::geom_col(ggplot2::aes(width = width), colour = "grey35", linewidth = 0.25) +
+      ggplot2::geom_point(colour = "grey35", size = 1.4)
+  }
+  p <- p +
     ggplot2::ylab(gettext("Counts")) +
     ggplot2::xlab(gettext("Sum Score"))
   p <- p + jaspGraphs::themeJaspRaw() + jaspGraphs::geom_rangeframe()
@@ -404,7 +418,8 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
   histPlot <- createJaspPlot(plot = p, title = gettext("Histogram of Counts per Sum Score Group"), width = 500,
                              dependencies = "histogramCounts")
   histPlot$info <- gettext("Distribution of participants across sum score groups.")
-  jaspResults[["semMainContainer"]][["histPlot"]] <- histPlot
+  container[["histPlot"]] <- histPlot
+  container[["histogramVersion"]] <- createJaspState(1L, dependencies = "histogramCounts")
 
   return()
 

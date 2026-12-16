@@ -408,3 +408,23 @@ test_that("A short upper tail joins the whole previous score group", {
   expect_equal(vapply(rows, function(row) row[["counts"]], numeric(1)), c(8, 8, 3))
   expect_equal(vapply(rows, function(row) row[["anova"]], numeric(1)), rep(expected, 3))
 })
+
+test_that("A close pair of fractional scores does not narrow the other count bars", {
+  patterns <- rbind(rep(0, 6), c(.333, .333, .333, 0, 0, 0), c(0, 0, 0, 0, 0, 1), rep(1, 6))
+  counts <- c(3, 4, 8, 2)
+  items <- as.data.frame(patterns[rep(seq_len(nrow(patterns)), counts), ])
+  opts <- modifyList(binomialOptions, list(variables = names(items), variables.types = rep("scale", ncol(items)),
+                                          histogramCounts = TRUE, lord = FALSE, keats = FALSE,
+                                          lord2 = FALSE, irt = FALSE, pointPlots = FALSE))
+  result <- jaspTools::runAnalysis("standardErrorOfMeasurement", items, opts, view = FALSE)
+  expect_identical(result[["status"]], "complete")
+  plot <- result[["results"]][["semMainContainer"]][["collection"]][["semMainContainer_histPlot"]]
+  layers <- ggplot2::ggplot_build(result[["state"]][["figures"]][[plot[["data"]]]][["obj"]])[["data"]]
+  bars <- layers[[1L]]
+  marks <- layers[[2L]]
+  expect_equal(bars[["x"]], c(0, .999, 1, 6))
+  expect_equal(bars[["y"]], counts)
+  expect_equal(as.numeric(bars[["xmax"]] - bars[["xmin"]]), c(.4995, .0005, .0005, .5))
+  expect_equal(marks[["x"]], bars[["x"]])
+  expect_equal(marks[["y"]], bars[["y"]])
+})
