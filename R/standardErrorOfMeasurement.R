@@ -403,10 +403,12 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
     p <- ggplot2::ggplot(ss) +
       ggplot2::geom_histogram(ggplot2::aes(scores), bins = nrow(unique(ss)), binwidth = .5)
   } else {
-    scoreCounts <- data.frame(score = scores, count = counts[["counts"]])
-    barWidth <- 0.5 * min(c(1, diff(scores)))
+    gaps <- diff(scores)
+    widths <- 0.5 * pmin(1, c(Inf, gaps), c(gaps, Inf))
+    scoreCounts <- data.frame(score = scores, count = counts[["counts"]], width = widths)
     p <- ggplot2::ggplot(scoreCounts, ggplot2::aes(x = score, y = count)) +
-      ggplot2::geom_col(width = barWidth)
+      ggplot2::geom_col(ggplot2::aes(width = width), colour = "grey35", linewidth = 0.25) +
+      ggplot2::geom_point(colour = "grey35", size = 1.4)
   }
   p <- p +
     ggplot2::ylab(gettext("Counts")) +
