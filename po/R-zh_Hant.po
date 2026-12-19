@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspReliability 0.15.0\n"
 "POT-Creation-Date: 2026-12-19 03:28\n"
-"PO-Revision-Date: 2026-12-03 02:10+0000\n"
+"PO-Revision-Date: 2026-12-20 09:10+0000\n"
 "Last-Translator: 陳正昌 <chencc99@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/jasp/jaspreliability-r/zh_Hant/>\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Bland-Altman Plots"
 msgstr "Bland-Altman圖"
@@ -74,10 +74,10 @@ msgid "Upper %s%% CI"
 msgstr "%s%% 信賴區間上界"
 
 msgid "The analysis used %1$i complete pairs of measurements."
-msgstr ""
+msgstr "此分析使用了 %1$i 對完整測量配對。"
 
 msgid "At least two complete pairs of measurements are required. Found %1$i."
-msgstr ""
+msgstr "至少需要兩對完整測量配對。目前找到 %1$i 對。"
 
 msgid "Intraclass Correlation"
 msgstr "組內相關係數"
@@ -95,35 +95,36 @@ msgstr "類型"
 msgid "Point Estimate"
 msgstr "點估計"
 
-#, fuzzy
 msgid "Lower %1$s%% CI"
-msgstr "%s%% 信賴區間下界"
+msgstr "%1$s%% 信賴區間下限"
 
-#, fuzzy
 msgid "Upper %1$s%% CI"
-msgstr "%s%% 信賴區間上界"
+msgstr "%1$s%% 信賴區間上限"
 
 msgid "Please select at least 2 columns"
 msgstr "請至少選擇 2 欄"
 
-#, fuzzy
 msgid "Intraclass correlation requires at least two subjects with ratings."
-msgstr "Kendall's W 至少需要 2 個完整受試者／題目（沒有缺失評分的資料列）。"
+msgstr "組內相關至少需要兩位有評分的受試者。"
 
 msgid ""
 "Intraclass correlation requires repeated ratings for at least one subject. "
 "Each subject has only one rating in the selected columns."
 msgstr ""
+"組內相關至少需要有一位受試者具備重複評分。在所選欄位中，每位受試者只有一筆評"
+"分。"
 
 msgid ""
 "The ICC model could not be estimated. Check that multiple raters have rated "
 "some of the same subjects and that the ratings vary."
 msgstr ""
+"無法估計 ICC 模型。請檢查是否有多位評分者對某些相同受試者進行評分，且評分具有"
+"變異。"
 
 msgid ""
 "The ICC is undefined for the selected ratings. Check that there is variation "
 "among subjects."
-msgstr ""
+msgstr "所選評分的 ICC 無法界定。請檢查受試者之間是否存在變異。"
 
 msgid ""
 "%1$s subjects and %2$s raters/measurements. ICC type as referenced by Shrout "
@@ -131,11 +132,11 @@ msgid ""
 msgstr "%1$s 被評者與 %2$s 評分者/測量。ICC類型請參見 Shrout & Fleiss (1979)。"
 
 msgid "The averaged ICC uses an effective number of %1$s ratings per subject."
-msgstr ""
+msgstr "平均 ICC 使用每位受試者 %1$s 個有效評分次數。"
 
 msgid ""
 "The F-based confidence interval is approximate when ratings are incomplete."
-msgstr ""
+msgstr "當評分不完整時，以 F 為基礎的信賴區間為近似值。"
 
 msgid "Agreement Coefficient"
 msgstr "一致性係數"
@@ -338,13 +339,12 @@ msgid "Krippendorff's alpha is not estimable for these data."
 msgstr "Krippendorff's alpha 無法針對這些資料進行估計。"
 
 msgid "Subjects/items with fewer than two ratings were excluded."
-msgstr ""
+msgstr "評分少於兩次的受試者 / 題項已被排除。"
 
-#, fuzzy
 msgid ""
 "Bootstrap confidence intervals require at least two subjects/items with two "
 "or more ratings each."
-msgstr "Kendall's W 至少需要 2 個完整受試者／題目（沒有缺失評分的資料列）。"
+msgstr "拔靴法信賴區間至少需要兩個受試者 / 題項，且各自有兩次以上的評分。"
 
 msgid ""
 "%1$i of %2$i bootstrap samples could not be computed and were excluded from "
@@ -426,7 +426,7 @@ msgid "%s requires at least 2 raters/measurements."
 msgstr "%s 至少需要 2 位評分者 / 測量。"
 
 msgid "the pair's ordinal category orders are contradictory or ambiguous"
-msgstr ""
+msgstr "該配對的次序類別順序互相矛盾或不明確"
 
 msgid ""
 "Fleiss' kappa: chance-corrected agreement with the category proportions "
@@ -492,18 +492,19 @@ msgstr "McDonald's ωₜ"
 msgid "McDonald's ωₕ"
 msgstr "McDonald's ωₕ"
 
-#, fuzzy
 msgid ""
 "The bi-factor model requires at least three items per group factor. Add "
 "items to the group or select the second-order or correlated-factors model."
 msgstr ""
-"此雙因子模型不支援同時載荷於多個因子的題項。請將每個題項指派到單一因子，或選"
-"取二階或相關因子模型。"
+"雙因子模型要求每個組因素至少有三個題項。請為該組新增題項，或選取二階模型或相"
+"關因素模型。"
 
 msgid ""
 "The bi-factor model with two group factors requires at least four items in "
 "one of the groups. Add an item or select another model."
 msgstr ""
+"具有兩個組因素的雙因子模型，要求其中一組至少要有四個題項。請新增題項或選取其"
+"他模型。"
 
 msgid ""
 "McDonald's ωₕ is shown only for the second-order and bi-factor models, not "
@@ -541,9 +542,8 @@ msgstr "後驗中位數"
 msgid "R-hat"
 msgstr "R-hat"
 
-#, fuzzy
 msgid "Please assign at least two factors with at least three items each."
-msgstr "請分配至少兩個因子，每個因子至少包含兩個題項。"
+msgstr "請指派至少兩個因素，且每個因素至少有三個題項。"
 
 msgid "Please assign at least two factors with at least two items each."
 msgstr "請分配至少兩個因子，每個因子至少包含兩個題項。"
@@ -572,14 +572,14 @@ msgstr "McDonald's ωₕ (若刪除題項)"
 msgid "Item-rest correlation"
 msgstr "此題項與其它所有題項之相關"
 
-#, fuzzy
 msgid ""
 "Empty cells indicate that the model could not be estimated without this "
 "item. A bi-factor group would be left with fewer than three items, both "
 "groups of a two-group model would be left with only three items, or the "
 "refit failed."
 msgstr ""
-"空白格子表示若缺少此題項，模型便無法估計，例如某個因素會剩下少於兩個題項。"
+"空白儲存格表示在沒有此題項的情況下無法估計模型。原因可能是：某個雙因子組別將"
+"剩下少於三個題項、兩組模型中兩組都將只剩下三個題項，或重新配適失敗。"
 
 msgid ""
 "Empty cells indicate that the model could not be estimated without this "
@@ -611,20 +611,17 @@ msgstr "因素模型的適配指標"
 
 msgid ""
 "B-SRMR requires at least two paired observations for each pair of items."
-msgstr ""
+msgstr "B-SRMR 要求每對題項至少有兩筆配對觀測值。"
 
-#, fuzzy
 msgid "%1$s%% CI"
-msgstr "%s%% 可信區間（CI）"
+msgstr "%1$s%% 信賴區間 (CI)"
 
 msgid "Point estimate"
 msgstr "點估計"
 
-#, fuzzy
 msgid "%1$s lower bound"
 msgstr "%s 下界"
 
-#, fuzzy
 msgid "%1$s upper bound"
 msgstr "%s 上界"
 
@@ -635,8 +632,9 @@ msgid ""
 "B-LR and B-RMSEA are unavailable with Bayesian imputation. B-SRMR compares "
 "the fitted model to the pairwise covariance matrix."
 msgstr ""
+"使用貝氏插補時，B-LR 與 B-RMSEA 無法取得。B-SRMR 將配適模型與成對共變異數矩陣"
+"進行比較。"
 
-#, fuzzy
 msgid ""
 "'Relative to cutoff' denotes the posterior probability that the B-RMSEA is "
 "smaller than the cutoff of %1$.2f."
@@ -654,7 +652,7 @@ msgstr "後驗預測檢核"
 msgid ""
 "The posterior predictive check requires at least two paired observations for "
 "each pair of items."
-msgstr ""
+msgstr "後驗預測檢核要求每對題項至少有兩筆配對觀測值。"
 
 msgid "Eigenvalue"
 msgstr "特徵值"
@@ -701,13 +699,13 @@ msgstr "%2$i 個自助法樣本中有%1$i 個未收斂，已從區間中排除�
 msgid "Frequentist Individual Item Reliability Statistics"
 msgstr "頻率派個別題項信度統計量"
 
-#, fuzzy
 msgid ""
 "Empty cells indicate that the model could not be estimated without this "
 "item, for instance because a bi-factor group would be left with fewer than "
 "three items."
 msgstr ""
-"空白格子表示若缺少此題項，模型便無法估計，例如某個因素會剩下少於兩個題項。"
+"空白儲存格表示在沒有此題項的情況下無法估計模型，例如某個雙因子組別將剩下少於"
+"三個題項。"
 
 msgid ""
 "No confidence intervals are reported for the if-item-dropped coefficients."
@@ -822,9 +820,8 @@ msgid ""
 "'Exclude cases listwise' in 'Advanced Options'"
 msgstr "無法抽樣事後模型之omega值。建議在「進階設定」中選擇「完全排除法」"
 
-#, fuzzy
 msgid "Sampling the posterior null model failed."
-msgstr "抽樣 omega 係數的後驗分布"
+msgstr "後驗虛無模型的抽樣失敗。"
 
 msgid ""
 "Bayesian posterior estimates and credible intervals for all selected scale "
@@ -856,6 +853,8 @@ msgid ""
 "imply different values of McDonald's omega. The prior determines the "
 "relative support for these values."
 msgstr ""
+"只有兩個題項時，不同的因素負荷量可能配適相同的共變異數，並隱含 McDonald's "
+"omega 的不同數值。先驗分配決定這些數值之間的相對支持程度。"
 
 msgid ""
 "Posterior and prior probability that each reliability coefficient falls "
@@ -869,7 +868,7 @@ msgid "Fit Measures for the Single-Factor Model"
 msgstr "單因子模型的配適指標"
 
 msgid "B-LR and B-SRMR are evaluated at the posterior mean model parameters."
-msgstr ""
+msgstr "B-LR 與 B-SRMR 以後驗平均模型參數進行評估。"
 
 msgid ""
 "Bayesian fit indices for the single-factor model underlying McDonald's omega."
@@ -881,14 +880,15 @@ msgstr "%s 下界"
 msgid "%s upper bound"
 msgstr "%s 上界"
 
-#, fuzzy
 msgid "At posterior mean parameters"
-msgstr "後驗平均數"
+msgstr "以後驗平均參數計算"
 
 msgid ""
 "B-LR, B-RMSEA, B-CFI, and B-TLI are unavailable with Bayesian imputation. B-"
 "SRMR compares the fitted model to the pairwise covariance matrix."
 msgstr ""
+"使用貝氏插補時，B-LR、B-RMSEA、B-CFI 與 B-TLI 無法取得。B-SRMR 將配適模型與成"
+"對共變異數矩陣進行比較。"
 
 msgid ""
 "'Relative to cutoff'-row denotes the probability that the B-RMSEA is smaller "
@@ -966,6 +966,8 @@ msgid ""
 "data is not positive definite. Choose the non-parametric bootstrap, or "
 "'Delete listwise' under 'Missing Values'."
 msgstr ""
+"參數拔靴法從以題項共變異數矩陣為參數的常態分配抽樣，但這些資料的成對共變異數"
+"矩陣並非正定。請選擇非參數拔靴法，或在「遺漏值」下選擇「整列刪除」。"
 
 msgid ""
 "Omega calculation with CFA failed.\n"
@@ -1019,20 +1021,19 @@ msgid "Omega item dropped statistics with CFA failed."
 msgstr "因CFA失敗而未顯示Omega 題項。"
 
 msgid "Omega with PFA could not be estimated after dropping some items."
-msgstr ""
+msgstr "刪除部分題項後，無法估計採用主因素分析（PFA）的 omega。"
 
-#, fuzzy
 msgid ""
 "Analytic confidence intervals are unavailable for omega with PFA when an "
 "item is dropped. Select 'Bootstrapped interval' in Advanced Options."
 msgstr ""
-"PFA 所得到的 ω 係數無法提供解析式信賴區間。請在「進階選項」中改為使用「拔靴"
-"法」。"
+"當有題項被刪除時，採用主因素分析（PFA）的 omega 無法取得解析信賴區間。請在進"
+"階選項中選取「拔靴法區間」。"
 
 msgid ""
 "Bootstrap confidence intervals for omega with PFA could not be calculated "
 "after dropping some items."
-msgstr ""
+msgstr "刪除部分題項後，無法計算採用主因素分析（PFA）的 omega 拔靴法信賴區間。"
 
 msgid ""
 "The analytic confidence interval not available for coefficient alpha/lambda2 "
@@ -1052,11 +1053,11 @@ msgid "Std. Error"
 msgstr "標準誤"
 
 msgid "Reverse scoring used the fixed range %1$s to %2$s."
-msgstr ""
+msgstr "反向計分使用固定範圍 %1$s 至 %2$s。"
 
 msgid ""
 "Reverse scoring used each reverse-scored item's observed minimum and maximum."
-msgstr ""
+msgstr "反向計分使用每個反向計分題項的觀察最小值與最大值。"
 
 msgid ""
 "Item-level reliability: for each item, the scale reliability coefficient if "
@@ -1080,11 +1081,13 @@ msgid ""
 "Scale scores and rest scores need at least %1$i observations without missing "
 "values, but only %2$i of %3$i are complete."
 msgstr ""
+"量表分數與其餘分數至少需要 %1$i 筆無遺漏值的觀測值，但目前 %3$i 觀測值中僅有 "
+"%2$i 筆完整。"
 
 msgid ""
 "Scale scores and rest scores are only computed for the %1$i of %2$i "
 "observations without missing values."
-msgstr ""
+msgstr "量表分數與其餘分數僅針對 %2$i 筆觀測值中的 %1$i 筆無遺漏值者計算。"
 
 msgid ""
 "Too few MCMC samples will remain after the removal of the burnin samples and "
@@ -1097,11 +1100,10 @@ msgstr ""
 msgid "%1$sVariables %2$s and %3$s correlated perfectly."
 msgstr "%1$s變項 %2$s 與變項 %3$s 為完全相關"
 
-#, fuzzy
 msgid ""
 "The following items have values outside the fixed reverse-scoring range: "
 "%1$s."
-msgstr "以下題項反向計分：%s "
+msgstr "下列題項的數值超出固定反向計分範圍：%1$s。"
 
 msgid "Please enter at least 2 variables to do an analysis."
 msgstr "請輸入至少 2 個變項。"
@@ -1109,10 +1111,10 @@ msgstr "請輸入至少 2 個變項。"
 msgid ""
 "Split-half requires at least %1$i complete observations for the items in the "
 "split."
-msgstr ""
+msgstr "折半信度至少需要 %1$i 筆該分割題項的完整觀測值。"
 
 msgid "Split-half could not be estimated from the two half scores."
-msgstr ""
+msgstr "無法由兩個半量表分數估計折半信度。"
 
 msgid ""
 "The following variables have labels that are not numbers: %1$s. The items "
@@ -1205,16 +1207,15 @@ msgid ""
 "No confidence interval is reported where the conditional SEM equals zero."
 msgstr "當條件 SEM 等於零時，不報告信賴區間。"
 
-#, fuzzy
 msgid ""
 "Estimating the %1$s method failed. If possible, you might try changing the "
 "method's parameters."
-msgstr "估計 %s 方法失敗。如果可能，您可以嘗試更改方法的參數。"
+msgstr "估計 %1$s 方法失敗。若可能，您可嘗試變更該方法的參數。"
 
 msgid ""
 "The %1$s method could not form a score group of at least %2$i observations. "
 "The number of complete responses is %3$i."
-msgstr ""
+msgstr "%1$s 方法無法形成至少 %2$i 筆觀測值的分數組別。完整作答數為 %3$i。"
 
 msgid "Histogram of Counts per Sum Score Group"
 msgstr "各總分組的計數直方圖"
