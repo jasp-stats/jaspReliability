@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: R 3.6.1\n"
 "Report-Msgid-Bugs-To: github.com/jasp-stats/jasp-issues/issues\n"
-"POT-Creation-Date: 2026-12-12 03:34\n"
+"POT-Creation-Date: 2026-12-19 03:28\n"
 "PO-Revision-Date: 2025-05-03 03:36+0000\n"
 "Last-Translator: Koen Derks <koen-derks@hotmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/jasp/"
@@ -35,9 +35,6 @@ msgstr ""
 
 msgid "Please provide another variable"
 msgstr "Geef een andere variabele"
-
-msgid "Plotting not possible: %s"
-msgstr "Plotten niet mogelijk: %s"
 
 msgid "Bland-Altman Tables"
 msgstr "Bland-Altman tabellen"
@@ -79,8 +76,11 @@ msgstr "Onder %s%% BI"
 msgid "Upper %s%% CI"
 msgstr "Boven %s%% BI"
 
-msgid "Calculations not possible: %s"
-msgstr "Berekeningen niet mogelijk: %s"
+msgid "The analysis used %1$i complete pairs of measurements."
+msgstr ""
+
+msgid "At least two complete pairs of measurements are required. Found %1$i."
+msgstr ""
 
 msgid "Intraclass Correlation"
 msgstr "Intraclass Correlatie"
@@ -99,6 +99,38 @@ msgstr "Type"
 msgid "Point Estimate"
 msgstr "Puntschatting"
 
+#, fuzzy
+msgid "Lower %1$s%% CI"
+msgstr "Onder %s%% BI"
+
+#, fuzzy
+msgid "Upper %1$s%% CI"
+msgstr "Boven %s%% BI"
+
+msgid "Please select at least 2 columns"
+msgstr "Selecteer minstens twee kolommen"
+
+#, fuzzy
+msgid "Intraclass correlation requires at least two subjects with ratings."
+msgstr ""
+"Kendall's W vereist ten minste 2 volledige subjecten/items (rijen zonder "
+"ontbrekende beoordelingen)."
+
+msgid ""
+"Intraclass correlation requires repeated ratings for at least one subject. "
+"Each subject has only one rating in the selected columns."
+msgstr ""
+
+msgid ""
+"The ICC model could not be estimated. Check that multiple raters have rated "
+"some of the same subjects and that the ratings vary."
+msgstr ""
+
+msgid ""
+"The ICC is undefined for the selected ratings. Check that there is variation "
+"among subjects."
+msgstr ""
+
 msgid ""
 "%1$s subjects and %2$s raters/measurements. ICC type as referenced by Shrout "
 "& Fleiss (1979)."
@@ -106,8 +138,12 @@ msgstr ""
 "%1$s subjecten en %2$s beoordelaars/metingen. ICC-type zoals vermeld door "
 "Shrout & Fleiss (1979)."
 
-msgid "Please select at least 2 columns"
-msgstr "Selecteer minstens twee kolommen"
+msgid "The averaged ICC uses an effective number of %1$s ratings per subject."
+msgstr ""
+
+msgid ""
+"The F-based confidence interval is approximate when ratings are incomplete."
+msgstr ""
 
 #, fuzzy
 msgid "Agreement Coefficient"
@@ -166,6 +202,16 @@ msgid "Krippendorff's alpha requires at least 2 raters/measurements."
 msgstr "%1$i subjecten/items and %2$i beoordelaars/metingen."
 
 msgid ""
+"Krippendorff's alpha cannot be computed: no subject/item was rated by at "
+"least 2 raters (no pairable observations)."
+msgstr ""
+"Krippendorffs alpha kan niet worden berekend: geen subject/item werd door "
+"ten minste 2 beoordelaars beoordeeld (geen te combineren observaties)."
+
+msgid "Krippendorff's alpha with the ordinal method"
+msgstr "Krippendorffs alpha met de ordinale methode"
+
+msgid ""
 "Krippendorff's alpha with an interval or ratio method requires numeric "
 "ratings. Use the nominal or ordinal method, or recode the data."
 msgstr ""
@@ -179,21 +225,11 @@ msgstr ""
 "Krippendorffs alpha met de ratio-methode vereist niet-negatieve "
 "beoordelingen."
 
-msgid "Krippendorff's alpha with the ordinal method"
-msgstr "Krippendorffs alpha met de ordinale methode"
-
 msgid ""
 "Krippendorff's alpha cannot be computed: the data contain infinite values."
 msgstr ""
 "Krippendorffs alpha kan niet worden berekend: de gegevens bevatten oneindige "
 "waarden."
-
-msgid ""
-"Krippendorff's alpha cannot be computed: no subject/item was rated by at "
-"least 2 raters (no pairable observations)."
-msgstr ""
-"Krippendorffs alpha kan niet worden berekend: geen subject/item werd door "
-"ten minste 2 beoordelaars beoordeeld (geen te combineren observaties)."
 
 msgid ""
 "Krippendorff's alpha is not estimable: the pairable ratings do not vary."
@@ -338,6 +374,17 @@ msgstr "Methode"
 msgid "Krippendorff's alpha is not estimable for these data."
 msgstr "Krippendorffs alpha is niet schatbaar voor deze gegevens."
 
+msgid "Subjects/items with fewer than two ratings were excluded."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Bootstrap confidence intervals require at least two subjects/items with two "
+"or more ratings each."
+msgstr ""
+"Kendall's W vereist ten minste 2 volledige subjecten/items (rijen zonder "
+"ontbrekende beoordelingen)."
+
 msgid ""
 "%1$i of %2$i bootstrap samples could not be computed and were excluded from "
 "the CI."
@@ -434,6 +481,9 @@ msgstr "Posterior Gemiddelde"
 msgid "%s requires at least 2 raters/measurements."
 msgstr "%1$i subjecten/items and %2$i beoordelaars/metingen."
 
+msgid "the pair's ordinal category orders are contradictory or ambiguous"
+msgstr ""
+
 msgid ""
 "Fleiss' kappa: chance-corrected agreement with the category proportions "
 "pooled over both raters of a pair, for raters that are interchangeable "
@@ -499,6 +549,20 @@ msgstr "McDonald's ωₜ"
 msgid "McDonald's ωₕ"
 msgstr "McDonald's ωₕ"
 
+#, fuzzy
+msgid ""
+"The bi-factor model requires at least three items per group factor. Add "
+"items to the group or select the second-order or correlated-factors model."
+msgstr ""
+"Het bi-factor-model ondersteunt geen items die op meer dan één factor laden. "
+"Wijs elk item aan één factor toe, of selecteer het model van de tweede orde "
+"of met gecorreleerde factoren."
+
+msgid ""
+"The bi-factor model with two group factors requires at least four items in "
+"one of the groups. Add an item or select another model."
+msgstr ""
+
 msgid ""
 "McDonald's ωₕ is shown only for the second-order and bi-factor models, not "
 "the correlated-factors model."
@@ -537,6 +601,10 @@ msgstr "Posterior Gemiddelde"
 msgid "R-hat"
 msgstr "R-hat"
 
+#, fuzzy
+msgid "Please assign at least two factors with at least three items each."
+msgstr "Wijs ten minste twee factoren toe met elk ten minste twee items."
+
 msgid "Please assign at least two factors with at least two items each."
 msgstr "Wijs ten minste twee factoren toe met elk ten minste twee items."
 
@@ -566,9 +634,20 @@ msgstr "%s (als item wordt weggelaten)"
 msgid "Item-rest correlation"
 msgstr "Item-rest correlatie"
 
+#, fuzzy
 msgid ""
-"Empty cells indicate that dropping the item would leave a factor with fewer "
-"than two items."
+"Empty cells indicate that the model could not be estimated without this "
+"item. A bi-factor group would be left with fewer than three items, both "
+"groups of a two-group model would be left with only three items, or the "
+"refit failed."
+msgstr ""
+"Lege cellen geven aan dat het weglaten van het item een factor met minder "
+"dan twee items zou achterlaten."
+
+#, fuzzy
+msgid ""
+"Empty cells indicate that the model could not be estimated without this "
+"item, for instance because a factor would be left with fewer than two items."
 msgstr ""
 "Lege cellen geven aan dat het weglaten van het item een factor met minder "
 "dan twee items zou achterlaten."
@@ -601,21 +680,37 @@ msgstr "Waarschijnlijkheid"
 msgid "Fit Measures of the Factor Model"
 msgstr "Pasmaten van Enkele Factor Model"
 
+msgid ""
+"B-SRMR requires at least two paired observations for each pair of items."
+msgstr ""
+
+#, fuzzy
+msgid "%1$s%% CI"
+msgstr "%s%% CI"
+
 msgid "Point estimate"
 msgstr "Puntschatting"
 
-msgid "%s lower bound"
+#, fuzzy
+msgid "%1$s lower bound"
 msgstr "%s ondergrens"
 
-msgid "%s upper bound"
+#, fuzzy
+msgid "%1$s upper bound"
 msgstr "%s bovengrens"
 
 msgid "Relative to cutoff"
 msgstr "Relatief aan afsnijding"
 
 msgid ""
+"B-LR and B-RMSEA are unavailable with Bayesian imputation. B-SRMR compares "
+"the fitted model to the pairwise covariance matrix."
+msgstr ""
+
+#, fuzzy
+msgid ""
 "'Relative to cutoff' denotes the posterior probability that the B-RMSEA is "
-"smaller than the cutoff of %.2f."
+"smaller than the cutoff of %1$.2f."
 msgstr ""
 "'Relatief aan afsnijding' duidt de posterior-kans aan dat de B-RMSEA kleiner "
 "is dan de afsnijding van %.2f."
@@ -628,6 +723,11 @@ msgstr "Convergentie Spoordiagram"
 
 msgid "Posterior Predictive Check"
 msgstr "Posterior Voorspellingscontrole"
+
+msgid ""
+"The posterior predictive check requires at least two paired observations for "
+"each pair of items."
+msgstr ""
 
 msgid "Eigenvalue"
 msgstr "Eigenwaarde"
@@ -678,7 +778,8 @@ msgstr "Frequentistische Individuele Item Validiteitsstatistieken"
 #, fuzzy
 msgid ""
 "Empty cells indicate that the model could not be estimated without this "
-"item, for instance because a factor would be left with fewer than two items."
+"item, for instance because a bi-factor group would be left with fewer than "
+"three items."
 msgstr ""
 "Lege cellen geven aan dat het weglaten van het item een factor met minder "
 "dan twee items zou achterlaten."
@@ -807,12 +908,10 @@ msgstr ""
 "Steekproef van posterior factormodel voor omega mislukt. Probeer 'Exclude "
 "cases listwise' in te stellen in 'Advanced Options'"
 
-msgid ""
-"Sampling the posterior null model failed. Try changing to 'Exclude cases "
-"listwise' in 'Advanced Options'"
+#, fuzzy
+msgid "Sampling the posterior null model failed."
 msgstr ""
-"Steekproef van posterior factormodel voor omega mislukt. Probeer 'Sluit "
-"gevallen lijstgewijs uit' in te stellen in 'Geavanceerde Opties'"
+"Steekproeven trekken uit de posterior-verdeling van de omegacoëfficiënten"
 
 msgid ""
 "Bayesian posterior estimates and credible intervals for all selected scale "
@@ -845,6 +944,12 @@ msgstr ""
 "statistieken."
 
 msgid ""
+"With two items, different factor loadings can fit the same covariance and "
+"imply different values of McDonald's omega. The prior determines the "
+"relative support for these values."
+msgstr ""
+
+msgid ""
 "Posterior and prior probability that each reliability coefficient falls "
 "within the specified interval."
 msgstr ""
@@ -857,11 +962,29 @@ msgstr "Prior"
 msgid "Fit Measures for the Single-Factor Model"
 msgstr "Pasmaten van Enkele Factor Model"
 
+msgid "B-LR and B-SRMR are evaluated at the posterior mean model parameters."
+msgstr ""
+
 msgid ""
 "Bayesian fit indices for the single-factor model underlying McDonald's omega."
 msgstr ""
 "Bayesiaanse pasmaten voor het één-factor-model ten grondslag aan McDonald's "
 "omega."
+
+msgid "%s lower bound"
+msgstr "%s ondergrens"
+
+msgid "%s upper bound"
+msgstr "%s bovengrens"
+
+#, fuzzy
+msgid "At posterior mean parameters"
+msgstr "Posterior Gemiddelde"
+
+msgid ""
+"B-LR, B-RMSEA, B-CFI, and B-TLI are unavailable with Bayesian imputation. B-"
+"SRMR compares the fitted model to the pairwise covariance matrix."
+msgstr ""
 
 msgid ""
 "'Relative to cutoff'-row denotes the probability that the B-RMSEA is smaller "
@@ -1185,13 +1308,6 @@ msgid "%1$s The unconditional SEM value equals %2$1.3f."
 msgstr "%1$s De score-niet-gerelateerde SEM-waarde is gelijk aan %2$1.3f."
 
 msgid ""
-"%1$s Estimating the %2$s method failed. If possible, you might try changing "
-"the method's parameters."
-msgstr ""
-"%1$s Het schatten van de methode %2$s is mislukt. Indien mogelijk kunt u "
-"proberen de parameters van de methode te wijzigen."
-
-msgid ""
 "%1$s A conditional SEM of zero means that no variation was observed within "
 "that score group, which typically happens at the lowest and highest possible "
 "sum score; it does not indicate perfect measurement precision."
@@ -1208,14 +1324,20 @@ msgstr ""
 "berekend uit de voorwaardelijke SEM."
 
 msgid ""
-"Estimating the %s method failed. If possible, you might try changing the "
+"No confidence interval is reported where the conditional SEM equals zero."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Estimating the %1$s method failed. If possible, you might try changing the "
 "method's parameters."
 msgstr ""
 "Het schatten van de %s methode is mislukt. Indien mogelijk kunt u proberen "
 "de parameters van de methode te wijzigen."
 
 msgid ""
-"No confidence interval is reported where the conditional SEM equals zero."
+"The %1$s method could not form a score group of at least %2$i observations. "
+"The number of complete responses is %3$i."
 msgstr ""
 
 msgid "Histogram of Counts per Sum Score Group"
@@ -1269,6 +1391,33 @@ msgid "The following item was reverse scaled: %s. "
 msgid_plural "The following items were reverse scaled: %s. "
 msgstr[0] "De volgende item is omgekeerd geschaald: %s. "
 msgstr[1] "De volgende items zijn omgekeerd geschaald: %s. "
+
+#~ msgid "Plotting not possible: %s"
+#~ msgstr "Plotten niet mogelijk: %s"
+
+#~ msgid "Calculations not possible: %s"
+#~ msgstr "Berekeningen niet mogelijk: %s"
+
+#~ msgid ""
+#~ "Empty cells indicate that dropping the item would leave a factor with "
+#~ "fewer than two items."
+#~ msgstr ""
+#~ "Lege cellen geven aan dat het weglaten van het item een factor met minder "
+#~ "dan twee items zou achterlaten."
+
+#~ msgid ""
+#~ "Sampling the posterior null model failed. Try changing to 'Exclude cases "
+#~ "listwise' in 'Advanced Options'"
+#~ msgstr ""
+#~ "Steekproef van posterior factormodel voor omega mislukt. Probeer 'Sluit "
+#~ "gevallen lijstgewijs uit' in te stellen in 'Geavanceerde Opties'"
+
+#~ msgid ""
+#~ "%1$s Estimating the %2$s method failed. If possible, you might try "
+#~ "changing the method's parameters."
+#~ msgstr ""
+#~ "%1$s Het schatten van de methode %2$s is mislukt. Indien mogelijk kunt u "
+#~ "proberen de parameters van de methode te wijzigen."
 
 #~ msgid "Omega item dropped statistics with PFA failed."
 #~ msgstr "Omega verwijderde item statistieken met PFA mislukt."

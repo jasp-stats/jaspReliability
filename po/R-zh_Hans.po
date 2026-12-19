@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspReliability 0.17.0\n"
-"POT-Creation-Date: 2026-12-12 03:34\n"
+"POT-Creation-Date: 2026-12-19 03:28\n"
 "PO-Revision-Date: 2026-11-01 08:51+0000\n"
 "Last-Translator: Shun Wang <shuonwang@gmail.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -31,9 +31,6 @@ msgstr ""
 
 msgid "Please provide another variable"
 msgstr "请提供另一个变量"
-
-msgid "Plotting not possible: %s"
-msgstr "无法绘图：%s"
 
 msgid "Bland-Altman Tables"
 msgstr "Bland-Altman 表"
@@ -72,8 +69,11 @@ msgstr "%s%% CI 下界"
 msgid "Upper %s%% CI"
 msgstr "%s%% CI 上界"
 
-msgid "Calculations not possible: %s"
-msgstr "无法计算: %s"
+msgid "The analysis used %1$i complete pairs of measurements."
+msgstr ""
+
+msgid "At least two complete pairs of measurements are required. Found %1$i."
+msgstr ""
 
 msgid "Intraclass Correlation"
 msgstr "组内相关性"
@@ -91,14 +91,48 @@ msgstr "类型"
 msgid "Point Estimate"
 msgstr "点估计"
 
+#, fuzzy
+msgid "Lower %1$s%% CI"
+msgstr "%s%% CI 下界"
+
+#, fuzzy
+msgid "Upper %1$s%% CI"
+msgstr "%s%% CI 上界"
+
+msgid "Please select at least 2 columns"
+msgstr "请选择至少2个变量"
+
+#, fuzzy
+msgid "Intraclass correlation requires at least two subjects with ratings."
+msgstr "Kendall's W 至少需要 2 个完整的被试/项目（无缺失评分的行）。"
+
+msgid ""
+"Intraclass correlation requires repeated ratings for at least one subject. "
+"Each subject has only one rating in the selected columns."
+msgstr ""
+
+msgid ""
+"The ICC model could not be estimated. Check that multiple raters have rated "
+"some of the same subjects and that the ratings vary."
+msgstr ""
+
+msgid ""
+"The ICC is undefined for the selected ratings. Check that there is variation "
+"among subjects."
+msgstr ""
+
 msgid ""
 "%1$s subjects and %2$s raters/measurements. ICC type as referenced by Shrout "
 "& Fleiss (1979)."
 msgstr ""
 "%1$s 名被试和 %2$s 名评分者/测量值。ICC 类型依据 Shrout & Fleiss (1979)。"
 
-msgid "Please select at least 2 columns"
-msgstr "请选择至少2个变量"
+msgid "The averaged ICC uses an effective number of %1$s ratings per subject."
+msgstr ""
+
+msgid ""
+"The F-based confidence interval is approximate when ratings are incomplete."
+msgstr ""
 
 msgid "Agreement Coefficient"
 msgstr "一致性系数"
@@ -149,6 +183,16 @@ msgid "Krippendorff's alpha requires at least 2 raters/measurements."
 msgstr "Krippendorff's alpha 至少需要 2 名评分者/测量值。"
 
 msgid ""
+"Krippendorff's alpha cannot be computed: no subject/item was rated by at "
+"least 2 raters (no pairable observations)."
+msgstr ""
+"无法计算 Krippendorff's alpha：没有任何被试/项目被至少 2 名评分者评分（没有可"
+"配对的观测）。"
+
+msgid "Krippendorff's alpha with the ordinal method"
+msgstr "使用有序方法的 Krippendorff's alpha"
+
+msgid ""
 "Krippendorff's alpha with an interval or ratio method requires numeric "
 "ratings. Use the nominal or ordinal method, or recode the data."
 msgstr ""
@@ -159,19 +203,9 @@ msgid ""
 "Krippendorff's alpha with the ratio method requires non-negative ratings."
 msgstr "使用比率方法的 Krippendorff's alpha 需要非负评分。"
 
-msgid "Krippendorff's alpha with the ordinal method"
-msgstr "使用有序方法的 Krippendorff's alpha"
-
 msgid ""
 "Krippendorff's alpha cannot be computed: the data contain infinite values."
 msgstr "无法计算 Krippendorff's alpha：数据包含无穷大值。"
-
-msgid ""
-"Krippendorff's alpha cannot be computed: no subject/item was rated by at "
-"least 2 raters (no pairable observations)."
-msgstr ""
-"无法计算 Krippendorff's alpha：没有任何被试/项目被至少 2 名评分者评分（没有可"
-"配对的观测）。"
 
 msgid ""
 "Krippendorff's alpha is not estimable: the pairable ratings do not vary."
@@ -298,6 +332,15 @@ msgstr "方法"
 msgid "Krippendorff's alpha is not estimable for these data."
 msgstr "对于这些数据，Krippendorff's alpha 不可估计。"
 
+msgid "Subjects/items with fewer than two ratings were excluded."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Bootstrap confidence intervals require at least two subjects/items with two "
+"or more ratings each."
+msgstr "Kendall's W 至少需要 2 个完整的被试/项目（无缺失评分的行）。"
+
 msgid ""
 "%1$i of %2$i bootstrap samples could not be computed and were excluded from "
 "the CI."
@@ -377,6 +420,9 @@ msgstr "后验均值"
 msgid "%s requires at least 2 raters/measurements."
 msgstr "Kendall's W 至少需要 2 名评分者/测量值。"
 
+msgid "the pair's ordinal category orders are contradictory or ambiguous"
+msgstr ""
+
 msgid ""
 "Fleiss' kappa: chance-corrected agreement with the category proportions "
 "pooled over both raters of a pair, for raters that are interchangeable "
@@ -440,6 +486,19 @@ msgstr "McDonald's ωₜ"
 msgid "McDonald's ωₕ"
 msgstr "McDonald's ωₕ"
 
+#, fuzzy
+msgid ""
+"The bi-factor model requires at least three items per group factor. Add "
+"items to the group or select the second-order or correlated-factors model."
+msgstr ""
+"双因子模型不支持在同一项上加载多个因子的项目。请将每个项目分配给单一因子，或"
+"选择二阶因子或相关因子模型。"
+
+msgid ""
+"The bi-factor model with two group factors requires at least four items in "
+"one of the groups. Add an item or select another model."
+msgstr ""
+
 msgid ""
 "McDonald's ωₕ is shown only for the second-order and bi-factor models, not "
 "the correlated-factors model."
@@ -473,6 +532,10 @@ msgstr "后验中位数"
 msgid "R-hat"
 msgstr "R-hat"
 
+#, fuzzy
+msgid "Please assign at least two factors with at least three items each."
+msgstr "请至少分配两个因子，每个因子至少包含两个项目。"
+
 msgid "Please assign at least two factors with at least two items each."
 msgstr "请至少分配两个因子，每个因子至少包含两个项目。"
 
@@ -500,9 +563,18 @@ msgstr "McDonald's ωₕ（删除项目时）"
 msgid "Item-rest correlation"
 msgstr "项目-余量表相关"
 
+#, fuzzy
 msgid ""
-"Empty cells indicate that dropping the item would leave a factor with fewer "
-"than two items."
+"Empty cells indicate that the model could not be estimated without this "
+"item. A bi-factor group would be left with fewer than three items, both "
+"groups of a two-group model would be left with only three items, or the "
+"refit failed."
+msgstr "空单元格表示删除该项目将导致某个因子所含项目少于两个。"
+
+#, fuzzy
+msgid ""
+"Empty cells indicate that the model could not be estimated without this "
+"item, for instance because a factor would be left with fewer than two items."
 msgstr "空单元格表示删除该项目将导致某个因子所含项目少于两个。"
 
 msgid "Computing item statistics (refitting the model once per item)"
@@ -527,21 +599,37 @@ msgstr "概率"
 msgid "Fit Measures of the Factor Model"
 msgstr "因子模型的拟合指标"
 
+msgid ""
+"B-SRMR requires at least two paired observations for each pair of items."
+msgstr ""
+
+#, fuzzy
+msgid "%1$s%% CI"
+msgstr "%s%% 置信区间"
+
 msgid "Point estimate"
 msgstr "点估计"
 
-msgid "%s lower bound"
+#, fuzzy
+msgid "%1$s lower bound"
 msgstr "%s 下界"
 
-msgid "%s upper bound"
+#, fuzzy
+msgid "%1$s upper bound"
 msgstr "%s 上界"
 
 msgid "Relative to cutoff"
 msgstr "相对临界值"
 
 msgid ""
+"B-LR and B-RMSEA are unavailable with Bayesian imputation. B-SRMR compares "
+"the fitted model to the pairwise covariance matrix."
+msgstr ""
+
+#, fuzzy
+msgid ""
 "'Relative to cutoff' denotes the posterior probability that the B-RMSEA is "
-"smaller than the cutoff of %.2f."
+"smaller than the cutoff of %1$.2f."
 msgstr "“相对临界值”表示 B-RMSEA 小于临界值 %.2f 的后验概率。"
 
 msgid "Posterior Plots"
@@ -552,6 +640,11 @@ msgstr "收敛迹线图"
 
 msgid "Posterior Predictive Check"
 msgstr "后验预测检验"
+
+msgid ""
+"The posterior predictive check requires at least two paired observations for "
+"each pair of items."
+msgstr ""
 
 msgid "Eigenvalue"
 msgstr "特征值"
@@ -599,7 +692,8 @@ msgstr "频率学单项目信度统计量"
 #, fuzzy
 msgid ""
 "Empty cells indicate that the model could not be estimated without this "
-"item, for instance because a factor would be left with fewer than two items."
+"item, for instance because a bi-factor group would be left with fewer than "
+"three items."
 msgstr "空单元格表示删除该项目将导致某个因子所含项目少于两个。"
 
 #, fuzzy
@@ -718,10 +812,9 @@ msgstr ""
 "对 omega 的后验因子模型进行抽样失败。请尝试在“高级选项”中更改为“按列表删除案"
 "例”"
 
-msgid ""
-"Sampling the posterior null model failed. Try changing to 'Exclude cases "
-"listwise' in 'Advanced Options'"
-msgstr "对后验零模型进行抽样失败。请尝试在“高级选项”中更改为“按列表删除案例”"
+#, fuzzy
+msgid "Sampling the posterior null model failed."
+msgstr "对 omega 系数的后验分布进行抽样"
 
 msgid ""
 "Bayesian posterior estimates and credible intervals for all selected scale "
@@ -748,6 +841,12 @@ msgid ""
 msgstr "%s 请在“删除项目时”统计量中至少输入 3 个变量。"
 
 msgid ""
+"With two items, different factor loadings can fit the same covariance and "
+"imply different values of McDonald's omega. The prior determines the "
+"relative support for these values."
+msgstr ""
+
+msgid ""
 "Posterior and prior probability that each reliability coefficient falls "
 "within the specified interval."
 msgstr "每个信度系数落入指定区间的后验概率和先验概率。"
@@ -758,9 +857,27 @@ msgstr "先验"
 msgid "Fit Measures for the Single-Factor Model"
 msgstr "单因子模型的拟合指标"
 
+msgid "B-LR and B-SRMR are evaluated at the posterior mean model parameters."
+msgstr ""
+
 msgid ""
 "Bayesian fit indices for the single-factor model underlying McDonald's omega."
 msgstr "McDonald's omega 所基于的单因子模型的贝叶斯拟合指数。"
+
+msgid "%s lower bound"
+msgstr "%s 下界"
+
+msgid "%s upper bound"
+msgstr "%s 上界"
+
+#, fuzzy
+msgid "At posterior mean parameters"
+msgstr "后验均值"
+
+msgid ""
+"B-LR, B-RMSEA, B-CFI, and B-TLI are unavailable with Bayesian imputation. B-"
+"SRMR compares the fitted model to the pairwise covariance matrix."
+msgstr ""
 
 msgid ""
 "'Relative to cutoff'-row denotes the probability that the B-RMSEA is smaller "
@@ -1057,11 +1174,6 @@ msgid "%1$s The unconditional SEM value equals %2$1.3f."
 msgstr "%1$s 无条件 SEM 值等于 %2$1.3f。"
 
 msgid ""
-"%1$s Estimating the %2$s method failed. If possible, you might try changing "
-"the method's parameters."
-msgstr "%1$s 估计 %2$s 方法失败。如果可能，您可以尝试更改该方法的参数。"
-
-msgid ""
 "%1$s A conditional SEM of zero means that no variation was observed within "
 "that score group, which typically happens at the lowest and highest possible "
 "sum score; it does not indicate perfect measurement precision."
@@ -1078,13 +1190,19 @@ msgid ""
 msgstr "由条件 SEM 计算的每个总分得分水平下真实分数的置信区间。"
 
 msgid ""
-"Estimating the %s method failed. If possible, you might try changing the "
+"No confidence interval is reported where the conditional SEM equals zero."
+msgstr "当条件 SEM 等于零时，不报告置信区间。"
+
+#, fuzzy
+msgid ""
+"Estimating the %1$s method failed. If possible, you might try changing the "
 "method's parameters."
 msgstr "估计 %s 方法失败。如果可能，您可以尝试更改该方法的参数。"
 
 msgid ""
-"No confidence interval is reported where the conditional SEM equals zero."
-msgstr "当条件 SEM 等于零时，不报告置信区间。"
+"The %1$s method could not form a score group of at least %2$i observations. "
+"The number of complete responses is %3$i."
+msgstr ""
 
 msgid "Histogram of Counts per Sum Score Group"
 msgstr "每个总分得分组的计数的直方图"
@@ -1130,6 +1248,28 @@ msgid "The following item was reverse scaled: %s. "
 msgid_plural "The following items were reverse scaled: %s. "
 msgstr[0] "以下项目已被反向计分：%s。 "
 msgstr[1] "以下项目已被反向计分：%s。 "
+
+#~ msgid "Plotting not possible: %s"
+#~ msgstr "无法绘图：%s"
+
+#~ msgid "Calculations not possible: %s"
+#~ msgstr "无法计算: %s"
+
+#~ msgid ""
+#~ "Empty cells indicate that dropping the item would leave a factor with "
+#~ "fewer than two items."
+#~ msgstr "空单元格表示删除该项目将导致某个因子所含项目少于两个。"
+
+#~ msgid ""
+#~ "Sampling the posterior null model failed. Try changing to 'Exclude cases "
+#~ "listwise' in 'Advanced Options'"
+#~ msgstr ""
+#~ "对后验零模型进行抽样失败。请尝试在“高级选项”中更改为“按列表删除案例”"
+
+#~ msgid ""
+#~ "%1$s Estimating the %2$s method failed. If possible, you might try "
+#~ "changing the method's parameters."
+#~ msgstr "%1$s 估计 %2$s 方法失败。如果可能，您可以尝试更改该方法的参数。"
 
 #~ msgid "Omega item dropped statistics with PFA failed."
 #~ msgstr "使用 PFA 计算删除项目时的 omega 统计量失败。"

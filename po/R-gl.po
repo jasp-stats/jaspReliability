@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-12 03:34\n"
+"POT-Creation-Date: 2026-12-19 03:28\n"
 "PO-Revision-Date: 2026-11-12 10:31+0000\n"
 "Last-Translator: ecadrian <ecadrian@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Galician <https://hosted.weblate.org/projects/jasp/"
@@ -42,9 +42,6 @@ msgstr ""
 
 msgid "Please provide another variable"
 msgstr "Por favor, indica outra variable"
-
-msgid "Plotting not possible: %s"
-msgstr "Non é posible facer a gráfica: %s"
 
 msgid "Bland-Altman Tables"
 msgstr "Táboas de Bland-Altman"
@@ -86,8 +83,11 @@ msgstr "IC inferior a %s%%"
 msgid "Upper %s%% CI"
 msgstr "IC superior a %s%%"
 
-msgid "Calculations not possible: %s"
-msgstr "Os cálculos non son posibles: %s"
+msgid "The analysis used %1$i complete pairs of measurements."
+msgstr ""
+
+msgid "At least two complete pairs of measurements are required. Found %1$i."
+msgstr ""
 
 msgid "Intraclass Correlation"
 msgstr "Correlación Intraclase"
@@ -106,6 +106,38 @@ msgstr "Tipo"
 msgid "Point Estimate"
 msgstr "Estimación Puntual"
 
+#, fuzzy
+msgid "Lower %1$s%% CI"
+msgstr "IC inferior a %s%%"
+
+#, fuzzy
+msgid "Upper %1$s%% CI"
+msgstr "IC superior a %s%%"
+
+msgid "Please select at least 2 columns"
+msgstr "Por favor, escolle 2 columnas cando menos"
+
+#, fuzzy
+msgid "Intraclass correlation requires at least two subjects with ratings."
+msgstr ""
+"O W de Kendall require cando menos 2 suxeitos/elementos (filas sen ausencia "
+"de cualificación)."
+
+msgid ""
+"Intraclass correlation requires repeated ratings for at least one subject. "
+"Each subject has only one rating in the selected columns."
+msgstr ""
+
+msgid ""
+"The ICC model could not be estimated. Check that multiple raters have rated "
+"some of the same subjects and that the ratings vary."
+msgstr ""
+
+msgid ""
+"The ICC is undefined for the selected ratings. Check that there is variation "
+"among subjects."
+msgstr ""
+
 msgid ""
 "%1$s subjects and %2$s raters/measurements. ICC type as referenced by Shrout "
 "& Fleiss (1979)."
@@ -113,8 +145,12 @@ msgstr ""
 "%1$s suxeitos e %2$s avaliadores/medidas. O tipo de CCI é como o referido "
 "por Shrout e Fleiss (1979)."
 
-msgid "Please select at least 2 columns"
-msgstr "Por favor, escolle 2 columnas cando menos"
+msgid "The averaged ICC uses an effective number of %1$s ratings per subject."
+msgstr ""
+
+msgid ""
+"The F-based confidence interval is approximate when ratings are incomplete."
+msgstr ""
 
 msgid "Agreement Coefficient"
 msgstr "Coeficiente de concordancia"
@@ -171,6 +207,16 @@ msgid "Krippendorff's alpha requires at least 2 raters/measurements."
 msgstr "O alfa de Krippendorff require cando menos 2 avaliadores/medidas."
 
 msgid ""
+"Krippendorff's alpha cannot be computed: no subject/item was rated by at "
+"least 2 raters (no pairable observations)."
+msgstr ""
+"O alfa de Krippendorff non se pode calcular: ningún suxeito/elemento foi "
+"valorado por 2 avaliadores cando menos (sen observacións emparellables)."
+
+msgid "Krippendorff's alpha with the ordinal method"
+msgstr "Alfa de Krippendorff co método ordinal"
+
+msgid ""
 "Krippendorff's alpha with an interval or ratio method requires numeric "
 "ratings. Use the nominal or ordinal method, or recode the data."
 msgstr ""
@@ -184,21 +230,11 @@ msgstr ""
 "O alfa de Krippendorff co método de proporcións require avaliacións non "
 "negativas."
 
-msgid "Krippendorff's alpha with the ordinal method"
-msgstr "Alfa de Krippendorff co método ordinal"
-
 msgid ""
 "Krippendorff's alpha cannot be computed: the data contain infinite values."
 msgstr ""
 "O alfa de Krippendorff non se pode calcular: os datos conteñen valores "
 "infinitos."
-
-msgid ""
-"Krippendorff's alpha cannot be computed: no subject/item was rated by at "
-"least 2 raters (no pairable observations)."
-msgstr ""
-"O alfa de Krippendorff non se pode calcular: ningún suxeito/elemento foi "
-"valorado por 2 avaliadores cando menos (sen observacións emparellables)."
 
 msgid ""
 "Krippendorff's alpha is not estimable: the pairable ratings do not vary."
@@ -339,6 +375,17 @@ msgstr "Método"
 msgid "Krippendorff's alpha is not estimable for these data."
 msgstr "O alfa de Krippendorff non é estimable para eses datos."
 
+msgid "Subjects/items with fewer than two ratings were excluded."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Bootstrap confidence intervals require at least two subjects/items with two "
+"or more ratings each."
+msgstr ""
+"O W de Kendall require cando menos 2 suxeitos/elementos (filas sen ausencia "
+"de cualificación)."
+
 msgid ""
 "%1$i of %2$i bootstrap samples could not be computed and were excluded from "
 "the CI."
@@ -429,6 +476,9 @@ msgstr "Media Posterior"
 msgid "%s requires at least 2 raters/measurements."
 msgstr "O W de Kendall require cando menos 2 avaliadores/medidas."
 
+msgid "the pair's ordinal category orders are contradictory or ambiguous"
+msgstr ""
+
 msgid ""
 "Fleiss' kappa: chance-corrected agreement with the category proportions "
 "pooled over both raters of a pair, for raters that are interchangeable "
@@ -494,6 +544,20 @@ msgstr "ωₜ de McDonald"
 msgid "McDonald's ωₕ"
 msgstr "ωₕ de McDonald"
 
+#, fuzzy
+msgid ""
+"The bi-factor model requires at least three items per group factor. Add "
+"items to the group or select the second-order or correlated-factors model."
+msgstr ""
+"O modelo bifactorial non admite elementos que se carguen en máis dun factor. "
+"Asigna cada elemento a un único factor, ou escolle o modelo de segunda orde "
+"ou o de factores correlacionados."
+
+msgid ""
+"The bi-factor model with two group factors requires at least four items in "
+"one of the groups. Add an item or select another model."
+msgstr ""
+
 msgid ""
 "McDonald's ωₕ is shown only for the second-order and bi-factor models, not "
 "the correlated-factors model."
@@ -530,6 +594,12 @@ msgstr "Mediana Posterior"
 msgid "R-hat"
 msgstr "R-circunflexo"
 
+#, fuzzy
+msgid "Please assign at least two factors with at least three items each."
+msgstr ""
+"Por favor, asigna cando menos dous factores con dous elementos cada un, "
+"cando menos."
+
 msgid "Please assign at least two factors with at least two items each."
 msgstr ""
 "Por favor, asigna cando menos dous factores con dous elementos cada un, "
@@ -559,9 +629,20 @@ msgstr "ωₕ de McDonald (ao quitar o elemento)"
 msgid "Item-rest correlation"
 msgstr "Correlación do elemento co resto"
 
+#, fuzzy
 msgid ""
-"Empty cells indicate that dropping the item would leave a factor with fewer "
-"than two items."
+"Empty cells indicate that the model could not be estimated without this "
+"item. A bi-factor group would be left with fewer than three items, both "
+"groups of a two-group model would be left with only three items, or the "
+"refit failed."
+msgstr ""
+"As celas baleiras indican que quitar o elemento deixaría un factor con menos "
+"de dous elementos."
+
+#, fuzzy
+msgid ""
+"Empty cells indicate that the model could not be estimated without this "
+"item, for instance because a factor would be left with fewer than two items."
 msgstr ""
 "As celas baleiras indican que quitar o elemento deixaría un factor con menos "
 "de dous elementos."
@@ -594,21 +675,37 @@ msgstr "Probabilidade"
 msgid "Fit Measures of the Factor Model"
 msgstr "Medidas de axuste do modelo de factores"
 
+msgid ""
+"B-SRMR requires at least two paired observations for each pair of items."
+msgstr ""
+
+#, fuzzy
+msgid "%1$s%% CI"
+msgstr "IC do %s%%"
+
 msgid "Point estimate"
 msgstr "Estimación puntual"
 
-msgid "%s lower bound"
+#, fuzzy
+msgid "%1$s lower bound"
 msgstr "Límite inferior %s"
 
-msgid "%s upper bound"
+#, fuzzy
+msgid "%1$s upper bound"
 msgstr "límite superior: %s"
 
 msgid "Relative to cutoff"
 msgstr "Relativo ao punto de corte"
 
 msgid ""
+"B-LR and B-RMSEA are unavailable with Bayesian imputation. B-SRMR compares "
+"the fitted model to the pairwise covariance matrix."
+msgstr ""
+
+#, fuzzy
+msgid ""
 "'Relative to cutoff' denotes the posterior probability that the B-RMSEA is "
-"smaller than the cutoff of %.2f."
+"smaller than the cutoff of %1$.2f."
 msgstr ""
 "'Relativa ao punto de corte' denota a probabilidade posterior de que o B-"
 "REACM sexa menor que o punto de corte de %.2f."
@@ -621,6 +718,11 @@ msgstr "Gráfica de traza da converxencia"
 
 msgid "Posterior Predictive Check"
 msgstr "Comprobación preditiva posterior"
+
+msgid ""
+"The posterior predictive check requires at least two paired observations for "
+"each pair of items."
+msgstr ""
 
 msgid "Eigenvalue"
 msgstr "Autovalor"
@@ -669,7 +771,8 @@ msgstr "Estatísticos frecuentistas de fiabilidade dun elemento individual"
 #, fuzzy
 msgid ""
 "Empty cells indicate that the model could not be estimated without this "
-"item, for instance because a factor would be left with fewer than two items."
+"item, for instance because a bi-factor group would be left with fewer than "
+"three items."
 msgstr ""
 "As celas baleiras indican que quitar o elemento deixaría un factor con menos "
 "de dous elementos."
@@ -796,12 +899,9 @@ msgstr ""
 "Fallou a mostraxe do modelo posterior de factores para omega. Intenta trocar "
 "a 'Excluír casos segundo a lista' en 'Opcións Avanzadas '"
 
-msgid ""
-"Sampling the posterior null model failed. Try changing to 'Exclude cases "
-"listwise' in 'Advanced Options'"
-msgstr ""
-"Fallou a mostraxe do modelo nulo posterior. Intenta trocar a 'Excluír casos "
-"segundo a lista' en 'Opcións Avanzadas '"
+#, fuzzy
+msgid "Sampling the posterior null model failed."
+msgstr "Mostraxe da distribución posterior dos coeficientes Omega"
 
 msgid ""
 "Bayesian posterior estimates and credible intervals for all selected scale "
@@ -834,6 +934,12 @@ msgstr ""
 "quitar elementos."
 
 msgid ""
+"With two items, different factor loadings can fit the same covariance and "
+"imply different values of McDonald's omega. The prior determines the "
+"relative support for these values."
+msgstr ""
+
+msgid ""
 "Posterior and prior probability that each reliability coefficient falls "
 "within the specified interval."
 msgstr ""
@@ -846,11 +952,29 @@ msgstr "Previo"
 msgid "Fit Measures for the Single-Factor Model"
 msgstr "Medidas de Axuste do Modelo de Factor Único"
 
+msgid "B-LR and B-SRMR are evaluated at the posterior mean model parameters."
+msgstr ""
+
 msgid ""
 "Bayesian fit indices for the single-factor model underlying McDonald's omega."
 msgstr ""
 "Índices baiesianos de axuste para o modelo dun único factor subxacente ao "
 "omega de McDonald."
+
+msgid "%s lower bound"
+msgstr "Límite inferior %s"
+
+msgid "%s upper bound"
+msgstr "límite superior: %s"
+
+#, fuzzy
+msgid "At posterior mean parameters"
+msgstr "Media Posterior"
+
+msgid ""
+"B-LR, B-RMSEA, B-CFI, and B-TLI are unavailable with Bayesian imputation. B-"
+"SRMR compares the fitted model to the pairwise covariance matrix."
+msgstr ""
 
 msgid ""
 "'Relative to cutoff'-row denotes the probability that the B-RMSEA is smaller "
@@ -1174,13 +1298,6 @@ msgid "%1$s The unconditional SEM value equals %2$1.3f."
 msgstr "%1$s O valor do EPM (SEM) non condicionado é igual a %2$1.3f."
 
 msgid ""
-"%1$s Estimating the %2$s method failed. If possible, you might try changing "
-"the method's parameters."
-msgstr ""
-"%1$s Fallou a estimación do método %2$s. Se é posible, poderías tratar de "
-"trocar os parámetros do método."
-
-msgid ""
 "%1$s A conditional SEM of zero means that no variation was observed within "
 "that score group, which typically happens at the lowest and highest possible "
 "sum score; it does not indicate perfect measurement precision."
@@ -1197,14 +1314,20 @@ msgstr ""
 "puntuación de suma, calculados a partir do EPM condicionado."
 
 msgid ""
-"Estimating the %s method failed. If possible, you might try changing the "
+"No confidence interval is reported where the conditional SEM equals zero."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Estimating the %1$s method failed. If possible, you might try changing the "
 "method's parameters."
 msgstr ""
 "Fallou a estimación do método %s. Se é posible, poderías tratar de trocar os "
 "parámetros do método."
 
 msgid ""
-"No confidence interval is reported where the conditional SEM equals zero."
+"The %1$s method could not form a score group of at least %2$i observations. "
+"The number of complete responses is %3$i."
 msgstr ""
 
 msgid "Histogram of Counts per Sum Score Group"
@@ -1259,6 +1382,33 @@ msgid "The following item was reverse scaled: %s. "
 msgid_plural "The following items were reverse scaled: %s. "
 msgstr[0] "O seguinte elemento está escalado do revés : %s. "
 msgstr[1] "Os seguintes elementos están escalados do revés : %s. "
+
+#~ msgid "Plotting not possible: %s"
+#~ msgstr "Non é posible facer a gráfica: %s"
+
+#~ msgid "Calculations not possible: %s"
+#~ msgstr "Os cálculos non son posibles: %s"
+
+#~ msgid ""
+#~ "Empty cells indicate that dropping the item would leave a factor with "
+#~ "fewer than two items."
+#~ msgstr ""
+#~ "As celas baleiras indican que quitar o elemento deixaría un factor con "
+#~ "menos de dous elementos."
+
+#~ msgid ""
+#~ "Sampling the posterior null model failed. Try changing to 'Exclude cases "
+#~ "listwise' in 'Advanced Options'"
+#~ msgstr ""
+#~ "Fallou a mostraxe do modelo nulo posterior. Intenta trocar a 'Excluír "
+#~ "casos segundo a lista' en 'Opcións Avanzadas '"
+
+#~ msgid ""
+#~ "%1$s Estimating the %2$s method failed. If possible, you might try "
+#~ "changing the method's parameters."
+#~ msgstr ""
+#~ "%1$s Fallou a estimación do método %2$s. Se é posible, poderías tratar de "
+#~ "trocar os parámetros do método."
 
 #~ msgid "Omega item dropped statistics with PFA failed."
 #~ msgstr "Fallaron os estatísticos do elemento omega eliminado con APF."
