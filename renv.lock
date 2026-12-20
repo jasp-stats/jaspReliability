@@ -2523,7 +2523,7 @@
     },
     "jaspBase": {
       "Package": "jaspBase",
-      "Version": "0.20.5",
+      "Version": "0.20.9",
       "Source": "GitHub",
       "Type": "Package",
       "Title": "JASP Base",
@@ -2555,7 +2555,6 @@
         "systemfonts",
         "withr"
       ],
-      "Remotes": "jasp-stats/jaspGraphs",
       "RoxygenNote": "7.3.3",
       "Roxygen": "list(markdown = TRUE)",
       "Encoding": "UTF-8",
@@ -2569,11 +2568,12 @@
       ],
       "Config/testthat/edition": "3",
       "RemoteType": "github",
+      "Remotes": "jasp-stats/jaspGraphs",
       "RemoteHost": "api.github.com",
       "RemoteUsername": "jasp-stats",
       "RemoteRepo": "jaspBase",
-      "RemoteRef": "b60a8ea0e8b377bde7f87ef08ba58b21ba54e15e",
-      "RemoteSha": "b60a8ea0e8b377bde7f87ef08ba58b21ba54e15e"
+      "RemoteRef": "5892ee6c4add9f3094dc8d2f7f4f4f6d21efabd9",
+      "RemoteSha": "5892ee6c4add9f3094dc8d2f7f4f4f6d21efabd9"
     },
     "jaspGraphs": {
       "Package": "jaspGraphs",
@@ -2613,8 +2613,8 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "jasp-stats",
       "RemoteRepo": "jaspGraphs",
-      "RemoteRef": "63f791dabf5e1446a445b42e911c2d5d78e0b06e",
-      "RemoteSha": "63f791dabf5e1446a445b42e911c2d5d78e0b06e"
+      "RemoteRef": "dbfed0bee84337a700a10f2fb3277db4722715af",
+      "RemoteSha": "dbfed0bee84337a700a10f2fb3277db4722715af"
     },
     "jquerylib": {
       "Package": "jquerylib",
@@ -4293,7 +4293,7 @@
     },
     "renv": {
       "Package": "renv",
-      "Version": "1.2.3",
+      "Version": "1.3.1",
       "Source": "Repository",
       "Type": "Package",
       "Title": "Project Environments",
@@ -4322,6 +4322,7 @@
         "modules",
         "packrat",
         "pak",
+        "pkgload",
         "R6",
         "remotes",
         "reticulate",
@@ -4335,12 +4336,12 @@
         "webfakes"
       ],
       "Encoding": "UTF-8",
-      "RoxygenNote": "7.3.3",
       "VignetteBuilder": "knitr",
       "Config/Needs/website": "tidyverse/tidytemplate",
       "Config/testthat/edition": "3",
       "Config/testthat/parallel": "true",
       "Config/testthat/start-first": "bioconductor,python,install,restore,snapshot,retrieve,remotes",
+      "Config/roxygen2/version": "8.0.0",
       "NeedsCompilation": "no",
       "Author": "Kevin Ushey [aut, cre] (ORCID: <https://orcid.org/0000-0003-2880-7407>), Hadley Wickham [aut] (ORCID: <https://orcid.org/0000-0003-4757-117X>), Posit Software, PBC [cph, fnd]",
       "Maintainer": "Kevin Ushey <kevin@rstudio.com>",
