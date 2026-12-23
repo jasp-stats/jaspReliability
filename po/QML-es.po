@@ -3,10 +3,17 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Language: es\n"
 "X-Source-Language: American English\n"
 "X-Qt-Contexts: true\n"
+"PO-Revision-Date: 2026-12-23 19:51+0000\n"
+"Last-Translator: Jose Ramon Rueda <joserra@users.noreply.hosted.weblate.org>"
+"\n"
+"Language-Team: Spanish <https://hosted.weblate.org/projects/jasp/"
+"jaspreliability-qml/es/>\n"
+"Language: es\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgctxt "Description|"
 msgid "Reliability"
@@ -1170,7 +1177,7 @@ msgstr "Mediana"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Missing Values"
-msgstr "Valores ausentes"
+msgstr "Valores Ausentes"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
@@ -1711,7 +1718,7 @@ msgstr "Opciones Avanzadas"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Missing Values"
-msgstr "Valores ausentes"
+msgstr "Valores Ausentes"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
@@ -2159,7 +2166,7 @@ msgstr "Tipificado"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Missing Values"
-msgstr "Valores ausentes"
+msgstr "Valores Ausentes"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
@@ -2217,10 +2224,15 @@ msgid ""
 "numbers. Variables with text labels must be relabeled with numbers in the "
 "label editor of the Data tab."
 msgstr ""
+"Ítems a incluir en el análisis SEM. Deben estar codificados numéricamente "
+"(p. ej., 0/1 o 1-5), ya sean dicotómicos o politómicos. En el caso de los "
+"ítems binarios, todos deben utilizar los mismos dos números. Las variables "
+"con etiquetas de texto deben volver a etiquetarse con números en el editor "
+"de etiquetas, dentro de la pestaña «Datos» (Data)."
 
 msgctxt "Description|"
 msgid "Bayesian Rater Agreement"
-msgstr ""
+msgstr "Acuerdo entre Evaluadores de tipo Bayesiano"
 
 msgctxt "RaterAgreementBayesian|"
 msgid ""
@@ -2230,40 +2242,43 @@ msgid ""
 "posterior, and Cohen's kappa or Fleiss' kappa is computed from every "
 "posterior draw (Calle-Alonso & Pérez Sánchez, 2015; Pfadt et al., 2026)."
 msgstr ""
+"El método bayesiano de concordancia entre evaluadores estima la concordancia "
+"—corregida por azar— entre evaluadores que asignan sujetos a categorías "
+"nominales u ordinales. Para cada par de evaluadores, las probabilidades de "
+"las celdas en su tabla de concordancia se modelan mediante una distribución "
+"a posteriori de Dirichlet; a partir de cada muestra extraída de dicha "
+"distribución, se calcula el coeficiente kappa de Cohen o el kappa de Fleiss "
+"(Calle-Alonso y Pérez Sánchez, 2015; Pfadt et al., 2026)."
 
 msgctxt "RaterAgreementBayesian|"
 msgid "References"
-msgstr ""
+msgstr "Referencias"
 
 msgctxt "RaterAgreementBayesian|"
 msgid "R Packages"
-msgstr ""
+msgstr "Paquetes de R"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "All variables available in the dataset."
 msgstr "Todas las variables disponibles en el conjunto de datos."
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Variables"
 msgstr "Variables"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Rating variables to include. Whether a variable represents a rater or a "
 "subject/item depends on the data structure setting."
 msgstr ""
-"Variables de calificación a incluir. Si una variable representa un evaluador "
-"o un sujeto/elemento depende de la configuración de la estructura de datos."
+"Variables de calificación a incluir. Si una variable representa a un "
+"evaluador o a un sujeto/ítem, esto depende de la configuración de la "
+"estructura de los datos."
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Data Structure"
 msgstr "Estructura de los Datos"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Specify whether raters are arranged in columns (default) or rows in the "
@@ -2272,12 +2287,10 @@ msgstr ""
 "Especificar si los evaluadores se ordenan por columnas (predeterminado) o "
 "por filas, en el conjunto de datos."
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Raters are in columns"
 msgstr "Calificadores en columnas"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Each column is one rater and each row is one subject or item being rated."
@@ -2285,12 +2298,10 @@ msgstr ""
 "Cada columna es un evaluador y cada fila es un sujeto o elemento que se "
 "califica."
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Raters are in rows"
 msgstr "Calificadores en filas"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Each row is one rater and each column is one subject or item being rated."
@@ -2298,12 +2309,10 @@ msgstr ""
 "Cada fila es un evaluador y cada columna es un sujeto o elemento que se "
 "califica."
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Coefficients"
 msgstr "Coeficientes"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Cohen's kappa"
 msgstr "Kappa de Cohen"
@@ -2314,8 +2323,12 @@ msgid ""
 "category proportions. Use it when the same raters rated every subject. With "
 "more than two raters, every rater pair gets its own posterior."
 msgstr ""
+"Grado de concordancia entre dos evaluadores, corregido según el azar y "
+"basado en las proporciones de categorías propias de cada evaluador. Se "
+"utiliza cuando los mismos evaluadores han valorado a todos los sujetos. En "
+"el caso de contar con más de dos evaluadores, cada par de evaluadores "
+"obtiene su propia distribución posterior."
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Unweighted kappa treats all disagreements equally. Weighted kappa accounts "
@@ -2325,23 +2338,20 @@ msgstr ""
 "ponderado tiene en cuenta el grado de discordancia y requiere calificaciones "
 "ordinales."
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Unweighted"
 msgstr "No ponderado"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "All disagreements are treated as equal regardless of their magnitude."
 msgstr ""
-"Todas las discordancias se tratan igual, con independencia de su magnitud."
+"Todas las discordancias se tratan como iguales, con independencia de su "
+"magnitud."
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Weighted"
 msgstr "Ponderado"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Disagreements are penalised according to their magnitude. Requires ordinal "
@@ -2350,19 +2360,16 @@ msgstr ""
 "Las discordancias se penalizan de acuerdo con su magnitud. Requiere "
 "calificaciones ordinales."
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Weighting scheme applied to disagreements between ordinal categories."
 msgstr ""
 "Esquema de ponderaciones aplicado a las discordancias entre categorías "
 "ordinales."
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Quadratic weights"
 msgstr "Ponderaciones cuadráticas"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Penalises larger disagreements quadratically; sensitive to large "
@@ -2371,17 +2378,14 @@ msgstr ""
 "Penaliza cuadráticamente las mayores discordancias; sensible a grandes "
 "discrepancias."
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Linear weights"
 msgstr "Ponderaciones lineales"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Penalises disagreements proportionally to their size."
 msgstr "Penaliza las discordancias proporcionalmente a su tamaño."
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Fleiss' kappa"
 msgstr "Kappa de Fleiss"
@@ -2394,12 +2398,18 @@ msgid ""
 "kappa and Scott's pi; with more than two raters, every rater pair gets its "
 "own posterior."
 msgstr ""
+"Grado de concordancia corregido por azar, calculado a partir de las "
+"proporciones de las categorías agregadas para ambos evaluadores de un par, "
+"de modo que los evaluadores se consideran intercambiables. Se utiliza cuando "
+"distintos evaluadores han valorado a sujetos diferentes. En el caso de dos "
+"evaluadores, equivale a la kappa de Fleiss y a la pi de Scott; cuando hay "
+"más de dos evaluadores, cada par de evaluadores obtiene su propia estimación "
+"posterior."
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Output"
-msgstr ""
+msgstr "Resultado"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Credible interval"
 msgstr "Intervalo de credibilidad"
@@ -2408,42 +2418,51 @@ msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Report the highest posterior density interval for each agreement coefficient."
 msgstr ""
+"Informa el intervalo de mayor densidad posterior para cada coeficiente de "
+"concordancia."
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Width of the credible interval."
-msgstr ""
+msgstr "Amplitud del intervalo creíble."
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Observed and chance agreement"
-msgstr ""
+msgstr "Concordancia observada y por azar"
 
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Report the posterior means of the observed agreement and of the agreement "
 "expected by chance, from which kappa is computed."
 msgstr ""
+"Presenta las medias a posteriori de la concordancia observada y de la "
+"concordancia esperada por azar, a partir de las cuales se calcula el "
+"coeficiente kappa."
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Posterior plots"
-msgstr ""
+msgstr "Gráficas Posteriores"
 
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Plot the posterior density of each coefficient for every rater pair, with "
 "the credible interval shaded."
 msgstr ""
+"Representa la densidad posterior de cada coeficiente para cada par de "
+"evaluadores, con el intervalo de credibilidad sombreado."
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Prior"
-msgstr ""
+msgstr "A priori"
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Prior on the cell probabilities of each rater pair's agreement table."
 msgstr ""
+"Distribución a priori sobre las probabilidades de las celdas de la tabla de "
+"concordancia de cada par de evaluadores."
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Dirichlet prior concentration"
-msgstr ""
+msgstr "Concentración de la distribución a priori de Dirichlet"
 
 msgctxt "RaterAgreementBayesian|"
 msgid ""
@@ -2453,47 +2472,50 @@ msgid ""
 "especially with many categories, because the pseudo-observations also fall "
 "into the disagreement cells."
 msgstr ""
+"Concentración de la distribución a priori de Dirichlet en cada celda de la "
+"tabla de concordancia de un par de evaluadores; es decir, el número de "
+"pseudoobservaciones a priori por celda. Los valores pequeños permiten que "
+"los datos predominen. Los valores más grandes desplazan el valor de kappa "
+"hacia 0, especialmente cuando hay muchas categorías, ya que las "
+"pseudoobservaciones también se distribuyen en las celdas correspondientes a "
+"la falta de concordancia."
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Advanced Options"
 msgstr "Opciones Avanzadas"
 
 msgctxt "RaterAgreementBayesian|"
 msgid "Options for the posterior sampling."
-msgstr ""
+msgstr "Opciones para el muestreo posterior."
 
 msgctxt "RaterAgreementBayesian|"
 msgid "No. of posterior samples"
-msgstr ""
+msgstr "Número de muestras posteriores"
 
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Number of draws from the posterior distribution of the cell probabilities. "
 "Higher values give more stable estimates."
 msgstr ""
+"Número de extracciones de la distribución posterior de las probabilidades de "
+"las celdas. Valores más elevados proporcionan estimaciones más estables."
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Model"
 msgstr "Modelo"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Second-order"
 msgstr "Segundo orden"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Bi-factor"
 msgstr "Bifactorial"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Correlated factors"
 msgstr "Factores correlacionados"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
 "The factor model used to estimate the reliability coefficients. McDonald's "
@@ -2502,14 +2524,12 @@ msgid ""
 msgstr ""
 "El modelo factorial utilizado para estimar los coeficientes de fiabilidad. "
 "El ω_h de McDonald (fiabilidad común general/grupo) está solo disponible "
-"para los modelos de segundo orden y bifactorial."
+"para los modelos de segundo orden y bifactoriales."
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Analysis"
 msgstr "Análisis"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Confidence interval"
 msgstr "Intervalo de confianza"
@@ -2517,13 +2537,12 @@ msgstr "Intervalo de confianza"
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Coverage of the confidence interval for the reliability coefficients."
 msgstr ""
+"Cobertura del intervalo de confianza para los coeficientes de fiabilidad."
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Mean and standard deviation of"
 msgstr "Media y desviación típica de"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
 "Whether the mean and standard deviation in the scale table are based on "
@@ -2533,49 +2552,46 @@ msgstr ""
 "puntuaciones de suma de los participantes o en las puntuaciones medias entre "
 "elementos."
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "participants' sum scores"
-msgstr "puntuaciones de suma dos participantes"
+msgstr "puntuaciones de suma de los participantes"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "participants' mean scores"
-msgstr "puntuaciones medias de elementos"
+msgstr "puntuaciones medias de los participantes"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Item statistics"
 msgstr "Estadísticos de elementos"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "McDonald's ω_t (if item dropped)"
-msgstr "ω_t de McDonald (al eliminar elementos)"
+msgstr "ω_t de McDonald (al eliminar un elemento)"
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
 "McDonald's omega_t for the remaining items when this item is dropped. The "
 "model is refit once per item."
 msgstr ""
+"McDonald's omega_t para los elementos restantes cuando se elimina este "
+"elemento. El modelo se vuelve a ajustar una vez por cada elemento."
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "McDonald's ω_h (if item dropped)"
-msgstr "ω_h de McDonald (al eliminar elementos)"
+msgstr "ω_h de McDonald (al eliminar elemento)"
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
 "McDonald's omega_h for the remaining items when this item is dropped. Not "
 "available for the correlated-factors model."
 msgstr ""
+"Omega_h de McDonald para los ítems restantes cuando se elimina este ítem. No "
+"disponible para el modelo de factores correlacionados."
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Item-rest correlation"
-msgstr "Correlación del elemento con el resto"
+msgstr "Correlación ítem-resto"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
 "Pearson correlation between each item and the sum of the remaining items."
@@ -2583,12 +2599,10 @@ msgstr ""
 "Correlación de Pearson entre cada elemento y la suma de los elementos que "
 "quedan."
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Model fit"
 msgstr "Ajuste del modelo"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Fit measures"
 msgstr "Medidas de ajuste"
@@ -2598,8 +2612,9 @@ msgid ""
 "Fit measures of the factor model: chi-square, CFI, TLI, RMSEA, SRMR, AIC and "
 "BIC."
 msgstr ""
+"Medidas de ajuste del modelo factorial: chi-cuadrado, CFI, TLI, RMSEA, SRMR, "
+"AIC y BIC."
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Standardized factor loadings"
 msgstr "Cargas tipificadas de los factores"
@@ -2611,32 +2626,32 @@ msgid ""
 "for the second-order model the loadings of the group factors on the general "
 "factor are shown in a separate table."
 msgstr ""
+"Tabla de cargas estandarizadas de los ítems en sus factores de grupo. En el "
+"caso del modelo bifactorial, las cargas en el factor general se añaden como "
+"una columna; para el modelo de segundo orden, las cargas de los factores de "
+"grupo en el factor general se presentan en una tabla aparte."
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Reverse-Scaled Items"
-msgstr "Elementos a Escala Invertida"
+msgstr "Ítems con Escala Invertida"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Normal-Scaled Items"
 msgstr "Elementos a Escala Normal"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Items assigned here are recoded (reverse-scored) before the analysis."
 msgstr ""
 "Los elementos asignados aquí se vuelven a codificar (puntuaciones "
 "invertidas) antes del análisis."
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Advanced Options"
 msgstr "Opciones Avanzadas"
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Confidence interval method"
-msgstr ""
+msgstr "Método de intervalo de confianza"
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
@@ -2645,28 +2660,34 @@ msgid ""
 "or one; the bootstrapped interval resamples the data and refits the model, "
 "which is slower but does not make that assumption."
 msgstr ""
+"Los intervalos analíticos son intervalos de tipo Wald correspondientes al "
+"modelo factorial. Dado que omega es un cociente, estos intervalos son "
+"simétricos y pueden extenderse más allá de cero o uno; por su parte, el "
+"intervalo obtenido mediante \"bootstrap\" implica volver a muestrear los "
+"datos y reajustar el modelo, lo cual resulta más lento, pero no conlleva esa "
+"suposición."
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Analytic interval"
 msgstr "Intervalo analítico"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Bootstrapped interval"
 msgstr "Intervalo de Bootstrap"
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Bootstrap samples"
-msgstr ""
+msgstr "Muestras bootstrap"
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
 "Number of bootstrap replications. The factor model is refit for every "
 "replication, so higher values take proportionally longer."
 msgstr ""
+"Número de réplicas bootstrap. El modelo factorial se vuelve a ajustar en "
+"cada réplica, por lo que valores más elevados conllevan un tiempo de "
+"ejecución proporcionalmente mayor."
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Missing Values"
 msgstr "Valores ausentes"
@@ -2676,39 +2697,36 @@ msgid ""
 "Full information maximum likelihood uses all available observations; "
 "listwise deletion removes any row with a missing value."
 msgstr ""
+"La estimación de máxima verosimilitud con información completa utiliza todas "
+"las observaciones disponibles; la eliminación por lista (listwise deletion) "
+"descarta cualquier fila que contenga un valor faltante."
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Full information maximum likelihood"
-msgstr ""
+msgstr "Máxima verosimilitud con información completa"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Exclude cases listwise"
 msgstr "Excluir casos según lista"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Repeatability"
 msgstr "Repetibilidad"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Set a random seed to reproduce the same bootstrap results across runs."
 msgstr ""
 "Fijar una semilla aleatoria para reproducir los mismos resultados de "
 "bootstrap en todas las ejecuciones."
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Set seed"
 msgstr "Establecer semilla"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Samples"
 msgstr "Muestras"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Disable saving samples"
 msgstr "Deshabilitar la grabación de muestras"
@@ -2718,10 +2736,13 @@ msgid ""
 "When checked, bootstrap samples are not stored in the output file. Reduces "
 "file size but changing the confidence level requires resampling."
 msgstr ""
+"Si se marca esta opción, las muestras bootstrap no se almacenan en el "
+"archivo de salida. Esto reduce el tamaño del archivo, pero modificar el "
+"nivel de confianza requiere volver a realizar el remuestreo."
 
 msgctxt "DataLibrary|"
 msgid "Fear of Statistics"
-msgstr ""
+msgstr "Miedo a la Estadística"
 
 msgctxt "DataLibrary|"
 msgid ""
@@ -2729,10 +2750,14 @@ msgid ""
 "example JASP file demonstrates the use of a classical unidimensional "
 "reliability analysis.<br><br> <i>Fictional data from Andy Field.</i>"
 msgstr ""
+"Respuestas de 2571 estudiantes en un cuestionario de ansiedad (analizadas "
+"con SPSS). <br><br> El archivo de ejemplo para JASP muestra el uso de un "
+"análisis de fiabilidad unidimensional clásico.<br><br> <i>Datos ficticios de "
+"Andy Field.</i>"
 
 msgctxt "DataLibrary|"
 msgid "ASRM - Mania Scale"
-msgstr ""
+msgstr "ASRM – Escala de manía"
 
 msgctxt "DataLibrary|"
 msgid ""
@@ -2740,20 +2765,27 @@ msgid ""
 "from Nicolai & Moshagen (2018). The file demonstrates the use of a Bayesian "
 "unidimensional reliability analysis"
 msgstr ""
+"Respuestas de 78 participantes a la Escala de Autoevaluación de la Manía de "
+"Altman (ASRM), tomadas de Nicolai y Moshagen (2018). El archivo muestra el "
+"uso de un análisis de fiabilidad unidimensional bayesiano"
 
 msgctxt "DataLibrary|"
 msgid "Interrater Data from Shrout and Fleiss (1979)"
-msgstr ""
+msgstr "Datos entre Evaluadores de Shrout y Fleiss (1979)"
 
 msgctxt "DataLibrary|"
 msgid ""
 "Hypothetical data set from a paper on ICCs by Shrout and Fleiss (1979). The "
 "file demonstrates the use of classical intraclass correlation coefficients"
 msgstr ""
+"Conjunto de datos hipotético proveniente de un artículo sobre coeficientes "
+"de correlación intraclase CCI (ICC, por sus siglas en inglés) de Shrout y "
+"Fleiss (1979). El archivo ilustra el uso de los coeficientes de correlación "
+"intraclase clásicos"
 
 msgctxt "DataLibrary|"
 msgid "ADD symptoms"
-msgstr ""
+msgstr "Síntomas del TDA"
 
 msgctxt "DataLibrary|"
 msgid ""
@@ -2765,6 +2797,15 @@ msgid ""
 "scale, a higher sum score indicates more ADHD symptoms. The file "
 "demonstrates the use of the score-related standard error of measurement."
 msgstr ""
+"La muestra de datos consta de niños (N=1162) cuyos padres evaluaron, "
+"mediante una escala Likert de cinco puntos (0-4), nueve ítems relacionados "
+"con los síntomas del trastorno por déficit de atención (TDA) (Keulers & "
+"Hurks, 2021). Las categorías de respuesta ordenadas —0, 1, 2, 3 y 4— "
+"representan la frecuencia de una conducta sintomática específica, que va "
+"desde 0 («nunca») hasta 4 («muy a menudo»). En la escala de TDA, una "
+"puntuación total más elevada indica una mayor presencia de síntomas de TDA. "
+"El archivo ilustra el uso del error estándar de medición asociado a la "
+"puntuación."
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
@@ -2772,40 +2813,50 @@ msgid ""
 "use respondents with scores on all items in the split. Unstandardized: "
 "Flanagan-Rulon coefficient; Standardized: Spearman-Brown coefficient."
 msgstr ""
+"Divide los ítems en dos mitades: una compuesta por los ítems impares y otra "
+"por los pares. La estimación y el intervalo de confianza se basan en los "
+"encuestados que presentan puntuaciones en todos los ítems incluidos en la "
+"división. Sin estandarizar: coeficiente de Flanagan-Rulon; estandarizado: "
+"coeficiente de Spearman-Brown."
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Reverse-scoring range"
-msgstr ""
+msgstr "Rango de puntuación inversa"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "Use a fixed range when the scale allows values that are absent from your "
 "data. The fixed range applies to all selected reverse-scored items."
 msgstr ""
+"Utiliza un rango fijo cuando la escala admita valores que no están presentes "
+"en tus datos. El rango fijo se aplica a todos los ítems seleccionados con "
+"puntuación invertida."
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Observed range for each item"
-msgstr ""
+msgstr "Rango observado para cada elemento"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Fixed range"
-msgstr ""
+msgstr "Rango fijo"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Minimum"
-msgstr ""
+msgstr "Mínimo"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Lowest possible response value for the reverse-scored items."
 msgstr ""
+"Valor de respuesta más bajo posible para los ítems con puntuación invertida."
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Maximum"
-msgstr ""
+msgstr "Máximo"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Highest possible response value for the reverse-scored items."
 msgstr ""
+"Valor de respuesta más alto posible para los ítems con puntuación invertida."
 
 msgctxt "IntraclassCorrelation|"
 msgid ""
@@ -2814,12 +2865,20 @@ msgid ""
 "across subjects. ICC(3) is for the same fixed raters. See Shrout & Fleiss "
 "(1979)."
 msgstr ""
+"El ICC(1) utiliza un modelo de una vía para sujetos que pueden ser evaluados "
+"por distintos evaluadores seleccionados al azar. El ICC(2) se aplica cuando "
+"se utiliza la misma muestra aleatoria de evaluadores para todos los sujetos. "
+"El ICC(3) se emplea cuando los evaluadores son los mismos y están "
+"predeterminados (evaluadores fijos). Véase Shrout y Fleiss (1979)."
 
 msgctxt "IntraclassCorrelation|"
 msgid ""
 "Reports the reliability of the average rating, such as ICC(2,k). For ICC(1) "
 "with unequal rating counts, k is the effective number of ratings per subject."
 msgstr ""
+"Informa sobre la fiabilidad de la puntuación promedio, como el ICC(2,k). "
+"Para el ICC(1) con un número desigual de puntuaciones, k representa el "
+"número efectivo de puntuaciones por sujeto."
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
@@ -2828,16 +2887,25 @@ msgid ""
 "two-factor model. Cross-loadings are available in the second-order and "
 "correlated-factors models, which require at least two items per factor."
 msgstr ""
+"Asigne los ítems a al menos dos factores. El modelo bifactorial requiere un "
+"mínimo de tres ítems por factor; en el caso de un modelo de dos factores, "
+"uno de ellos debe contar con al menos cuatro ítems. Las cargas cruzadas son "
+"posibles en los modelos de segundo orden y en los modelos de factores "
+"correlacionados, los cuales requieren al menos dos ítems por factor."
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Mean of the normal prior on the general-factor loadings."
 msgstr ""
+"Media de la distribución a priori normal sobre las cargas del factor general."
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
 "Scales the variance of the normal prior on the general-factor loadings. "
 "Larger values mean a less informative prior."
 msgstr ""
+"Escala la varianza de la distribución a priori normal sobre las cargas del "
+"factor general. Valores más grandes implican una distribución a priori menos "
+"informativa."
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
@@ -2846,3 +2914,7 @@ msgid ""
 "factors model. The second-order and correlated-factors models allow cross-"
 "loadings."
 msgstr ""
+"Asigne los ítems a al menos dos factores. Cada grupo requiere un mínimo de "
+"tres ítems para un modelo bifactorial, y al menos dos para un modelo de "
+"segundo orden o de factores correlacionados. Los modelos de segundo orden y "
+"de factores correlacionados permiten cargas cruzadas."
