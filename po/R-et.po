@@ -1,0 +1,1152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: jaspReliability 0.98.1\n"
+"POT-Creation-Date: 2026-12-19 03:28\n"
+"PO-Revision-Date: 2026-12-22 19:19+0000\n"
+"Last-Translator: Rauno Salupere <rauno.salupere@gmail.com>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/jasp/"
+"jaspreliability-r/et/>\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid "Bland-Altman Plots"
+msgstr "Bland-Altmani graafikud"
+
+msgid "Bland-Altman plots of the mean vs. difference for each variable pair, with mean difference and limits of agreement."
+msgstr ""
+"Iga tunnusepaari keskmise ja erinevuse Bland-Altmani graafikud koos keskmise "
+"erinevuse ja kooskõlapiiridega."
+
+msgid "Scatter plot of mean vs. difference of the two measurements. The middle dashed line is the mean difference (bias); the outer dashed lines are the limits of agreement (±1.96 SD)."
+msgstr ""
+"Kahe mõõtmise keskmise ja erinevuse hajuvusdiagramm. Keskmine katkendjoon on "
+"keskmine erinevus (nihe); välimised katkendjooned on kooskõlapiirid (±1,96 "
+"SD)."
+
+msgid "Please provide another variable"
+msgstr "Määrake teine tunnus"
+
+msgid "Bland-Altman Tables"
+msgstr "Bland-Altmani tabelid"
+
+msgid "Summary statistics for each pair: bias (mean difference), limits of agreement, and optional confidence intervals."
+msgstr ""
+"Iga paari kokkuvõtlikud statistikud: nihe (keskmine erinevus), "
+"kooskõlapiirid ja soovi korral usaldusvahemikud."
+
+msgid "Mean difference (bias), lower and upper limits of agreement for this pair. If confidence intervals are requested, uncertainty bounds for each limit are also shown."
+msgstr ""
+"Selle paari keskmine erinevus (nihe) ning alumine ja ülemine kooskõlapiir. "
+"Kui on valitud usaldusvahemikud, näidatakse ka iga piiri määramatuse piire."
+
+msgid "Bias & Limits"
+msgstr "Nihe ja piirid"
+
+msgid "Point Value"
+msgstr "Punktväärtus"
+
+msgid "Mean difference - 1.96 SD"
+msgstr "Keskmine erinevus - 1,96 SD"
+
+msgid "Mean difference + 1.96 SD"
+msgstr "Keskmine erinevus + 1,96 SD"
+
+msgid "Mean difference"
+msgstr "Keskmine erinevus"
+
+msgid "Lower %s%% CI"
+msgstr "Alumine %s%% CI"
+
+msgid "Upper %s%% CI"
+msgstr "Ülemine %s%% CI"
+
+msgid "The analysis used %1$i complete pairs of measurements."
+msgstr "Analüüsis kasutati %1$i täielikku mõõtmispaari."
+
+msgid "At least two complete pairs of measurements are required. Found %1$i."
+msgstr "Vaja on vähemalt kaht täielikku mõõtmispaari. Leiti %1$i."
+
+msgid "Intraclass Correlation"
+msgstr "Klassisisene korrelatsioon"
+
+msgid "Intraclass correlation coefficients (ICC) with optional confidence intervals for assessing absolute agreement or consistency among raters."
+msgstr ""
+"Klassisisese korrelatsiooni kordajad (ICC) koos valikuliste "
+"usaldusvahemikega, millega hinnatakse hindajate absoluutset kooskõla või "
+"järjepidevust."
+
+msgid "Type"
+msgstr "Tüüp"
+
+msgid "Point Estimate"
+msgstr "Punkthinnang"
+
+msgid "Lower %1$s%% CI"
+msgstr "Alumine %1$s%% CI"
+
+msgid "Upper %1$s%% CI"
+msgstr "Ülemine %1$s%% CI"
+
+msgid "Please select at least 2 columns"
+msgstr "Palun valige vähemalt 2 veergu"
+
+msgid "Intraclass correlation requires at least two subjects with ratings."
+msgstr ""
+"Klassisisene korrelatsioon nõuab vähemalt kaht hinnangutega katseisikut."
+
+msgid "Intraclass correlation requires repeated ratings for at least one subject. Each subject has only one rating in the selected columns."
+msgstr ""
+"Klassisisene korrelatsioon nõuab vähemalt ühe katseisiku kohta korduvaid "
+"hinnanguid. Valitud veergudes on igal katseisikul ainult üks hinnang."
+
+msgid "The ICC model could not be estimated. Check that multiple raters have rated some of the same subjects and that the ratings vary."
+msgstr ""
+"ICC mudelit ei õnnestunud hinnata. Kontrollige, et mitu hindajat oleks "
+"hinnanud osaliselt samu katseisikuid ja et hinnangud varieeruksid."
+
+msgid "The ICC is undefined for the selected ratings. Check that there is variation among subjects."
+msgstr ""
+"ICC ei ole valitud hinnangute puhul määratletud. Kontrollige, et "
+"katseisikute vahel oleks varieeruvust."
+
+msgid "%1$s subjects and %2$s raters/measurements. ICC type as referenced by Shrout & Fleiss (1979)."
+msgstr ""
+"%1$s katseisikut ja %2$s hindajat/mõõtmist. ICC tüüp vastab artiklile Shrout "
+"ja Fleiss (1979)."
+
+msgid "The averaged ICC uses an effective number of %1$s ratings per subject."
+msgstr ""
+"Keskmistatud ICC kasutab katseisiku kohta efektiivset hinnangute arvu %1$s."
+
+msgid "The F-based confidence interval is approximate when ratings are incomplete."
+msgstr ""
+"F-jaotusel põhinev usaldusvahemik on mittetäielike hinnangute korral "
+"ligikaudne."
+
+msgid "Agreement Coefficient"
+msgstr "Kooskõlakordaja"
+
+msgid "Empty placeholder table shown while no agreement coefficient is selected; check a coefficient to obtain results."
+msgstr ""
+"Tühi kohatäitetabel, mida näidatakse, kuni ühtegi kooskõlakordajat pole "
+"valitud; tulemuste saamiseks märkige mõni kordaja."
+
+msgid "Coefficient"
+msgstr "Kordaja"
+
+msgid "Estimate"
+msgstr "Hinnang"
+
+msgid "SE"
+msgstr "SE"
+
+msgid "Lower"
+msgstr "Alumine"
+
+msgid "Upper"
+msgstr "Ülemine"
+
+msgid "Check one of the coefficients to start the analysis."
+msgstr "Analüüsi alustamiseks märkige mõni kordaja."
+
+msgid "%s%% CI"
+msgstr "%s%% CI"
+
+msgid "%s requires a common ordinal scale, but the declared category orders of the raters are contradictory or do not determine a unique order. Ensure all raters use the same ordered categories."
+msgstr ""
+"%s nõuab ühist ordinaalset skaalat, kuid hindajate deklareeritud "
+"kategooriate järjestused on vastuolulised või ei määra üheselt järjestust. "
+"Veenduge, et kõik hindajad kasutaksid samu järjestatud kategooriaid."
+
+msgid "With raters in rows, all subject/item columns must have the same measurement type. The data mix categorical and continuous columns; change the column types so they match."
+msgstr ""
+"Kui hindajad on ridades, peab kõigil katseisikute/objektide veergudel olema "
+"sama mõõtmistüüp. Andmetes on segamini kategoriaalsed ja pidevad veerud; "
+"muutke veergude tüüpe nii, et need kattuksid."
+
+msgid "Krippendorff's alpha requires at least 2 raters/measurements."
+msgstr "Krippendorffi alfa nõuab vähemalt 2 hindajat/mõõtmist."
+
+msgid "Krippendorff's alpha cannot be computed: no subject/item was rated by at least 2 raters (no pairable observations)."
+msgstr ""
+"Krippendorffi alfat ei saa arvutada: ühtegi katseisikut/objekti ei hinnanud "
+"vähemalt 2 hindajat (paaridesse seatavaid vaatlusi pole)."
+
+msgid "Krippendorff's alpha with the ordinal method"
+msgstr "Krippendorffi alfa ordinaalse meetodiga"
+
+msgid "Krippendorff's alpha with an interval or ratio method requires numeric ratings. Use the nominal or ordinal method, or recode the data."
+msgstr ""
+"Krippendorffi alfa intervall- või suhtemeetodiga nõuab arvulisi hinnanguid. "
+"Kasutage nominaalset või ordinaalset meetodit või kodeerige andmed ümber."
+
+msgid "Krippendorff's alpha with the ratio method requires non-negative ratings."
+msgstr "Krippendorffi alfa suhtemeetodiga nõuab mittenegatiivseid hinnanguid."
+
+msgid "Krippendorff's alpha cannot be computed: the data contain infinite values."
+msgstr ""
+"Krippendorffi alfat ei saa arvutada: andmed sisaldavad lõpmatuid väärtusi."
+
+msgid "Krippendorff's alpha is not estimable: the pairable ratings do not vary."
+msgstr ""
+"Krippendorffi alfa ei ole hinnatav: paaridesse seatavad hinnangud ei "
+"varieeru."
+
+msgid "Cohen's kappa"
+msgstr "Coheni kapa"
+
+msgid "Cohen's kappa: chance-corrected agreement between exactly two raters. Ranges from -1 (worse than chance) to 1 (perfect agreement)."
+msgstr ""
+"Coheni kapa: täpselt kahe hindaja juhuslikkuse suhtes korrigeeritud "
+"kooskõla. Väärtus on vahemikus -1 (halvem kui juhuslik) kuni 1 (täielik "
+"kooskõla)."
+
+msgid "Ratings"
+msgstr "Hinnangud"
+
+msgid "kappa"
+msgstr "kapa"
+
+msgid "Cohen's kappa requires nominal or ordinal variables. Remove scale variables or change their type."
+msgstr ""
+"Coheni kapa nõuab nominaalseid või ordinaalseid tunnuseid. Eemaldage "
+"arvulised tunnused või muutke nende tüüpi."
+
+msgid "Weighted Cohen's kappa requires ordinal variables. Remove nominal variables or change their type."
+msgstr ""
+"Kaalutud Coheni kapa nõuab ordinaalseid tunnuseid. Eemaldage nominaalsed "
+"tunnused või muutke nende tüüpi."
+
+msgid "Cohen's kappa requires at least 2 raters/measurements."
+msgstr "Coheni kapa nõuab vähemalt 2 hindajat/mõõtmist."
+
+msgid "Weighted Cohen's kappa"
+msgstr "Kaalutud Coheni kapa"
+
+msgid "fewer than 3 jointly rated subjects/items"
+msgstr "vähem kui 3 ühiselt hinnatud katseisikut/objekti"
+
+msgid "the ratings do not vary"
+msgstr "hinnangud ei varieeru"
+
+msgid "the coefficient is not estimable"
+msgstr "kordaja ei ole hinnatav"
+
+msgid "Cohen's kappa could not be computed for any rater pair: %s."
+msgstr "Coheni kapat ei õnnestunud arvutada ühegi hindajapaari jaoks: %s."
+
+msgid "Some rater pairs could not be computed:"
+msgstr "Mõne hindajapaari puhul ei õnnestunud arvutada:"
+
+msgid ". They are excluded from the average kappa."
+msgstr ". Need on keskmisest kapast välja jäetud."
+
+msgid "Note:"
+msgstr "Märkus:"
+
+msgid "%1$i subjects/items and %2$i raters/measurements."
+msgstr "%1$i katseisikut/objekti ja %2$i hindajat/mõõtmist."
+
+msgid "%1$s Based on pairwise complete cases."
+msgstr "%1$s Põhineb paarikaupa täielikel vaatlustel."
+
+msgid "n"
+msgstr "n"
+
+msgid "Confidence intervals are asymptotic."
+msgstr "Usaldusvahemikud on asümptootilised."
+
+msgid "If there are only 2 levels, weighted kappa is equal to unweighted kappa."
+msgstr "Kui tasemeid on ainult 2, on kaalutud kapa võrdne kaalumata kapaga."
+
+msgid "Cohen's kappa requires at least 3 subjects/items."
+msgstr "Coheni kapa nõuab vähemalt 3 katseisikut/objekti."
+
+msgid "Fleiss' kappa"
+msgstr "Fleissi kapa"
+
+msgid "Fleiss' kappa: generalization of Cohen's kappa for two or more raters assigning subjects to nominal categories."
+msgstr ""
+"Fleissi kapa: Coheni kapa üldistus kahele või enamale hindajale, kes "
+"määravad katseisikuid nominaalsetesse kategooriatesse."
+
+msgid "Fleiss' kappa requires nominal or ordinal variables. Remove scale variables or change their type."
+msgstr ""
+"Fleissi kapa nõuab nominaalseid või ordinaalseid tunnuseid. Eemaldage "
+"arvulised tunnused või muutke nende tüüpi."
+
+msgid "Fleiss' kappa requires at least 2 raters/measurements."
+msgstr "Fleissi kapa nõuab vähemalt 2 hindajat/mõõtmist."
+
+msgid "Fleiss' kappa requires at least 3 complete subjects/items (rows without missing ratings). Check whether raters are in columns or rows."
+msgstr ""
+"Fleissi kapa nõuab vähemalt 3 täielikku katseisikut/objekti (puuduvate "
+"hinnanguteta rida). Kontrollige, kas hindajad on veergudes või ridades."
+
+msgid "Fleiss' kappa is not estimable: all ratings fall into a single category."
+msgstr ""
+"Fleissi kapa ei ole hinnatav: kõik hinnangud kuuluvad ühte kategooriasse."
+
+msgid "%1$s Based on listwise complete cases."
+msgstr "%1$s Põhineb kõigi tunnuste osas täielikel vaatlustel."
+
+msgid "Krippendorff's alpha"
+msgstr "Krippendorffi alfa"
+
+msgid "Krippendorff's alpha: reliability coefficient applicable to any number of raters, any scale level (nominal/ordinal/interval/ratio), and incomplete data."
+msgstr ""
+"Krippendorffi alfa: reliaabluskordaja, mida saab kasutada mis tahes arvu "
+"hindajate, mis tahes skaalataseme (nominaalne/ordinaalne/intervall-/"
+"suhteskaala) ja mittetäielike andmete korral."
+
+msgid "Method"
+msgstr "Meetod"
+
+msgid "Krippendorff's alpha is not estimable for these data."
+msgstr "Krippendorffi alfa ei ole nende andmete puhul hinnatav."
+
+msgid "Subjects/items with fewer than two ratings were excluded."
+msgstr "Vähem kui kahe hinnanguga katseisikud/objektid jäeti välja."
+
+msgid "Bootstrap confidence intervals require at least two subjects/items with two or more ratings each."
+msgstr ""
+"Bootstrap-usaldusvahemikud nõuavad vähemalt kaht katseisikut/objekti, millel "
+"mõlemal on kaks või enam hinnangut."
+
+msgid "%1$i of %2$i bootstrap samples could not be computed and were excluded from the CI."
+msgstr ""
+"%1$i bootstrap-valimit %2$i-st ei õnnestunud arvutada ja need jäeti CI-st "
+"välja."
+
+msgid "Kendall's W"
+msgstr "Kendalli W"
+
+msgid "Kendall's coefficient of concordance W: measures agreement of rankings across multiple raters. Ranges from 0 (no agreement) to 1 (perfect concordance). Significance is assessed with the large-sample chi-square test and the F test, which performs better for small samples."
+msgstr ""
+"Kendalli konkordantsikordaja W: mõõdab mitme hindaja järjestuste kooskõla. "
+"Väärtus on vahemikus 0 (kooskõla puudub) kuni 1 (täielik konkordants). "
+"Olulisust hinnatakse suure valimi hii-ruut-testiga ja F-testiga, mis toimib "
+"väikeste valimite puhul paremini."
+
+msgid "Chi-square test"
+msgstr "Hii-ruut-test"
+
+msgid "F test"
+msgstr "F-test"
+
+msgid "Kendall's W requires ordinal or scale variables. Remove nominal variables."
+msgstr ""
+"Kendalli W nõuab ordinaalseid või arvulisi tunnuseid. Eemaldage nominaalsed "
+"tunnused."
+
+msgid "Kendall's W requires at least 2 raters/measurements."
+msgstr "Kendalli W nõuab vähemalt 2 hindajat/mõõtmist."
+
+msgid "Kendall's W requires at least 2 complete subjects/items (rows without missing ratings)."
+msgstr ""
+"Kendalli W nõuab vähemalt 2 täielikku katseisikut/objekti (puuduvate "
+"hinnanguteta rida)."
+
+msgid "Kendall's W cannot be computed: the data contain infinite values."
+msgstr "Kendalli W-d ei saa arvutada: andmed sisaldavad lõpmatuid väärtusi."
+
+msgid "Kendall's W is not estimable: the rankings do not vary."
+msgstr "Kendalli W ei ole hinnatav: järjestused ei varieeru."
+
+msgid "Bootstrap CIs are only available with the tie correction enabled: resampling with replacement introduces ties, which distort the uncorrected coefficient."
+msgstr ""
+"Bootstrap-CI-d on saadaval ainult siis, kui võrdsete astakute korrektsioon "
+"on sisse lülitatud: tagasipanekuga taasvalik tekitab võrdseid astakuid, mis "
+"moonutavad korrigeerimata kordajat."
+
+msgid "Confidence intervals are based on bootstrap."
+msgstr "Usaldusvahemikud põhinevad bootstrapil."
+
+msgid "Chi-square test is valid for large samples only."
+msgstr "Hii-ruut-test kehtib ainult suurte valimite korral."
+
+msgid "The F test is undefined for perfect concordance (W = 1)."
+msgstr "F-test ei ole täieliku konkordantsi (W = 1) korral määratletud."
+
+msgid "The F test is not available for this design: it requires n - 1 - 2/m > 0 (n = subjects/items, m = raters)."
+msgstr ""
+"F-test ei ole selle katseplaani puhul saadaval: see nõuab, et n - 1 - 2/m > "
+"0 (n = katseisikud/objektid, m = hindajad)."
+
+msgid "Ties are present in the ratings, so the uncorrected coefficient may be inaccurate. Consider enabling the tie correction."
+msgstr ""
+"Hinnangutes esineb võrdseid astakuid, seega võib korrigeerimata kordaja olla "
+"ebatäpne. Kaaluge võrdsete astakute korrektsiooni sisselülitamist."
+
+msgid "Warning:"
+msgstr "Hoiatus:"
+
+msgid "Posterior mean"
+msgstr "Järeljaotuse keskmine"
+
+msgid "%s requires at least 2 raters/measurements."
+msgstr "%s nõuab vähemalt 2 hindajat/mõõtmist."
+
+msgid "the pair's ordinal category orders are contradictory or ambiguous"
+msgstr ""
+"paari ordinaalsete kategooriate järjestused on vastuolulised või mitmeti "
+"mõistetavad"
+
+msgid "Fleiss' kappa: chance-corrected agreement with the category proportions pooled over both raters of a pair, for raters that are interchangeable (e.g., different raters per subject). Summarized by the posterior mean and credible interval."
+msgstr ""
+"Fleissi kapa: juhuslikkuse suhtes korrigeeritud kooskõla, mille puhul "
+"kategooriate osakaalud koondatakse üle paari mõlema hindaja; mõeldud "
+"omavahel vahetatavatele hindajatele (nt igal katseisikul erinevad hindajad). "
+"Kokkuvõttena esitatakse järeljaotuse keskmine ja usutavusvahemik."
+
+msgid "Cohen's kappa: chance-corrected agreement between two raters, with each rater's own category proportions. Summarized by the posterior mean and credible interval."
+msgstr ""
+"Coheni kapa: kahe hindaja juhuslikkuse suhtes korrigeeritud kooskõla, mis "
+"kasutab kummagi hindaja enda kategooriate osakaale. Kokkuvõttena esitatakse "
+"järeljaotuse keskmine ja usutavusvahemik."
+
+msgid "%1$s could not be computed for any rater pair: %2$s."
+msgstr "%1$s: ühegi hindajapaari jaoks ei õnnestunud arvutada: %2$s."
+
+msgid "%s%% Credible Interval"
+msgstr "%s%% usutavusvahemik"
+
+msgid "Observed agreement"
+msgstr "Vaadeldud kooskõla"
+
+msgid "Chance agreement"
+msgstr "Juhuslik kooskõla"
+
+msgid "Dirichlet prior with concentration %1$s on each cell of a pair's agreement table; %2$i posterior samples."
+msgstr ""
+"Dirichlet' eeljaotus kontsentratsiooniga %1$s paari kooskõlatabeli igas "
+"lahtris; %2$i järeljaotuse väljavõtet."
+
+msgid "Credible intervals are highest posterior density intervals."
+msgstr "Usutavusvahemikud on järeljaotuse kõrgeima tihedusega vahemikud."
+
+msgid "Chance agreement uses the category proportions pooled over both raters; for two raters this equals Fleiss' kappa and Scott's pi."
+msgstr ""
+"Juhuslik kooskõla kasutab üle mõlema hindaja koondatud kategooriate "
+"osakaale; kahe hindaja korral on see võrdne Fleissi kapa ja Scotti piiga."
+
+msgid "%i posterior samples with undefined kappa (all probability on a single category) were excluded."
+msgstr ""
+"Välja jäeti %i järeljaotuse väljavõtet, mille kapa on määratlemata (kogu "
+"tõenäosus on ühes kategoorias)."
+
+msgid "Posterior Distribution: %s"
+msgstr "Järeljaotus: %s"
+
+msgid "The posterior samples do not vary, so their density cannot be plotted."
+msgstr ""
+"Järeljaotuse väljavõtted ei varieeru, seega ei saa nende tihedust joonistada."
+
+msgid "Density"
+msgstr "Tihedus"
+
+msgid "McDonald's ωₜ"
+msgstr "McDonaldi ωₜ"
+
+msgid "McDonald's ωₕ"
+msgstr "McDonaldi ωₕ"
+
+msgid "The bi-factor model requires at least three items per group factor. Add items to the group or select the second-order or correlated-factors model."
+msgstr ""
+"Bifaktormudel nõuab rühmafaktori kohta vähemalt kolme väidet. Lisage rühma "
+"väiteid või valige teist järku mudel või korreleeritud faktorite mudel."
+
+msgid "The bi-factor model with two group factors requires at least four items in one of the groups. Add an item or select another model."
+msgstr ""
+"Kahe rühmafaktoriga bifaktormudel nõuab, et ühes rühmas oleks vähemalt neli "
+"väidet. Lisage väide või valige teine mudel."
+
+msgid "McDonald's ωₕ is shown only for the second-order and bi-factor models, not the correlated-factors model."
+msgstr ""
+"McDonaldi ωₕ näidatakse ainult teist järku mudeli ja bifaktormudeli, mitte "
+"korreleeritud faktorite mudeli puhul."
+
+msgid "McDonald's ωₕ is not reported because it is not identified with only two group factors: the loadings of the general factor are determined only up to their product, so the data carry no information about it. Assign the items to at least three group factors, or choose the bi-factor model. McDonald's ωₜ is unaffected."
+msgstr ""
+"McDonaldi ωₕ väärtust ei esitata, sest see ei ole ainult kahe rühmafaktori "
+"korral identifitseeritav: üldfaktori laadungid on määratud ainult korrutise "
+"täpsusega, seega ei sisalda andmed selle kohta teavet. Määrake väited "
+"vähemalt kolmele rühmafaktorile või valige bifaktormudel. McDonaldi ωₜ "
+"väärtust see ei mõjuta."
+
+msgid "The bi-factor model does not support items that load on more than one factor. Assign each item to a single factor, or select the second-order or correlated-factors model."
+msgstr ""
+"Bifaktormudel ei toeta väiteid, millel on laadung rohkem kui ühel faktoril. "
+"Määrake iga väide ühele faktorile või valige teist järku mudel või "
+"korreleeritud faktorite mudel."
+
+msgid "Sampling the posterior distribution of the omega coefficients"
+msgstr "Oomega kordajate järeljaotusest väljavõtmine"
+
+msgid "Bayesian Scale Reliability Statistics"
+msgstr "Bayesi skaala reliaabluse statistikud"
+
+msgid "Posterior median"
+msgstr "Järeljaotuse mediaan"
+
+msgid "R-hat"
+msgstr "R-hat"
+
+msgid "Please assign at least two factors with at least three items each."
+msgstr ""
+"Palun määrake vähemalt kaks faktorit, millest igaühes on vähemalt kolm "
+"väidet."
+
+msgid "Please assign at least two factors with at least two items each."
+msgstr ""
+"Palun määrake vähemalt kaks faktorit, millest igaühes on vähemalt kaks "
+"väidet."
+
+msgid "Average interitem correlation"
+msgstr "Väidetevaheline keskmine korrelatsioon"
+
+msgid "Mean"
+msgstr "Keskmine"
+
+msgid "SD"
+msgstr "SD"
+
+msgid "Bayesian Individual Item Reliability Statistics"
+msgstr "Bayesi üksikute väidete reliaabluse statistikud"
+
+msgid "Item"
+msgstr "Väide"
+
+msgid "McDonald's ωₜ (if item dropped)"
+msgstr "McDonaldi ωₜ (kui väide on välja jäetud)"
+
+msgid "McDonald's ωₕ (if item dropped)"
+msgstr "McDonaldi ωₕ (kui väide on välja jäetud)"
+
+msgid "Item-rest correlation"
+msgstr "Väite ja ülejäänud väidete korrelatsioon"
+
+msgid "Empty cells indicate that the model could not be estimated without this item. A bi-factor group would be left with fewer than three items, both groups of a two-group model would be left with only three items, or the refit failed."
+msgstr ""
+"Tühjad lahtrid näitavad, et mudelit ei saanud ilma selle väiteta hinnata. "
+"Bifaktormudeli rühma jääks vähem kui kolm väidet, kahe rühmaga mudeli "
+"mõlemasse rühma jääks ainult kolm väidet või uuesti sobitamine ebaõnnestus."
+
+msgid "Empty cells indicate that the model could not be estimated without this item, for instance because a factor would be left with fewer than two items."
+msgstr ""
+"Tühjad lahtrid näitavad, et mudelit ei saanud ilma selle väiteta hinnata, "
+"näiteks sest faktorisse jääks vähem kui kaks väidet."
+
+msgid "Computing item statistics (refitting the model once per item)"
+msgstr ""
+"Väidete statistikute arvutamine (mudel sobitatakse iga väite kohta üks kord "
+"uuesti)"
+
+msgid "The bounds you entered have been rearranged in increasing order to provide meaningful results."
+msgstr ""
+"Teie sisestatud piirid on sisukate tulemuste saamiseks ümber järjestatud "
+"kasvavas järjekorras."
+
+msgid "Probability that Reliability Coefficient is Larger than %1$.2f and Smaller than %2$.2f"
+msgstr ""
+"Tõenäosus, et reliaabluskordaja on suurem kui %1$.2f ja väiksem kui %2$.2f"
+
+msgid "Posterior"
+msgstr "Järeljaotus"
+
+msgid "Probability"
+msgstr "Tõenäosus"
+
+msgid "Fit Measures of the Factor Model"
+msgstr "Faktormudeli sobivusnäitajad"
+
+msgid "B-SRMR requires at least two paired observations for each pair of items."
+msgstr "B-SRMR nõuab iga väitepaari kohta vähemalt kaht paarisvaatlust."
+
+msgid "%1$s%% CI"
+msgstr "%1$s%% CI"
+
+msgid "Point estimate"
+msgstr "Punkthinnang"
+
+msgid "%1$s lower bound"
+msgstr "%1$s alumine piir"
+
+msgid "%1$s upper bound"
+msgstr "%1$s ülemine piir"
+
+msgid "Relative to cutoff"
+msgstr "Läve suhtes"
+
+msgid "B-LR and B-RMSEA are unavailable with Bayesian imputation. B-SRMR compares the fitted model to the pairwise covariance matrix."
+msgstr ""
+"B-LR ja B-RMSEA pole Bayesi imputeerimise korral saadaval. B-SRMR võrdleb "
+"sobitatud mudelit paarikaupa kovariatsioonimaatriksiga."
+
+msgid "'Relative to cutoff' denotes the posterior probability that the B-RMSEA is smaller than the cutoff of %1$.2f."
+msgstr ""
+"'Läve suhtes' näitab järeltõenäosust, et B-RMSEA on lävest %1$.2f väiksem."
+
+msgid "Posterior Plots"
+msgstr "Järeljaotuste graafikud"
+
+msgid "Convergence Traceplot"
+msgstr "Koonduvuse jäljegraafik"
+
+msgid "Posterior Predictive Check"
+msgstr "Järeljaotuse prognoosi kontroll"
+
+msgid "The posterior predictive check requires at least two paired observations for each pair of items."
+msgstr ""
+"Järeljaotuse prognoosi kontroll nõuab iga väitepaari kohta vähemalt kaht "
+"paarisvaatlust."
+
+msgid "Eigenvalue"
+msgstr "Omaväärtus"
+
+msgid "Eigenvalue No."
+msgstr "Omaväärtuse nr"
+
+msgid "Standard errors could not be computed for this model, so no confidence intervals are reported."
+msgstr ""
+"Selle mudeli standardvigu ei õnnestunud arvutada, seega usaldusvahemikke ei "
+"esitata."
+
+msgid "Standard errors could not be computed, so no confidence intervals are reported. The factor model is probably not identified."
+msgstr ""
+"Standardvigu ei õnnestunud arvutada, seega usaldusvahemikke ei esitata. "
+"Faktormudel ei ole tõenäoliselt identifitseeritav."
+
+msgid "The factor model solution is inadmissible, for example because of a negative variance estimate. The coefficients may fall outside the interval [0, 1]."
+msgstr ""
+"Faktormudeli lahend ei ole lubatav, näiteks negatiivse dispersioonihinnangu "
+"tõttu. Kordajad võivad jääda väljapoole vahemikku [0, 1]."
+
+msgid "The factor model did not converge, so the coefficients cannot be interpreted. Consider a different model, or check the items assigned to each factor."
+msgstr ""
+"Faktormudel ei koondunud, seega ei saa kordajaid tõlgendada. Kaaluge "
+"teistsugust mudelit või kontrollige igale faktorile määratud väiteid."
+
+msgid "Bootstrapping the omega coefficients"
+msgstr "Oomega kordajate bootstrap"
+
+msgid "Frequentist Scale Reliability Statistics"
+msgstr "Klassikalised skaala reliaabluse statistikud"
+
+msgid "%1$i of %2$i bootstrap samples did not converge and were excluded from the interval."
+msgstr ""
+"%1$i bootstrap-valimit %2$i-st ei koondunud ja need jäeti vahemikust välja."
+
+msgid "Frequentist Individual Item Reliability Statistics"
+msgstr "Klassikalised üksikute väidete reliaabluse statistikud"
+
+msgid "Empty cells indicate that the model could not be estimated without this item, for instance because a bi-factor group would be left with fewer than three items."
+msgstr ""
+"Tühjad lahtrid näitavad, et mudelit ei saanud ilma selle väiteta hinnata, "
+"näiteks sest bifaktormudeli rühma jääks vähem kui kolm väidet."
+
+msgid "No confidence intervals are reported for the if-item-dropped coefficients."
+msgstr "Väite väljajätmise kordajate kohta usaldusvahemikke ei esitata."
+
+msgid "The factor model solution was inadmissible when dropping the following items: %s. These coefficients may fall outside the interval [0, 1]."
+msgstr ""
+"Faktormudeli lahend ei olnud lubatav järgmiste väidete väljajätmisel: %s. "
+"Need kordajad võivad jääda väljapoole vahemikku [0, 1]."
+
+msgid "Fit measure"
+msgstr "Sobivusnäitaja"
+
+msgid "Value"
+msgstr "Väärtus"
+
+msgid "The fit measures could not be computed for this factor model."
+msgstr "Selle faktormudeli sobivusnäitajaid ei õnnestunud arvutada."
+
+msgid "χ²"
+msgstr "χ²"
+
+msgid "df"
+msgstr "df"
+
+msgid "p"
+msgstr "p"
+
+msgid "CFI"
+msgstr "CFI"
+
+msgid "TLI"
+msgstr "TLI"
+
+msgid "RMSEA"
+msgstr "RMSEA"
+
+msgid "RMSEA 90%% CI lower"
+msgstr "RMSEA 90%% CI alumine"
+
+msgid "RMSEA 90%% CI upper"
+msgstr "RMSEA 90%% CI ülemine"
+
+msgid "RMSEA p-value"
+msgstr "RMSEA p-väärtus"
+
+msgid "AIC"
+msgstr "AIC"
+
+msgid "BIC"
+msgstr "BIC"
+
+msgid "SRMR"
+msgstr "SRMR"
+
+msgid "SRMR 90%% CI lower"
+msgstr "SRMR 90%% CI alumine"
+
+msgid "SRMR 90%% CI upper"
+msgstr "SRMR 90%% CI ülemine"
+
+msgid "SRMR p-value"
+msgstr "SRMR p-väärtus"
+
+msgid "Standardized Factor Loadings"
+msgstr "Standarditud faktorlaadungid"
+
+msgid "Item Loadings"
+msgstr "Väidete laadungid"
+
+msgid "General"
+msgstr "Üldine"
+
+msgid "Group Factor Loadings on the General Factor"
+msgstr "Rühmafaktorite laadungid üldfaktoril"
+
+msgid "Factor"
+msgstr "Faktor"
+
+msgid "Loading"
+msgstr "Laadung"
+
+msgid "Split-half coefficient"
+msgstr "Testi poolitamise kordaja"
+
+msgid "Variance"
+msgstr "Dispersioon"
+
+msgid "%1$s Of the observations, %2$1.f complete cases were used."
+msgstr "%1$s Vaatlustest kasutati %2$1.f täielikku."
+
+msgid "%s Of the observations, pairwise complete cases were used."
+msgstr "%s Vaatlustest kasutati paarikaupa täielikke."
+
+msgid "Sampling the posterior covariance matrix for either one of [alpha, lambda2, lambda6, glb] failed. Try changing to 'Exclude cases listwise' in 'Advanced Options'"
+msgstr ""
+"Kovariatsioonimaatriksi järeljaotusest väljavõtmine ebaõnnestus ühe järgmise "
+"kordaja puhul: [alpha, lambda2, lambda6, glb]. Proovige valida jaotises "
+"'Täpsemad valikud' 'Jäta vaatlused välja täielikult'"
+
+msgid "Sampling the posterior covariance matrix for either one of [alpha, lambda2, lambda6, glb] failed."
+msgstr ""
+"Kovariatsioonimaatriksi järeljaotusest väljavõtmine ebaõnnestus ühe järgmise "
+"kordaja puhul: [alpha, lambda2, lambda6, glb]."
+
+msgid "Sampling the posterior factor model for omega failed. Try changing to 'Exclude cases listwise' in 'Advanced Options'"
+msgstr ""
+"Oomega faktormudeli järeljaotusest väljavõtmine ebaõnnestus. Proovige valida "
+"jaotises 'Täpsemad valikud' 'Jäta vaatlused välja täielikult'"
+
+msgid "Sampling the posterior null model failed."
+msgstr "Nullmudeli järeljaotusest väljavõtmine ebaõnnestus."
+
+msgid "Bayesian posterior estimates and credible intervals for all selected scale reliability coefficients."
+msgstr ""
+"Kõigi valitud skaala reliaabluskordajate Bayesi järeljaotuse hinnangud ja "
+"usutavusvahemikud."
+
+msgid "Posterior %s"
+msgstr "Järeljaotuse %s"
+
+msgid "ESS"
+msgstr "ESS"
+
+msgid "Bayesian item-level reliability: posterior estimates of the scale coefficient if each item were dropped, and item-rest correlations."
+msgstr ""
+"Bayesi reliaablus väidete tasemel: skaala kordaja järeljaotuse hinnangud iga "
+"väite väljajätmise korral ning väite ja ülejäänud väidete korrelatsioonid."
+
+msgid "%s (if item dropped)"
+msgstr "%s (kui väide on välja jäetud)"
+
+msgid "%s Please enter at least 3 variables for the if item dropped statistics."
+msgstr "%s Väite väljajätmise statistikute jaoks sisestage vähemalt 3 tunnust."
+
+msgid "With two items, different factor loadings can fit the same covariance and imply different values of McDonald's omega. The prior determines the relative support for these values."
+msgstr ""
+"Kahe väite korral võivad erinevad faktorlaadungid sobida sama "
+"kovariatsiooniga ja anda McDonaldi oomegale erinevad väärtused. Eeljaotus "
+"määrab, kui palju neid väärtusi üksteisega võrreldes toetatakse."
+
+msgid "Posterior and prior probability that each reliability coefficient falls within the specified interval."
+msgstr ""
+"Järel- ja eeltõenäosus, et iga reliaabluskordaja jääb määratud vahemikku."
+
+msgid "Prior"
+msgstr "Eeljaotus"
+
+msgid "Fit Measures for the Single-Factor Model"
+msgstr "Ühe faktori mudeli sobivusnäitajad"
+
+msgid "B-LR and B-SRMR are evaluated at the posterior mean model parameters."
+msgstr ""
+"B-LR ja B-SRMR arvutatakse mudeli parameetrite järeljaotuse keskmiste juures."
+
+msgid "Bayesian fit indices for the single-factor model underlying McDonald's omega."
+msgstr ""
+"McDonaldi oomega aluseks oleva ühe faktori mudeli Bayesi sobivusindeksid."
+
+msgid "%s lower bound"
+msgstr "%s alumine piir"
+
+msgid "%s upper bound"
+msgstr "%s ülemine piir"
+
+msgid "At posterior mean parameters"
+msgstr "Parameetrite järeljaotuse keskmiste juures"
+
+msgid "B-LR, B-RMSEA, B-CFI, and B-TLI are unavailable with Bayesian imputation. B-SRMR compares the fitted model to the pairwise covariance matrix."
+msgstr ""
+"B-LR, B-RMSEA, B-CFI ja B-TLI pole Bayesi imputeerimise korral saadaval. B-"
+"SRMR võrdleb sobitatud mudelit paarikaupa kovariatsioonimaatriksiga."
+
+msgid "'Relative to cutoff'-row denotes the probability that the B-RMSEA is smaller than\n                         the corresponding cutoff and the probabilities that the B-CFI/TLI are larger than the\n                         corresponding cutoff."
+msgstr ""
+"Rida 'Läve suhtes' näitab tõenäosust, et B-RMSEA on vastavast lävest "
+"väiksem,\n"
+"                         ja tõenäosusi, et B-CFI/TLI on vastavast\n"
+"                         lävest suuremad."
+
+msgid "Standardized Loadings of the Single-Factor Model"
+msgstr "Ühe faktori mudeli standarditud laadungid"
+
+msgid "Posterior estimates of standardized factor loadings from the single-factor model."
+msgstr ""
+"Ühe faktori mudeli standarditud faktorlaadungite järeljaotuse hinnangud."
+
+msgid "Standardized loading"
+msgstr "Standarditud laadung"
+
+msgid "Posterior density plots for each selected reliability coefficient, with optional prior overlay and shading of the posterior probability region; the credible interval is shown as a separate error bar."
+msgstr ""
+"Iga valitud reliaabluskordaja järeljaotuse tihedusgraafikud, millele saab "
+"lisada eeljaotuse ja varjutada järeltõenäosuse piirkonna; usutavusvahemikku "
+"näidatakse eraldi veapiirina."
+
+msgid "If Item Dropped Posterior Plots"
+msgstr "Järeljaotuste graafikud väite väljajätmise korral"
+
+msgid "Ridgeline plots showing the posterior distribution of each reliability coefficient when each item is dropped."
+msgstr ""
+"Harjagraafikud, mis näitavad iga reliaabluskordaja järeljaotust iga väite "
+"väljajätmise korral."
+
+msgid "Please enter at least 3 variables for the if item dropped plot"
+msgstr "Väite väljajätmise graafiku jaoks sisestage vähemalt 3 tunnust"
+
+msgid "KLD ordering failed because two variables have perfect correlation"
+msgstr ""
+"KLD järgi järjestamine ebaõnnestus, sest kahe tunnuse korrelatsioon on "
+"täielik"
+
+msgid "Item Dropped"
+msgstr "Välja jäetud väide"
+
+msgid "Posterior Predictive Check Omega"
+msgstr "Järeljaotuse prognoosi kontroll: oomega"
+
+msgid "Posterior predictive check: observed eigenvalues of the covariance matrix compared against the model-implied posterior distribution to assess single-factor model fit."
+msgstr ""
+"Järeljaotuse prognoosi kontroll: kovariatsioonimaatriksi vaadeldud "
+"omaväärtusi võrreldakse mudelist tuleneva järeljaotusega, et hinnata ühe "
+"faktori mudeli sobitusastet."
+
+msgid "Traceplots of MCMC samples per chain over iterations to assess sampler convergence and mixing."
+msgstr ""
+"MCMC-väljavõtete jäljegraafikud iga ahela kohta iteratsioonide lõikes, et "
+"hinnata valimigeneraatori koonduvust ja segunemist."
+
+msgid "Iterations"
+msgstr "Iteratsioonid"
+
+msgid "%1$s%2$s"
+msgstr "%1$s%2$s"
+
+msgid "The parametric bootstrap draws from a normal distribution with the covariance matrix of the items, but the pairwise covariance matrix of these data is not positive definite. Choose the non-parametric bootstrap, or 'Delete listwise' under 'Missing Values'."
+msgstr ""
+"Parameetriline bootstrap võtab valimid normaaljaotusest, mille "
+"kovariatsioonimaatriks on väidete kovariatsioonimaatriks, kuid nende andmete "
+"paarikaupa kovariatsioonimaatriks ei ole positiivselt määratud. Valige "
+"mitteparameetriline bootstrap või jaotises 'Puuduvad väärtused' 'Täielik "
+"väljajätmine'."
+
+msgid "Omega calculation with CFA failed.\n                                                    Try changing to PFA in 'Advanced Options'."
+msgstr ""
+"Oomega arvutamine CFA-ga ebaõnnestus.\n"
+"                                                    Proovige valida jaotises "
+"'Täpsemad valikud' PFA."
+
+msgid "Omega bootstrapped interval calculation with CFA failed.\n                                                        Try changing to PFA in 'Advanced Options'."
+msgstr ""
+"Oomega bootstrap-vahemiku arvutamine CFA-ga ebaõnnestus.\n"
+"                                                        Proovige valida "
+"jaotises 'Täpsemad valikud' PFA."
+
+msgid "Omega calculation with PFA failed."
+msgstr "Oomega arvutamine PFA-ga ebaõnnestus."
+
+msgid "The analytic confidence interval is not available for coefficient omega obtained with PFA. Change to 'Bootstrapped' in Advanced Options."
+msgstr ""
+"PFA-ga saadud oomega kordaja analüütiline usaldusvahemik ei ole saadaval. "
+"Valige jaotises Täpsemad valikud 'Bootstrap-vahemik'."
+
+msgid "Omega interval calculation with PFA failed."
+msgstr "Oomega vahemiku arvutamine PFA-ga ebaõnnestus."
+
+msgid "The analytic confidence interval is not available for coefficient alpha/lambda2 when data contain missings and pairwise complete observations are used. Try changing to 'Delete listwise' within 'Advanced Options'."
+msgstr ""
+"Alfa/lambda2 kordaja analüütiline usaldusvahemik ei ole saadaval, kui "
+"andmetes on puuduvaid väärtusi ja kasutatakse paarikaupa täielikke vaatlusi. "
+"Proovige valida jaotises 'Täpsemad valikud' 'Täielik väljajätmine'."
+
+msgid "The analytic confidence interval is not available for the average interitem correlation when data contain missings and pairwise complete observations are used. Try changing to 'Delete listwise' within 'Advanced Options'."
+msgstr ""
+"Väidetevahelise keskmise korrelatsiooni analüütiline usaldusvahemik ei ole "
+"saadaval, kui andmetes on puuduvaid väärtusi ja kasutatakse paarikaupa "
+"täielikke vaatlusi. Proovige valida jaotises 'Täpsemad valikud' 'Täielik "
+"väljajätmine'."
+
+msgid "Omega item dropped statistics with CFA failed."
+msgstr "Väite väljajätmise oomega statistikute arvutamine CFA-ga ebaõnnestus."
+
+msgid "Omega with PFA could not be estimated after dropping some items."
+msgstr "PFA-ga oomegat ei õnnestunud pärast mõne väite väljajätmist hinnata."
+
+msgid "Analytic confidence intervals are unavailable for omega with PFA when an item is dropped. Select 'Bootstrapped interval' in Advanced Options."
+msgstr ""
+"PFA-ga oomega analüütilised usaldusvahemikud pole väite väljajätmise korral "
+"saadaval. Valige jaotises Täpsemad valikud 'Bootstrap-vahemik'."
+
+msgid "Bootstrap confidence intervals for omega with PFA could not be calculated after dropping some items."
+msgstr ""
+"PFA-ga oomega bootstrap-usaldusvahemikke ei õnnestunud pärast mõne väite "
+"väljajätmist arvutada."
+
+msgid "The analytic confidence interval not available for coefficient alpha/lambda2 when data contain missings and pairwise complete observations are used. Try changing to 'Delete listwise' within 'Advanced Options'."
+msgstr ""
+"Alfa/lambda2 kordaja analüütiline usaldusvahemik ei ole saadaval, kui "
+"andmetes on puuduvaid väärtusi ja kasutatakse paarikaupa täielikke vaatlusi. "
+"Proovige valida jaotises 'Täpsemad valikud' 'Täielik väljajätmine'."
+
+msgid "Frequentist point estimates, standard errors, and confidence intervals for all selected scale reliability coefficients."
+msgstr ""
+"Kõigi valitud skaala reliaabluskordajate klassikalised punkthinnangud, "
+"standardvead ja usaldusvahemikud."
+
+msgid "Std. Error"
+msgstr "Standardviga"
+
+msgid "Reverse scoring used the fixed range %1$s to %2$s."
+msgstr "Pööratud skoorimisel kasutati fikseeritud vahemikku %1$s kuni %2$s."
+
+msgid "Reverse scoring used each reverse-scored item's observed minimum and maximum."
+msgstr ""
+"Pööratud skoorimisel kasutati iga pööratult skooritava väite vaadeldud "
+"miinimumi ja maksimumi."
+
+msgid "Item-level reliability: for each item, the scale reliability coefficient if that item were dropped, and the item-rest correlation."
+msgstr ""
+"Reliaablus väidete tasemel: iga väite kohta skaala reliaabluskordaja selle "
+"väite väljajätmise korral ning väite ja ülejäänud väidete korrelatsioon."
+
+msgid "Fit Measures of Single Factor Model Fit"
+msgstr "Ühe faktori mudeli sobivusnäitajad"
+
+msgid "Fit indices of the single-factor model underlying McDonald's omega, including chi-square, RMSEA, and SRMR."
+msgstr ""
+"McDonaldi oomega aluseks oleva ühe faktori mudeli sobivusindeksid, sh hii-"
+"ruut, RMSEA ja SRMR."
+
+msgid "Standardized factor loadings from the single-factor model used to estimate McDonald's omega."
+msgstr ""
+"McDonaldi oomega hindamiseks kasutatud ühe faktori mudeli standarditud "
+"faktorlaadungid."
+
+msgid "Scale scores and rest scores need at least %1$i observations without missing values, but only %2$i of %3$i are complete."
+msgstr ""
+"Skaala skooride ja ülejäänud väidete skooride jaoks on vaja vähemalt %1$i "
+"puuduvate väärtusteta vaatlust, kuid täielikke on ainult %2$i vaatlust %3$i-"
+"st."
+
+msgid "Scale scores and rest scores are only computed for the %1$i of %2$i observations without missing values."
+msgstr ""
+"Skaala skoorid ja ülejäänud väidete skoorid arvutatakse ainult %1$i "
+"puuduvate väärtusteta vaatluse kohta (kokku on vaatlusi %2$i)."
+
+msgid "Too few MCMC samples will remain after the removal of the burnin samples and thinning,\n                     please increase No.samples."
+msgstr ""
+"Pärast sissetöötamise väljavõtete eemaldamist ja hõrendamist jääb MCMC-"
+"väljavõtteid liiga väheks,\n"
+"                     palun suurendage väljavõtete arvu."
+
+msgid "%1$sVariables %2$s and %3$s correlated perfectly."
+msgstr "%1$sTunnused %2$s ja %3$s on täielikult korreleeritud."
+
+msgid "The following items have values outside the fixed reverse-scoring range: %1$s."
+msgstr ""
+"Järgmistel väidetel on väärtusi väljaspool pööratud skoorimise fikseeritud "
+"vahemikku: %1$s."
+
+msgid "Please enter at least 2 variables to do an analysis."
+msgstr "Analüüsi tegemiseks sisestage vähemalt 2 tunnust."
+
+msgid "Split-half requires at least %1$i complete observations for the items in the split."
+msgstr ""
+"Testi poolitamine nõuab jaotuse väidete puhul vähemalt %1$i täielikku "
+"vaatlust."
+
+msgid "Split-half could not be estimated from the two half scores."
+msgstr ""
+"Testi poolitamise kordajat ei õnnestunud kahe poole skooride põhjal hinnata."
+
+msgid "The following variables have labels that are not numbers: %1$s. The items must be numerically coded (e.g., 0/1 or 1-5). Please change the labels to numbers in the label editor of the Data tab, or recode the variables."
+msgstr ""
+"Järgmiste tunnuste sildid ei ole arvud: %1$s. Väited peavad olema arvuliselt "
+"kodeeritud (nt 0/1 või 1–5). Palun muutke sildid vahekaardi Andmed siltide "
+"redaktoris arvudeks või kodeerige tunnused ümber."
+
+msgid "For the Lord generalized method, the test could not be split in equally sized parts with more than 1 item per part. Consider adding or removing items."
+msgstr ""
+"Lordi üldistatud meetodi jaoks ei saanud testi jagada võrdse suurusega "
+"osadeks, milles oleks rohkem kui 1 väide. Kaaluge väidete lisamist või "
+"eemaldamist."
+
+msgid "%1$s (values %2$s)"
+msgstr "%1$s (väärtused %2$s)"
+
+msgid "The binary items are not coded with the same two numbers: %1$s. Please use the same two numbers for all binary items (e.g., 0 and 1) in the label editor of the Data tab."
+msgstr ""
+"Binaarsed väited ei ole kodeeritud samade kahe arvuga: %1$s. Palun kasutage "
+"vahekaardi Andmed siltide redaktoris kõigi binaarsete väidete jaoks samu "
+"kahte arvu (nt 0 ja 1)."
+
+msgid "The items are dichotomous with the values %1$s and %2$s."
+msgstr "Väited on dihhotoomsed väärtustega %1$s ja %2$s."
+
+msgid "The items are dichotomous with the values %1$s and %2$s; where the method needs 0/1 items, %1$s is treated as 0 and %2$s as 1."
+msgstr ""
+"Väited on dihhotoomsed väärtustega %1$s ja %2$s; kui meetod vajab 0/1-"
+"väiteid, käsitletakse väärtust %1$s 0-na ja väärtust %2$s 1-na."
+
+msgid "The sum scores are computed from the item values as they are coded (observed values from %1$s to %2$s)."
+msgstr ""
+"Summaskoorid arvutatakse väidete väärtustest nii, nagu need on kodeeritud "
+"(vaadeldud väärtused %1$s kuni %2$s)."
+
+msgid "Standard error of measurement results for the selected methods."
+msgstr "Mõõtmise standardvea tulemused valitud meetodite puhul."
+
+msgid "The Lord, Keats, and Lord generalized method are only available for binary data."
+msgstr ""
+"Lordi, Keatsi ja Lordi üldistatud meetod on saadaval ainult binaarsete "
+"andmete puhul."
+
+msgid "Standard Error of Measurement"
+msgstr "Mõõtmise standardviga"
+
+msgid "Conditional standard error of measurement (SEM) for each sum score using the selected method(s). The unconditional SEM is also shown."
+msgstr ""
+"Iga summaskoori tinglik mõõtmise standardviga (SEM) valitud meetodi või "
+"meetodite järgi. Näidatakse ka tingimatut SEM-i."
+
+msgid "Sum Score"
+msgstr "Summaskoor"
+
+msgid "Unconditional SEM"
+msgstr "Tingimatu SEM"
+
+msgid "Counts"
+msgstr "Arv"
+
+msgid "%1$s The unconditional SEM value equals %2$1.3f."
+msgstr "%1$s Tingimatu SEM-i väärtus on %2$1.3f."
+
+msgid "%1$s A conditional SEM of zero means that no variation was observed within that score group, which typically happens at the lowest and highest possible sum score; it does not indicate perfect measurement precision."
+msgstr ""
+"%1$s Null-väärtusega tinglik SEM tähendab, et selles skoorirühmas "
+"varieeruvust ei täheldatud; tavaliselt juhtub see väikseima ja suurima "
+"võimaliku summaskoori korral. See ei tähenda täiuslikku mõõtmistäpsust."
+
+msgid "Sum Score CI Table"
+msgstr "Summaskooride CI tabel"
+
+msgid "Confidence intervals for the true score at each sum score level, computed from the conditional SEM."
+msgstr ""
+"Tegeliku skoori usaldusvahemikud iga summaskoori tasemel, arvutatud tingliku "
+"SEM-i põhjal."
+
+msgid "No confidence interval is reported where the conditional SEM equals zero."
+msgstr "Kui tinglik SEM võrdub nulliga, usaldusvahemikku ei esitata."
+
+msgid "Estimating the %1$s method failed. If possible, you might try changing the method's parameters."
+msgstr ""
+"Hindamine meetodiga %1$s ebaõnnestus. Võimaluse korral proovige muuta "
+"meetodi parameetreid."
+
+msgid "The %1$s method could not form a score group of at least %2$i observations. The number of complete responses is %3$i."
+msgstr ""
+"Meetodiga %1$s ei õnnestunud moodustada skoorirühma, milles oleks vähemalt "
+"%2$i vaatlust. Täielike vastuste arv on %3$i."
+
+msgid "Histogram of Counts per Sum Score Group"
+msgstr "Summaskoori rühmade sageduste histogramm"
+
+msgid "Distribution of participants across sum score groups."
+msgstr "Osalejate jaotus summaskoori rühmade lõikes."
+
+msgid "Point Plots"
+msgstr "Punktgraafikud"
+
+msgid "Conditional SEM plotted as a function of sum score for each selected method."
+msgstr "Tinglik SEM summaskoori funktsioonina iga valitud meetodi puhul."
+
+msgid "SEM"
+msgstr "SEM"
+
+msgid "Combined Plot"
+msgstr "Ühendatud graafik"
+
+msgid "Overlay of all selected methods' conditional SEM across the full range of sum scores."
+msgstr ""
+"Kõigi valitud meetodite tinglik SEM üksteise peal kogu summaskooride "
+"vahemikus."
+
+msgid "Sum Score CI Plots"
+msgstr "Summaskooride CI graafikud"
+
+msgid "True-score confidence interval plotted against sum score for each selected method."
+msgstr ""
+"Tegeliku skoori usaldusvahemik summaskoori suhtes iga valitud meetodi puhul."
+
+msgid "True Score Estimate"
+msgstr "Tegeliku skoori hinnang"
+
+msgid "The following item correlated negatively with the scale: %s. "
+msgid_plural "The following items correlated negatively with the scale: %s. "
+msgstr[0] "Järgmine väide on skaalaga negatiivselt korreleeritud: %s. "
+msgstr[1] "Järgmised väited on skaalaga negatiivselt korreleeritud: %s. "
+
+msgid "The following item was reverse scaled: %s. "
+msgid_plural "The following items were reverse scaled: %s. "
+msgstr[0] "Järgmise väite skaala pöörati ümber: %s. "
+msgstr[1] "Järgmiste väidete skaala pöörati ümber: %s. "
