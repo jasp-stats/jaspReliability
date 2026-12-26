@@ -6,6 +6,12 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Language: zh_Hant\n"
 "X-Qt-Contexts: true\n"
+"PO-Revision-Date: 2026-12-20 09:10+0000\n"
+"Last-Translator: 陳正昌 <chencc99@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
+"projects/jasp/jaspreliability-qml/zh_Hant/>\n"
+"Language: zh_Hant\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgctxt "Description|"
 msgid "Reliability"
@@ -35,7 +41,6 @@ msgctxt "Description|"
 msgid "Bland-Altman Plots"
 msgstr "Bland-Altman圖"
 
-#, fuzzy
 msgctxt "BlandAltman|"
 msgid "Measurement Pairs"
 msgstr "測量配對"
@@ -48,7 +53,6 @@ msgctxt "BlandAltman|"
 msgid "Shading"
 msgstr "陰影"
 
-#, fuzzy
 msgctxt "BlandAltman|"
 msgid "Use colour"
 msgstr "使用顏色"
@@ -87,7 +91,6 @@ msgctxt "IntraclassCorrelation|"
 msgid "Confidence Interval"
 msgstr "信賴區間"
 
-#, fuzzy
 msgctxt "RaterAgreement|"
 msgid "Variables"
 msgstr "變項"
@@ -100,7 +103,6 @@ msgctxt "RaterAgreement|"
 msgid "Unweighted"
 msgstr "未加權"
 
-#, fuzzy
 msgctxt "RaterAgreement|"
 msgid "Weighted"
 msgstr "加權"
@@ -161,7 +163,6 @@ msgctxt "Description|"
 msgid "Standard Error of Measurement"
 msgstr "測量標準誤"
 
-#, fuzzy
 msgctxt "StandardErrorOfMeasurement|"
 msgid "Variables"
 msgstr "變項"
@@ -423,7 +424,6 @@ msgstr ""
 "測量 2 位或以上評分者在名義類別上的一致性。將 Cohen's kappa 推廣至多位評分者"
 "的情況。"
 
-#, fuzzy
 msgctxt "RaterAgreement|"
 msgid "Advanced Options"
 msgstr "進階選項"
@@ -432,7 +432,6 @@ msgctxt "RaterAgreement|"
 msgid "Options for confidence intervals and bootstrap settings."
 msgstr "信賴區間與拔靴法設定選項。"
 
-#, fuzzy
 msgctxt "RaterAgreement|"
 msgid "Confidence interval"
 msgstr "信賴區間"
@@ -636,12 +635,10 @@ msgstr ""
 "用於估計信度係數的因子模型。McDonald's ω_h（一般/群組共同信度）僅適用於二階與"
 "雙因子模型。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Analysis"
 msgstr "分析"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Credible interval"
 msgstr "可信區間"
@@ -702,38 +699,32 @@ msgid ""
 "Pearson correlation between each item and the sum of the remaining items."
 msgstr "每個題項與其餘題項總分之間的 Pearson 相關。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Plot Posteriors"
-msgstr "圖示事後機率"
+msgstr "繪製後驗分配圖"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Display posterior density plots for the reliability coefficients."
 msgstr "顯示信度係數的後驗密度圖。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Fix range to 0-1"
 msgstr "將數值限制在 0 與 1 之間"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
 "Fix the x-axis of the posterior plots to [0, 1] for easier comparison "
 "between coefficients."
 msgstr "將後驗圖的 X 軸固定為 [0, 1]，以便比較不同信度係數之間的分布。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Display Priors"
-msgstr "顯示事前機率"
+msgstr "顯示先驗機率"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Add the prior distribution to the posterior density plot."
-msgstr "將先驗分布加入後驗密度圖中。"
+msgstr "將先驗分配加入後驗密度圖。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Probability for:"
 msgstr "機率："
@@ -748,7 +739,6 @@ msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Lower bound of the reliability interval."
 msgstr "信度區間的下界。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "< Reliability <"
 msgstr "<信度 <"
@@ -757,12 +747,10 @@ msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Upper bound of the reliability interval."
 msgstr "信度區間的上界。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Shade posterior region in plot"
 msgstr "在圖中顯示事後機率區"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
 "Shade the posterior region corresponding to the probability interval in the "
@@ -773,10 +761,9 @@ msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Model fit"
 msgstr "模型配適"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Posterior predictive check"
-msgstr "事後預測檢查"
+msgstr "後驗預測檢核"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
@@ -786,10 +773,9 @@ msgstr ""
 "因子模型配適之圖形檢核：將觀察共變異矩陣的特徵值與模型隱含之後驗分布進行比"
 "較。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Fit measures"
-msgstr "配適度量數"
+msgstr "配適指標"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
@@ -816,12 +802,10 @@ msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ")"
 msgstr ")"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Reverse-Scaled Items"
 msgstr "反向題"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Normal-Scaled Items"
 msgstr "正向題"
@@ -830,7 +814,6 @@ msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Items assigned here are recoded (reverse-scored) before the analysis."
 msgstr "指派到此處的題項會在分析前重新編碼（反向計分）。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Priors"
 msgstr "先驗"
@@ -849,7 +832,6 @@ msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Residual variances: Inverse gamma"
 msgstr "殘差變異數：逆伽瑪"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "shape"
 msgstr "形狀"
@@ -859,10 +841,9 @@ msgid ""
 "Shape parameter of the inverse gamma prior on the item residual variances."
 msgstr "題項殘差變異數之逆伽瑪先驗的形狀參數。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "scale"
-msgstr "量尺"
+msgstr "量表"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
@@ -873,7 +854,6 @@ msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Loadings: Normal"
 msgstr "負載：常態"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "mean"
 msgstr "平均數"
@@ -957,12 +937,10 @@ msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "MCMC Options"
 msgstr "MCMC 選項"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "MCMC parameters"
 msgstr "MCMC 參數"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "No. samples"
 msgstr "樣本數"
@@ -971,76 +949,62 @@ msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Total number of MCMC samples per chain, including burn-in."
 msgstr "每條 MCMC 鏈的樣本總數，包括燒入期。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "No. burnin samples"
 msgstr "預燃樣本數"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Initial samples discarded while the chain converges to the posterior."
 msgstr "在鏈（chain）收斂至後驗分布之前，捨棄的初始樣本數。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Thinning"
 msgstr "資料瘦身"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
 "Keep every k-th sample to reduce autocorrelation. A value of 1 keeps all "
 "samples."
-msgstr ""
-"每隔 k 個樣本保留 1 個樣本，以降低自相關。數值為 1 時，表示保留所有樣本。"
+msgstr "每隔 k 個樣本保留 1 個樣本，以降低自相關。數值為 1 時，表示保留所有樣本。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "No. chains"
-msgstr "鍊數"
+msgstr "鏈數"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
 "Number of independent MCMC chains. Multiple chains enable R-hat convergence "
 "diagnostics."
 msgstr "獨立 MCMC 鏈（chains）的數量。多條鏈可用於進行 R-hat 收斂診斷。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Diagnostics"
 msgstr "診斷指標"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "R-hat"
 msgstr "R-hat 向量"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
 "Potential scale reduction factor. Values close to 1 (< 1.1) indicate "
 "convergence across chains."
 msgstr "潛在尺度縮減因子。數值接近 1（< 1.1）表示不同 MCMC 鏈之間已達到收斂。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Traceplots"
 msgstr "描線圖"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
 "Plot of sampled values per chain over iterations. Well-mixed chains indicate "
 "convergence."
 msgstr "各 MCMC 鏈隨迭代次數變化之抽樣值圖。鏈之間充分混合表示模型已達收斂。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Repeatability"
 msgstr "可重複性"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Set seed"
 msgstr "設定隨機種子"
@@ -1050,12 +1014,10 @@ msgid ""
 "Fix the random number generator seed to make the MCMC results reproducible."
 msgstr "固定隨機數產生器的種子，使 MCMC 結果可重現。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Samples"
 msgstr "樣本"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Disable saving samples"
 msgstr "不使用節省樣本功能"
@@ -1068,58 +1030,48 @@ msgstr ""
 "勾選後，MCMC 樣本不會儲存在輸出檔案中。可縮小檔案大小，但重新執行分析或變更選"
 "項時需重新抽樣。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Advanced Options"
 msgstr "進階選項"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Posterior Point Estimate"
 msgstr "後驗點估計值"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
 "Whether to report the posterior mean or median as the point estimate in the "
 "tables."
 msgstr "選擇在表格中報告後驗平均數或後驗中位數作為點估計值。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Mean"
 msgstr "平均數"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Median"
 msgstr "中位數"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Missing Values"
 msgstr "遺漏值"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
 "Bayesian imputation treats missing values as unknown parameters sampled from "
 "the posterior; listwise deletion removes any row with a missing value."
 msgstr ""
-"貝葉斯插補法將缺失值視為未知參數，並從後驗分布中抽樣估計；整列刪除法則移除任"
-"何包含缺失值的資料列。"
+"貝氏插補法將缺失值視為未知參數，並從後驗分布中抽樣估計；整列刪除法則移除任何"
+"包含缺失值的資料列。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Bayesian imputation"
 msgstr "貝氏插補"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Exclude cases listwise"
 msgstr "完全排除法"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Variables"
 msgstr "變項"
@@ -1130,12 +1082,10 @@ msgid ""
 "variables."
 msgstr "納入信度分析的題項/變項。必須為尺度型變項。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Analysis"
 msgstr "分析"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Scale Statistics"
 msgstr "量表統計量"
@@ -1146,12 +1096,10 @@ msgid ""
 "scale."
 msgstr "針對整個量表計算的信度係數與描述統計量。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Credible interval"
 msgstr "可信區間"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Width of the credible interval for scale reliability statistics."
 msgstr "量表信度統計量之可信區間寬度。"
@@ -1160,7 +1108,6 @@ msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "McDonald's ω"
 msgstr "McDonald's ω"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "McDonald's omega for unidimensional data based on the single-factor model."
@@ -1170,27 +1117,22 @@ msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Cronbach's α"
 msgstr "Cronbach's α"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Cronbach's alpha. For binary items this equals KR-20."
 msgstr "Cronbach's α（alpha）係數。對於二元題項，此值等同於 KR-20。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Guttman's λ2"
 msgstr "Guttman's λ2"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Guttman's lambda 2, a lower bound for reliability."
 msgstr "Guttman 的 λ2（lambda 2），為信度的下界估計值。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Split-half coefficient"
 msgstr "折半係數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Splits items into two halves (odd/even by default). Unstandardized: Flanagan-"
@@ -1199,153 +1141,126 @@ msgstr ""
 "將題項分割成兩半（預設為奇數題/偶數題）。未標準化：Flanagan-Rulon；標準化："
 "Spearman-Brown。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Average interitem correlation"
 msgstr "平均題項間的相關"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Mean of all pairwise Pearson correlations between items."
 msgstr "所有題項間兩兩 Pearson 相關係數的平均值。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Mean"
 msgstr "平均數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Variance"
 msgstr "變異數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "SD"
 msgstr "標準差"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Whether the mean, variance, and SD are based on sum scores or mean scores "
 "across items."
 msgstr ""
-"決定平均數、變異數與標準差（SD）是根據題項總分（sum scores）或題項平均分數"
-"（mean scores）計算。"
+"決定平均數、變異數與標準差（SD）是根據題項總分（sum scores）或題項平均分數（"
+"mean scores）計算。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "of participants' sum scores"
 msgstr "受試者的測驗總分"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "of participants' mean scores"
 msgstr "受試者的測驗平均分數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Individual Item Statistics"
 msgstr "個別題項統計量"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Reliability coefficients and descriptive statistics per item, including "
 "posterior distributions when that item is removed."
 msgstr "每個題項的信度係數與描述統計量，包括移除該題項後的後驗分布。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Width of the credible interval for item-level statistics."
 msgstr "題項層級統計量之可信區間寬度。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "McDonald's ω (if item dropped)"
 msgstr "McDonald's ω 信度係數(若刪除此題項)"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Posterior distribution of omega for the remaining items when this item is "
 "removed."
 msgstr "移除該題項後，其餘題項之 ω（omega）信度係數的後驗分布。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Cronbach's α (if item dropped)"
 msgstr "Cronbach's α 信度係數(若刪除此題項)"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Posterior distribution of alpha for the remaining items when this item is "
 "removed."
 msgstr "移除該題項後，其餘題項之 α（alpha）信度係數的後驗分布。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Guttman's λ2 (if item dropped)"
 msgstr "Guttman's λ2 信度係數(若刪除此題項)"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Posterior distribution of lambda 2 for the remaining items when this item is "
 "removed."
 msgstr "移除該題項後，其餘題項之 λ2（lambda 2）信度係數的後驗分布。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Split-half coefficient (if item dropped)"
 msgstr "折半係數(若刪除此題項)"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Posterior distribution of the split-half coefficient for the remaining items "
 "when this item is removed."
-msgstr ""
-"移除該題項後，其餘題項之折半信度係數（split-half coefficient）的後驗分布。"
+msgstr "移除該題項後，其餘題項之折半信度係數（split-half coefficient）的後驗分布。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "If item dropped plot"
 msgstr "刪除此題項後之信度係數圖"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Displays posterior densities of the reliability of the remaining items when "
 "each item is dropped."
 msgstr "顯示刪除各題項後，其餘題項信度的後驗密度分布。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Order items"
 msgstr "題項排序"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Sort the densities by how much removing an item changes the posterior (by "
 "mean, KL-divergence, or KS-distance)."
 msgstr ""
-"依據移除某題項對後驗分布的影響程度進行密度排序（依平均數、KL 散度或 KS 距"
-"離）。"
+"依據移除某題項對後驗分布的影響程度進行密度排序（依平均數、KL 散度或 KS 距離）"
+"。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Order items by mean"
 msgstr "以平均數排序題項"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Order items by KL-divergence"
 msgstr "以題項 KL-divergence 排序"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Order items by KS-distance"
 msgstr "以題項 KS-distance 排序"
@@ -1358,91 +1273,75 @@ msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Correlation of each item with the sum of the remaining items."
 msgstr "每個題項與其餘題項總分之間的相關。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Plot Posteriors"
-msgstr "圖示事後機率"
+msgstr "繪製後驗分配圖"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Display posterior density plots for the selected reliability coefficients."
 msgstr "顯示所選信度係數的後驗密度圖。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Fix range to 0-1"
 msgstr "將數值限制在 0 與 1 之間"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Fix the x-axis of the posterior plots to [0, 1] for easier comparison "
 "between coefficients."
 msgstr "將後驗圖的 X 軸固定為 [0, 1]，以便比較不同信度係數之間的分布。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Display Priors"
-msgstr "顯示事前機率"
+msgstr "顯示先驗機率"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Add the prior distribution to the posterior density plot."
 msgstr "將先驗分布加入後驗密度圖中。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Probability for:"
 msgstr "機率："
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Report the prior and posterior probability that a reliability coefficient "
 "falls within the specified interval."
 msgstr "報告信度係數落在指定區間內的先驗機率與後驗機率。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "< Reliability <"
 msgstr "<信度 <"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Shade posterior region in plot"
 msgstr "在圖中顯示事後機率區"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Shade the posterior region corresponding to the probability interval in the "
 "density plot."
 msgstr "在密度圖中標示（填色）後驗分布中對應於機率區間的區域。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Convergence"
 msgstr "聚合"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "MCMC parameters"
 msgstr "MCMC 參數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Parameters controlling the MCMC sampler used to estimate the posterior "
 "distributions."
 msgstr "控制用於估計後驗分布之 MCMC 抽樣器的參數。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "No. samples"
 msgstr "樣本數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Total number of MCMC iterations per chain, including burn-in. The number of "
@@ -1452,71 +1351,58 @@ msgstr ""
 "每條鏈（chain）的 MCMC 總迭代次數，包括暖身期（burn-in）。每條鏈保留的後驗樣"
 "本數為 ceiling((samples - burn-in) / thinning)。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "No. burnin samples"
 msgstr "預燃樣本數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Initial samples discarded while the chain converges to the posterior."
 msgstr "在鏈（chain）收斂至後驗分布之前，捨棄的初始樣本數。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Thinning"
 msgstr "資料瘦身"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Keep every k-th sample to reduce autocorrelation. A value of 1 keeps all "
 "samples."
-msgstr ""
-"每隔 k 個樣本保留 1 個樣本，以降低自相關。數值為 1 時，表示保留所有樣本。"
+msgstr "每隔 k 個樣本保留 1 個樣本，以降低自相關。數值為 1 時，表示保留所有樣本。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "No. chains"
 msgstr "鍊數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Number of independent MCMC chains. Multiple chains enable R-hat convergence "
 "diagnostics."
 msgstr "獨立 MCMC 鏈（chains）的數量。多條鏈可用於進行 R-hat 收斂診斷。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Diagnostics"
 msgstr "診斷指標"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "MCMC convergence diagnostics to assess whether the sampler has converged to "
 "the posterior."
 msgstr "用於評估抽樣器是否已收斂至後驗分布的 MCMC 收斂診斷。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "R-hat"
 msgstr "R-hat 向量"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Potential scale reduction factor. Values close to 1 (< 1.1) indicate "
 "convergence across chains."
 msgstr "潛在尺度縮減因子。數值接近 1（< 1.1）表示不同 MCMC 鏈之間已達到收斂。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Traceplots"
 msgstr "描線圖"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Plot of sampled values per chain over iterations. Well-mixed chains indicate "
@@ -1527,39 +1413,32 @@ msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "ESS"
 msgstr "ESS"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Effective sample size: number of independent posterior samples after "
 "accounting for autocorrelation."
 msgstr "有效樣本數：考量自相關後，等同於獨立後驗樣本的數量。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Repeatability"
 msgstr "可重複性"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Set a random seed to reproduce identical posterior samples across runs."
 msgstr "設定隨機種子，以便在不同次分析執行中重現相同的後驗樣本。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Set seed"
 msgstr "設定隨機種子"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Samples"
 msgstr "樣本"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Disable saving samples"
 msgstr "不使用節省樣本功能"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "When checked, MCMC samples are not stored in the output file. Reduces file "
@@ -1569,27 +1448,22 @@ msgstr ""
 "勾選後，MCMC 樣本不會儲存在輸出檔案中。此設定可減少檔案大小，但可能降低重新執"
 "行分析的速度，因為原本預先計算並快取的樣本將不再保留以加速後續分析。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Reverse-Scaled Items"
 msgstr "反向題"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Normal-Scaled Items"
 msgstr "正向題"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Priors"
 msgstr "先驗"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "CTT-Coefficients (α, λ2)"
 msgstr "CTT 係數 (α, λ2)"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "The prior on alpha, lambda 2, and the split-half is induced by an inverse "
@@ -1598,29 +1472,24 @@ msgstr ""
 "α（alpha）、λ2（lambda 2）以及折半信度的先驗分布，是由共變數矩陣的逆 Wishart "
 "先驗分布所誘導而得。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Inverse Wishart scale"
 msgstr "逆 Wishart 尺度"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Precision values on the diagonal of the inverse Wishart scaling matrix."
 msgstr "逆 Wishart 尺度矩陣對角線上的精確度值。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Inverse Wishart df"
 msgstr "逆 Wishart 自由度"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Degrees of freedom of the inverse Wishart prior. Minimum equals the number "
 "of items."
 msgstr "逆 Wishart 先驗分布的自由度。最小值等於題項數。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "The prior on omega is induced by an inverse gamma on residual variances and "
@@ -1629,92 +1498,75 @@ msgstr ""
 "ω 的先驗分布是由殘差變異數的逆 Gamma 先驗分布，以及因素負荷量的常態先驗分布所"
 "誘導而得。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Inverse gamma:"
 msgstr "逆 gamma："
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "shape"
 msgstr "形狀"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Shape parameter of the inverse gamma prior on residual variances."
 msgstr "殘差變異數之逆 Gamma 先驗分布的形狀參數。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "scale"
-msgstr "量尺"
+msgstr "量表"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Scale parameter of the inverse gamma prior on residual variances."
 msgstr "殘差變異數之逆 Gamma 先驗分布的尺度參數。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Normal:"
 msgstr "常態："
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "mean"
 msgstr "平均數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Mean of the normal prior on factor loadings."
 msgstr "因素負荷量之常態先驗分布的平均數。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Advanced Options"
 msgstr "進階選項"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Missing Values"
 msgstr "遺漏值"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Bayesian imputation treats missing values as unknown parameters sampled from "
 "the posterior; listwise deletion removes any row with a missing value."
 msgstr ""
-"貝葉斯插補法將缺失值視為未知參數，並從後驗分布中抽樣估計；整列刪除法則移除任"
-"何包含缺失值的資料列。"
+"貝氏插補法將缺失值視為未知參數，並從後驗分布中抽樣估計；整列刪除法則移除任何"
+"包含缺失值的資料列。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Bayesian imputation"
 msgstr "貝氏插補"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Exclude cases listwise"
 msgstr "完全排除法"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "McDonald's ω Estimation"
 msgstr "McDonald's ω 估計值"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Options for fitting the single-factor model underlying McDonald's omega."
 msgstr "McDonald's ω 所依據之單因素模型的配適選項。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Posterior predictive check"
-msgstr "事後預測檢查"
+msgstr "後驗預測檢核"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Graphical check for single-factor model fit: eigenvalues of the observed "
@@ -1724,12 +1576,10 @@ msgstr ""
 "單因素模型適配的圖形檢核：將觀察到的共變數矩陣之特徵值，與模型所推估的後驗分"
 "布進行比較。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Fit measures"
-msgstr "配適度量數"
+msgstr "適配指標"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Bayesian fit indices (B-LR, B-RMSEA, B-CFI, B-TLI) for the single-factor "
@@ -1750,24 +1600,20 @@ msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "p(CFI/TLI >"
 msgstr "p(CFI/TLI >"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Standardized factor loadings"
 msgstr "標準化因素負荷量"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Table of standardized loadings from the single-factor model (posterior mean "
 "or median)."
 msgstr "單因素模型之標準化因素負荷量表（呈現後驗平均數或後驗中位數）。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Coefficients"
 msgstr "係數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Unstandardized uses the covariance matrix; standardized uses the correlation "
@@ -1776,34 +1622,28 @@ msgstr ""
 "未標準化方法使用共變數矩陣計算；標準化方法使用相關矩陣計算。標準化 α 在相關研"
 "究文獻中仍具爭議。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Unstandardized"
 msgstr "未標準化"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Standardized"
 msgstr "標準化"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Posterior Point Estimate"
 msgstr "後驗點估計值"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
 "Whether to report the posterior mean or median as the point estimate in the "
 "tables."
 msgstr "選擇在表格中報告後驗平均數或後驗中位數作為點估計值。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Median"
 msgstr "中位數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Variables"
 msgstr "變項"
@@ -1814,12 +1654,10 @@ msgid ""
 "variables."
 msgstr "納入信度分析的題項/變項。必須為尺度型變項。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Analysis"
 msgstr "分析"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Scale Statistics"
 msgstr "量表統計量"
@@ -1830,12 +1668,10 @@ msgid ""
 "scale."
 msgstr "針對整個量表計算的信度係數與描述統計量。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Confidence interval"
 msgstr "信賴區間"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Coverage of the confidence intervals for scale reliability statistics."
 msgstr "量表信度統計量之信賴區間涵蓋率。"
@@ -1844,7 +1680,6 @@ msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "McDonald's ω"
 msgstr "McDonald's ω"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "McDonald's omega for unidimensional data based on the single-factor model. "
@@ -1857,124 +1692,101 @@ msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Cronbach's α"
 msgstr "Cronbach's α"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Cronbach's alpha. For binary items this equals KR-20."
 msgstr "Cronbach's α（alpha）係數。對於二元題項，此值等同於 KR-20。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Guttman's λ2"
 msgstr "Guttman's λ2"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Guttman's lambda 2, a lower bound for reliability."
 msgstr "Guttman 的 λ2（lambda 2），為信度的下界估計值。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Split-half coefficient"
 msgstr "折半係數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Average interitem correlation"
 msgstr "平均題項間的相關"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Mean of all pairwise Pearson correlations between items."
 msgstr "所有題項間兩兩 Pearson 相關係數的平均值。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Mean"
 msgstr "平均數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Variance"
 msgstr "變異數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "SD"
 msgstr "標準差"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "Whether the mean, variance, and SD are based on sum scores or mean scores "
 "across items."
 msgstr ""
-"決定平均數、變異數與標準差（SD）是根據題項總分（sum scores）或題項平均分數"
-"（mean scores）計算。"
+"決定平均數、變異數與標準差（SD）是根據題項總分（sum scores）或題項平均分數（"
+"mean scores）計算。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "of participants' sum scores"
 msgstr "受試者的測驗總分"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "of participants' mean scores"
 msgstr "受試者的測驗平均分數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Individual Item Statistics"
 msgstr "個別題項統計量"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "Reliability coefficients and descriptive statistics per item, including what-"
 "if statistics when that item is removed."
 msgstr "各題項的信度係數與描述性統計量，包括移除該題項後的假設性分析結果。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Coverage of the confidence intervals for item-level statistics."
 msgstr "題項層級統計量之信賴區間涵蓋率。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "McDonald's ω  (if item dropped)"
 msgstr "McDonald's ω 信度係數(若刪除此題項)"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Omega of the remaining items when this item is removed from the scale."
 msgstr "移除該題項後，剩餘題項的 ω（Omega）信度。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Cronbach's α (if item dropped)"
 msgstr "Cronbach's α 信度係數(若刪除此題項)"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Alpha of the remaining items when this item is removed from the scale."
 msgstr "移除該題項後，剩餘題項的 α（Alpha）信度。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Guttman's λ2 (if item dropped)"
 msgstr "Guttman's λ2 信度係數(若刪除此題項)"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "Lambda 2 of the remaining items when this item is removed from the scale."
 msgstr "移除該題項後，剩餘題項的 λ2（Lambda 2）信度。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Split-half coefficient (if item dropped)"
 msgstr "折半係數(若刪除此題項)"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "Split-half coefficient of the remaining items when this item is removed from "
@@ -1989,39 +1801,32 @@ msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Correlation of each item with the sum of the remaining items."
 msgstr "每個題項與其餘題項總分之間的相關。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Reverse-Scaled Items"
 msgstr "反向題"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Normal-Scaled Items"
 msgstr "正向題"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Advanced Options"
 msgstr "進階選項"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Confidence intervals"
 msgstr "信賴區間"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "Control the method used to construct confidence intervals for reliability "
 "coefficients, variance, and SD."
 msgstr "控制信度係數、變異數與標準差之信賴區間建構方法。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Reliability coefficients"
 msgstr "信度係數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "Analytic intervals use normal-theory standard errors (van der Ark, 2024). "
@@ -2030,189 +1835,154 @@ msgstr ""
 "解析法信賴區間使用常態理論標準誤（van der Ark, 2024）。Bootstrap 信賴區間則使"
 "用百分位數重抽樣法。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Analytic interval"
 msgstr "分析區間"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Bootstrapped interval"
 msgstr "拔靴區間"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "No. of bootstrap samples"
 msgstr "拔靴法樣本數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "Number of bootstrap replications. Higher values yield more stable interval "
 "estimates."
 msgstr "Bootstrap 重抽樣次數。較高的次數可產生更穩定的區間估計值。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "Non-parametric bootstrap resamples the data; parametric bootstrap samples "
 "from a multivariate normal with the estimated parameters."
 msgstr ""
-"無母數 Bootstrap 透過重新抽樣原始資料進行估計；母數 Bootstrap 則根據估計參"
-"數，從多變量常態分布中進行抽樣。"
+"無母數 Bootstrap 透過重新抽樣原始資料進行估計；母數 Bootstrap 則根據估計參數"
+"，從多變量常態分布中進行抽樣。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Non-parametric bootstrap"
 msgstr "非參數式拔靴法"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Parametric bootstrap"
 msgstr "參數式拔靴法"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Variance and SD"
 msgstr "變異數與標準差"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "Chi-square-based intervals assume normality; non-parametric intervals use a "
 "two-step bootstrap procedure (van der Ark, 2024)."
 msgstr ""
-"基於卡方分布的信賴區間假設常態性；無母數信賴區間則採用二階段 Bootstrap 程序"
-"（van der Ark, 2024）。"
+"基於卡方分布的信賴區間假設常態性；無母數信賴區間則採用二階段 Bootstrap 程序（"
+"van der Ark, 2024）。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Chisq-based"
 msgstr "基於卡方"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Non-parametric"
 msgstr "非參數式"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "McDonald's ω Estimation"
 msgstr "McDonald's ω 估計值"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "CFA fits the single-factor model via confirmatory factor analysis; PFA uses "
 "principal factor analysis."
-msgstr ""
-"CFA 使用驗證性因素分析配適單因素模型；PFA 使用主因素分析配適單因素模型。"
+msgstr "CFA 使用驗證性因素分析配適單因素模型；PFA 使用主因素分析配適單因素模型。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "CFA"
 msgstr "驗證性因素分析"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Single factor model fit"
 msgstr "單因子模型配適度"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "Chi-square test, RMSEA, SRMR and other fit indices for the single-factor "
 "model underlying omega."
-msgstr ""
-"McDonald's ω 所依據之單因素模型的卡方檢定、RMSEA、SRMR 及其他模型配適指標。"
+msgstr "McDonald's ω 所依據之單因素模型的卡方檢定、RMSEA、SRMR 及其他模型配適指標。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "PFA"
 msgstr "主軸因子分析"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Standardized factor loadings"
 msgstr "標準化因素負荷量"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Table of standardized loadings from the single-factor model."
 msgstr "單因素模型之標準化因素負荷量表。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Coefficients"
 msgstr "係數"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "Unstandardized coefficients use the raw covariance matrix; standardized use "
 "the correlation matrix."
 msgstr "未標準化係數使用原始共變數矩陣；標準化係數使用相關矩陣。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Unstandardized"
 msgstr "未標準化"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Standardized"
 msgstr "標準化"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Missing Values"
 msgstr "遺漏值"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "Pairwise uses all available observations per covariance pair; listwise "
 "deletes any row with a missing value."
 msgstr ""
-"成對刪除法（pairwise）使用每一組共變數配對中所有可用的觀察值；完全刪除法"
-"（listwise）則刪除任何含有缺失值的整列資料。"
+"成對刪除法（pairwise）使用每一組共變數配對中所有可用的觀察值；完全刪除法（"
+"listwise）則刪除任何含有缺失值的整列資料。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Pairwise"
 msgstr "成對排除法"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Delete listwise"
 msgstr "完全排除法"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Repeatability"
 msgstr "可重複性"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Set a random seed to reproduce the same bootstrap results across runs."
 msgstr "設定隨機種子，以便在不同次分析中重現相同的 Bootstrap 結果。"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Set seed"
 msgstr "設定隨機種子"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Samples"
 msgstr "樣本"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Do not save samples"
 msgstr "不用儲存拔靴樣本"
 
-#, fuzzy
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "When checked, bootstrap samples are not stored in the output file. This "
@@ -2252,69 +2022,58 @@ msgstr ""
 
 msgctxt "RaterAgreementBayesian|"
 msgid "References"
-msgstr ""
+msgstr "參照"
 
 msgctxt "RaterAgreementBayesian|"
 msgid "R Packages"
-msgstr ""
+msgstr "R 套件"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "All variables available in the dataset."
 msgstr "資料集中的所有可用變數。"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Variables"
 msgstr "變項"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Rating variables to include. Whether a variable represents a rater or a "
 "subject/item depends on the data structure setting."
 msgstr "要納入的評分變數。變數代表評分者或受評對象/項目，取決於資料結構設定。"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Data Structure"
 msgstr "資料(矩陣)結構"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Specify whether raters are arranged in columns (default) or rows in the "
 "dataset."
 msgstr "指定資料集中評分者的排列方式：評分者位於欄（預設）或列。"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Raters are in columns"
 msgstr "評分者為行"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Each column is one rater and each row is one subject or item being rated."
 msgstr "每一欄代表 1 位評分者，每一列代表 1 位被評分的受試者或項目。"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Raters are in rows"
 msgstr "評分者為列"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Each row is one rater and each column is one subject or item being rated."
 msgstr "每一列代表 1 位評分者，每一欄代表 1 位被評分的受試者或項目。"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Coefficients"
 msgstr "係數"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Cohen's kappa"
 msgstr "Cohen's K 指標"
@@ -2328,7 +2087,6 @@ msgstr ""
 "兩位評分者之間的機遇校正一致性，各評分者採用其自身的類別比例。當同一位評分者"
 "評定每位受試者時適用。若超過兩位評分者，則每個評分者配對各有其後驗。"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Unweighted kappa treats all disagreements equally. Weighted kappa accounts "
@@ -2337,56 +2095,46 @@ msgstr ""
 "未加權 Kappa 將所有不一致視為相同程度。加權 Kappa 會考量不一致的程度，並且需"
 "要使用次序尺度評分資料。"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Unweighted"
 msgstr "未加權"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "All disagreements are treated as equal regardless of their magnitude."
 msgstr "所有不一致情況均視為相同程度，不考量其差異幅度。"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Weighted"
 msgstr "加權"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Disagreements are penalised according to their magnitude. Requires ordinal "
 "ratings."
 msgstr "依據不一致的程度給予不同程度的懲罰。需要使用次序尺度評分資料。"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Weighting scheme applied to disagreements between ordinal categories."
 msgstr "套用於次序類別間不一致情況的加權方式。"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Quadratic weights"
 msgstr "二次(Quadratic)加權"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid ""
 "Penalises larger disagreements quadratically; sensitive to large "
 "discrepancies."
 msgstr "以平方方式懲罰較大的不一致；對於較大的差異較為敏感。"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Linear weights"
 msgstr "線性(Linear)加權"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Penalises disagreements proportionally to their size."
 msgstr "依據不一致的程度比例給予懲罰。"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Fleiss' kappa"
 msgstr "Fleiss' k(kappa)指標"
@@ -2407,7 +2155,6 @@ msgctxt "RaterAgreementBayesian|"
 msgid "Output"
 msgstr "輸出"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Credible interval"
 msgstr "可信區間"
@@ -2465,7 +2212,6 @@ msgstr ""
 "觀察值數量。數值越小，資料的影響越占主導。數值越大，kappa 會被拉向 0，尤其在"
 "類別數多時更是如此，因為虛擬觀察值也會落入不一致的格子中。"
 
-#, fuzzy
 msgctxt "RaterAgreementBayesian|"
 msgid "Advanced Options"
 msgstr "進階選項"
@@ -2484,27 +2230,22 @@ msgid ""
 "Higher values give more stable estimates."
 msgstr "從格子機率的後驗分布中抽取的次數。數值越高，估計越穩定。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Model"
 msgstr "模型"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Second-order"
 msgstr "二階"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Bi-factor"
 msgstr "雙因子"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Correlated factors"
 msgstr "相關因子"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
 "The factor model used to estimate the reliability coefficients. McDonald's "
@@ -2514,12 +2255,10 @@ msgstr ""
 "用於估計信度係數的因子模型。McDonald's ω_h（一般/群組共同信度）僅適用於二階與"
 "雙因子模型。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Analysis"
 msgstr "分析"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Confidence interval"
 msgstr "信賴區間"
@@ -2528,34 +2267,28 @@ msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Coverage of the confidence interval for the reliability coefficients."
 msgstr "信度係數信賴區間的涵蓋率。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Mean and standard deviation of"
 msgstr "平均值與標準差"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
 "Whether the mean and standard deviation in the scale table are based on "
 "participants' sum scores or mean scores across items."
 msgstr "量表中的平均值與標準差應基於參與者的總分或各題項之平均分數。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "participants' sum scores"
 msgstr "參與者的總分"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "participants' mean scores"
 msgstr "參與者的平均分數"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Item statistics"
 msgstr "題項統計量"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "McDonald's ω_t (if item dropped)"
 msgstr "McDonald's ω_t（若刪除此題項）"
@@ -2567,7 +2300,6 @@ msgid ""
 msgstr ""
 "刪除此題項後，其餘題項的 McDonald's omega_t。每個題項會重新擬合模型一次。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "McDonald's ω_h (if item dropped)"
 msgstr "McDonald's ω_h（若刪除此題項）"
@@ -2578,26 +2310,22 @@ msgid ""
 "available for the correlated-factors model."
 msgstr "刪除此題項後，其餘題項的 McDonald's omega_h。不適用於相關因素模型。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Item-rest correlation"
 msgstr "題項-其他題項總分相關"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
 "Pearson correlation between each item and the sum of the remaining items."
 msgstr "每個題項與其餘題項總分之間的 Pearson 相關。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Model fit"
 msgstr "模型配適"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Fit measures"
-msgstr "配適度量數"
+msgstr "適配指標"
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
@@ -2605,7 +2333,6 @@ msgid ""
 "BIC."
 msgstr "因素模型的適配指標：卡方、CFI、TLI、RMSEA、SRMR、AIC 與 BIC。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Standardized factor loadings"
 msgstr "標準化因素負荷量"
@@ -2620,22 +2347,18 @@ msgstr ""
 "各題項在其群組因素上的標準化負荷量表。若為雙因子模型，會將一般因素上的負荷量"
 "新增為一欄；若為二階模型，則會在另一表格中顯示群組因素在一般因素上的負荷量。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Reverse-Scaled Items"
 msgstr "反向題"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Normal-Scaled Items"
 msgstr "正向題"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Items assigned here are recoded (reverse-scored) before the analysis."
 msgstr "指派到此處的題項會在分析前重新編碼（反向計分）。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Advanced Options"
 msgstr "進階選項"
@@ -2655,12 +2378,10 @@ msgstr ""
 "出 0 或 1 的範圍；自助法區間則會重新抽樣資料並重新擬合模型，速度較慢，但不作"
 "此假設。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Analytic interval"
 msgstr "分析區間"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Bootstrapped interval"
 msgstr "拔靴區間"
@@ -2677,7 +2398,6 @@ msgstr ""
 "自助法重複次數。因素模型會針對每次重複重新擬合，因此數值越高耗時越久 (成比例"
 "增加)。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Missing Values"
 msgstr "遺漏值"
@@ -2693,32 +2413,26 @@ msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Full information maximum likelihood"
 msgstr "完整資訊最大概似法"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Exclude cases listwise"
 msgstr "完全排除法"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Repeatability"
 msgstr "可重複性"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Set a random seed to reproduce the same bootstrap results across runs."
 msgstr "設定隨機種子，以便在不同次分析中重現相同的 Bootstrap 結果。"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Set seed"
 msgstr "設定隨機種子"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Samples"
 msgstr "樣本"
 
-#, fuzzy
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid "Disable saving samples"
 msgstr "不使用節省樣本功能"
@@ -2733,7 +2447,7 @@ msgstr ""
 
 msgctxt "DataLibrary|"
 msgid "Fear of Statistics"
-msgstr ""
+msgstr "統計恐懼"
 
 msgctxt "DataLibrary|"
 msgid ""
@@ -2741,10 +2455,13 @@ msgid ""
 "example JASP file demonstrates the use of a classical unidimensional "
 "reliability analysis.<br><br> <i>Fictional data from Andy Field.</i>"
 msgstr ""
+"2571 位學生在 SPSS 焦慮問卷上的作答反應。<br><br>此 JASP 範例檔示範古典單維度"
+"信度分析（classical unidimensional reliability analysis）的用法。<br><br><i>"
+"虛構資料，來自 Andy Field。</i>"
 
 msgctxt "DataLibrary|"
 msgid "ASRM - Mania Scale"
-msgstr ""
+msgstr "ASRM－躁症量表"
 
 msgctxt "DataLibrary|"
 msgid ""
@@ -2752,20 +2469,25 @@ msgid ""
 "from Nicolai & Moshagen (2018). The file demonstrates the use of a Bayesian "
 "unidimensional reliability analysis"
 msgstr ""
+"78 位參與者在 Altman 自評躁症量表（ASRM）上的作答反應，資料來自 Nicolai & "
+"Moshagen（2018）。此檔案示範貝氏單維度信度分析（Bayesian unidimensional "
+"reliability analysis）的用法"
 
 msgctxt "DataLibrary|"
 msgid "Interrater Data from Shrout and Fleiss (1979)"
-msgstr ""
+msgstr "Shrout 與 Fleiss（1979）的評分者間資料"
 
 msgctxt "DataLibrary|"
 msgid ""
 "Hypothetical data set from a paper on ICCs by Shrout and Fleiss (1979). The "
 "file demonstrates the use of classical intraclass correlation coefficients"
 msgstr ""
+"Shrout 與 Fleiss（1979）一篇關於 ICC 的論文中的假設性資料集。此檔案示範古典組"
+"內相關係數（classical intraclass correlation coefficients）的用法"
 
 msgctxt "DataLibrary|"
 msgid "ADD symptoms"
-msgstr ""
+msgstr "ADD 症狀"
 
 msgctxt "DataLibrary|"
 msgid ""
@@ -2777,6 +2499,11 @@ msgid ""
 "scale, a higher sum score indicates more ADHD symptoms. The file "
 "demonstrates the use of the score-related standard error of measurement."
 msgstr ""
+"此資料樣本包含兒童（N=1162），由家長依九個 5 點李克特量表（0–4）題項評定其注"
+"意力不足疾患（ADD）症狀（Keulers & Hurks, 2021）。有序反應類別 0、1、2、3、4 "
+"代表特定症狀行為的出現頻率，範圍從 0（從未）到 4（非常頻繁）。就 ADD 量表而言"
+"，總分越高表示 ADHD 症狀越多。此檔案示範分數相關測量標準誤（score-related "
+"standard error of measurement）的用法。"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
@@ -2784,40 +2511,44 @@ msgid ""
 "use respondents with scores on all items in the split. Unstandardized: "
 "Flanagan-Rulon coefficient; Standardized: Spearman-Brown coefficient."
 msgstr ""
+"將題項分成奇數半與偶數半。估計值與信賴區間使用在該分割中所有題項皆有分數的受"
+"試者。未標準化：Flanagan-Rulon 係數；標準化：Spearman-Brown 係數。"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Reverse-scoring range"
-msgstr ""
+msgstr "反向計分範圍"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
 "Use a fixed range when the scale allows values that are absent from your "
 "data. The fixed range applies to all selected reverse-scored items."
 msgstr ""
+"當量表允許出現資料中未觀察到的數值時，使用固定範圍。此固定範圍套用於所有選取"
+"的反向計分題項。"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Observed range for each item"
-msgstr ""
+msgstr "各題項的觀察範圍"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Fixed range"
-msgstr ""
+msgstr "固定範圍"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Minimum"
-msgstr ""
+msgstr "最小值"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Lowest possible response value for the reverse-scored items."
-msgstr ""
+msgstr "反向題可能的最低反應值。"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Maximum"
-msgstr ""
+msgstr "最大值"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Highest possible response value for the reverse-scored items."
-msgstr ""
+msgstr "反向題可能的最高反應值。"
 
 msgctxt "IntraclassCorrelation|"
 msgid ""
@@ -2826,12 +2557,17 @@ msgid ""
 "across subjects. ICC(3) is for the same fixed raters. See Shrout & Fleiss "
 "(1979)."
 msgstr ""
+"ICC(1) 採用單因子模型，適用於受試者可能由不同隨機選取的評分者評分。ICC(2) 適"
+"用於所有受試者由同一批隨機樣本評分者評分。ICC(3) 適用於同一批固定評分者。參"
+"見 Shrout & Fleiss（1979）。"
 
 msgctxt "IntraclassCorrelation|"
 msgid ""
 "Reports the reliability of the average rating, such as ICC(2,k). For ICC(1) "
 "with unequal rating counts, k is the effective number of ratings per subject."
 msgstr ""
+"報告平均評分的信度，例如 ICC(2,k)。對於評分次數不等的 ICC(1)，k 為每位受試者"
+"的有效評分次數。"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
@@ -2840,16 +2576,19 @@ msgid ""
 "two-factor model. Cross-loadings are available in the second-order and "
 "correlated-factors models, which require at least two items per factor."
 msgstr ""
+"請將題項指派給至少兩個因素。雙因子模型（bi-factor model）要求每個因素至少有三"
+"個題項，且在雙因素模型中，其中一個因素至少要有四個題項。交叉負荷可用於二階模"
+"型與相關因素模型，這兩類模型要求每個因素至少有兩個題項。"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Mean of the normal prior on the general-factor loadings."
-msgstr ""
+msgstr "一般因素負荷量的常態先驗分配平均數。"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
 "Scales the variance of the normal prior on the general-factor loadings. "
 "Larger values mean a less informative prior."
-msgstr ""
+msgstr "調整一般因素負荷量常態先驗分配變異數的尺度。數值越大，代表先驗資訊越少。"
 
 msgctxt "ReliabilityMultidimensionalFrequentist|"
 msgid ""
@@ -2858,3 +2597,6 @@ msgid ""
 "factors model. The second-order and correlated-factors models allow cross-"
 "loadings."
 msgstr ""
+"請將題項指派給至少兩個因素。雙因子模型中，每個組別至少需要三個題項；二階模型"
+"或相關因素模型中，每個組別至少需要兩個題項。二階模型與相關因素模型允許交叉負"
+"荷。"
