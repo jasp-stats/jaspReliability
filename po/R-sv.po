@@ -2,14 +2,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspReliability 0.98.1\n"
 "POT-Creation-Date: 2026-12-19 03:28\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-30 21:39+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/"
+"jaspreliability-r/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Bland-Altman Plots"
 msgstr ""
@@ -78,7 +81,7 @@ msgid ""
 msgstr ""
 
 msgid "Type"
-msgstr ""
+msgstr "Typ"
 
 msgid "Point Estimate"
 msgstr ""
@@ -131,25 +134,25 @@ msgid ""
 msgstr ""
 
 msgid "Coefficient"
-msgstr ""
+msgstr "Koefficient"
 
 msgid "Estimate"
-msgstr ""
+msgstr "Skattning"
 
 msgid "SE"
-msgstr ""
+msgstr "SE"
 
 msgid "Lower"
-msgstr ""
+msgstr "Nedre"
 
 msgid "Upper"
-msgstr ""
+msgstr "Övre"
 
 msgid "Check one of the coefficients to start the analysis."
 msgstr ""
 
 msgid "%s%% CI"
-msgstr ""
+msgstr "%s %% konfidensintervall"
 
 msgid ""
 "%s requires a common ordinal scale, but the declared category orders of the "
@@ -249,7 +252,7 @@ msgid "%1$s Based on pairwise complete cases."
 msgstr ""
 
 msgid "n"
-msgstr ""
+msgstr "n"
 
 msgid "Confidence intervals are asymptotic."
 msgstr ""
@@ -318,7 +321,7 @@ msgid ""
 msgstr ""
 
 msgid "Kendall's W"
-msgstr ""
+msgstr "Kendalls W"
 
 msgid ""
 "Kendall's coefficient of concordance W: measures agreement of rankings "
@@ -404,7 +407,7 @@ msgid "%1$s could not be computed for any rater pair: %2$s."
 msgstr ""
 
 msgid "%s%% Credible Interval"
-msgstr ""
+msgstr "%s %% trovärdighetsintervall"
 
 msgid "Observed agreement"
 msgstr ""
@@ -437,7 +440,7 @@ msgid "The posterior samples do not vary, so their density cannot be plotted."
 msgstr ""
 
 msgid "Density"
-msgstr ""
+msgstr "Täthet"
 
 msgid "McDonald's ωₜ"
 msgstr ""
@@ -496,10 +499,10 @@ msgid "Average interitem correlation"
 msgstr ""
 
 msgid "Mean"
-msgstr ""
+msgstr "Medelvärde"
 
 msgid "SD"
-msgstr ""
+msgstr "SD"
 
 msgid "Bayesian Individual Item Reliability Statistics"
 msgstr ""
@@ -542,7 +545,7 @@ msgid ""
 msgstr ""
 
 msgid "Posterior"
-msgstr ""
+msgstr "Posteriorfördelning"
 
 msgid "Probability"
 msgstr ""
@@ -653,7 +656,7 @@ msgid "Fit measure"
 msgstr ""
 
 msgid "Value"
-msgstr ""
+msgstr "Värde"
 
 msgid "The fit measures could not be computed for this factor model."
 msgstr ""
@@ -662,10 +665,10 @@ msgid "χ²"
 msgstr ""
 
 msgid "df"
-msgstr ""
+msgstr "fg"
 
 msgid "p"
-msgstr ""
+msgstr "p"
 
 msgid "CFI"
 msgstr ""
@@ -716,7 +719,7 @@ msgid "Group Factor Loadings on the General Factor"
 msgstr ""
 
 msgid "Factor"
-msgstr ""
+msgstr "Faktor"
 
 msgid "Loading"
 msgstr ""
@@ -725,7 +728,7 @@ msgid "Split-half coefficient"
 msgstr ""
 
 msgid "Variance"
-msgstr ""
+msgstr "Varians"
 
 msgid "%1$s Of the observations, %2$1.f complete cases were used."
 msgstr ""
@@ -787,7 +790,7 @@ msgid ""
 msgstr ""
 
 msgid "Prior"
-msgstr ""
+msgstr "Priorfördelning"
 
 msgid "Fit Measures for the Single-Factor Model"
 msgstr ""
@@ -1064,7 +1067,7 @@ msgid "Unconditional SEM"
 msgstr ""
 
 msgid "Counts"
-msgstr ""
+msgstr "Antal"
 
 msgid "%1$s The unconditional SEM value equals %2$1.3f."
 msgstr ""
