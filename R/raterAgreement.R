@@ -202,7 +202,7 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
   } else {
     dataset <- as.data.frame(t(as.matrix(dataset)))
   }
-  colnames(dataset) <- paste0("Rater", seq_len(ncol(dataset)))
+  colnames(dataset) <- vapply(seq_len(ncol(dataset)), function(i) gettextf("Rater %i", i), character(1))
 
   return(dataset)
 }
@@ -399,7 +399,7 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
 
       averageKappa <- mean(allKappas[valid])
 
-      tableData <- list("ratings" = c("Average kappa", allPairStrings),
+      tableData <- list("ratings" = c(gettext("Average kappa"), allPairStrings),
                         "cKappa" = c(averageKappa, allKappas))
 
       if (any(!valid))
@@ -519,7 +519,7 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
     overallKappa <- sum(observed - expected) / (1 - sum(expected))
     categoryKappas <- (observed - expected) / (pj * (1 - pj))
 
-    tableData <- list("ratings" = c("Overall", categories),
+    tableData <- list("ratings" = c(gettext("Overall"), categories),
                       "fKappa"  = c(overallKappa, categoryKappas))
 
     footnote <- gettextf('%1$i subjects/items and %2$i raters/measurements.', ns, nr)
@@ -591,7 +591,11 @@ raterAgreementInternal <- function(jaspResults, dataset, options) {
       return(jaspTable)
     }
 
-    tableData <- list("method" = paste0(toupper(substr(method, 1, 1)), substr(method, 2, nchar(method))),
+    tableData <- list("method" = switch(method,
+                                      "nominal" = gettext("Nominal"),
+                                      "ordinal" = gettext("Ordinal"),
+                                      "interval" = gettext("Interval"),
+                                      "ratio" = gettext("Ratio")),
                       "kAlpha" = kAlpha)
 
     footnote <- gettextf('%1$i subjects/items and %2$i raters/measurements.', nrow(ratings), ncol(ratings))
