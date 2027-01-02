@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspReliability 0.98.1\n"
 "POT-Creation-Date: 2026-12-19 03:28\n"
-"PO-Revision-Date: 2027-01-02 08:44+0000\n"
+"PO-Revision-Date: 2027-01-02 10:51+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/"
@@ -167,7 +167,7 @@ msgid "Estimate"
 msgstr "Skattning"
 
 msgid "SE"
-msgstr "Medelfel"
+msgstr "SE"
 
 msgid "Lower"
 msgstr "Undre"
@@ -592,7 +592,7 @@ msgid "Posterior median"
 msgstr "Posteriormedian"
 
 msgid "R-hat"
-msgstr "R-hatt"
+msgstr "R-hat"
 
 msgid "Please assign at least two factors with at least three items each."
 msgstr "Tilldela minst två faktorer med minst tre testuppgifter vardera."
@@ -661,7 +661,7 @@ msgstr ""
 "%2$.2f"
 
 msgid "Posterior"
-msgstr "Posterior"
+msgstr "Posteriorfördelning"
 
 msgid "Probability"
 msgstr "Sannolikhet"
@@ -852,7 +852,7 @@ msgid "Item Loadings"
 msgstr "Testuppgifternas laddningar"
 
 msgid "General"
-msgstr "Allmän"
+msgstr "Allmänt"
 
 msgid "Group Factor Loadings on the General Factor"
 msgstr "Gruppfaktorernas laddningar på den allmänna faktorn"
@@ -946,7 +946,7 @@ msgstr ""
 "ligger inom det angivna intervallet."
 
 msgid "Prior"
-msgstr "Prior"
+msgstr "Priorfördelning"
 
 msgid "Fit Measures for the Single-Factor Model"
 msgstr "Anpassningsmått för enfaktormodellen"
