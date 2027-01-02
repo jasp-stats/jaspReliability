@@ -10,7 +10,7 @@ msgstr ""
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/"
 "jaspreliability-qml/sv/>\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"PO-Revision-Date: 2027-01-02 09:53+0000\n"
+"PO-Revision-Date: 2027-01-02 09:56+0000\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgctxt "Description|"
@@ -63,7 +63,7 @@ msgstr "Bland–Altman-tabell"
 
 msgctxt "IntraclassCorrelation|"
 msgid "Variables"
-msgstr ""
+msgstr "Variabler"
 
 msgctxt "IntraclassCorrelation|"
 msgid "Each subject is rated by..."
@@ -91,7 +91,7 @@ msgstr "Konfidensintervall"
 
 msgctxt "RaterAgreement|"
 msgid "Variables"
-msgstr ""
+msgstr "Variabler"
 
 msgctxt "RaterAgreement|"
 msgid "Cohen's kappa"
@@ -103,7 +103,7 @@ msgstr "Oviktad"
 
 msgctxt "RaterAgreement|"
 msgid "Weighted"
-msgstr ""
+msgstr "Viktad"
 
 msgctxt "RaterAgreement|"
 msgid "Fleiss' kappa"
@@ -115,23 +115,23 @@ msgstr "Krippendorffs alfa"
 
 msgctxt "RaterAgreement|"
 msgid "Method"
-msgstr ""
+msgstr "Metod"
 
 msgctxt "RaterAgreement|"
 msgid "Nominal"
-msgstr ""
+msgstr "Nominal"
 
 msgctxt "RaterAgreement|"
 msgid "Ordinal"
-msgstr ""
+msgstr "Ordinal"
 
 msgctxt "RaterAgreement|"
 msgid "Interval"
-msgstr ""
+msgstr "Intervall"
 
 msgctxt "RaterAgreement|"
 msgid "Ratio"
-msgstr ""
+msgstr "Kvot"
 
 msgctxt "RaterAgreement|"
 msgid "Data Structure"
@@ -163,7 +163,7 @@ msgstr "Standardmätfel"
 
 msgctxt "StandardErrorOfMeasurement|"
 msgid "Variables"
-msgstr ""
+msgstr "Variabler"
 
 msgctxt "StandardErrorOfMeasurement|"
 msgid "Thorndike"
@@ -223,7 +223,7 @@ msgstr "Minsta antal observationer per poänggrupp"
 
 msgctxt "StandardErrorOfMeasurement|"
 msgid "Plots"
-msgstr ""
+msgstr "Diagram"
 
 msgctxt "StandardErrorOfMeasurement|"
 msgid "Histogram of sum score counts"
@@ -239,7 +239,7 @@ msgstr "Diagram över summapoäng"
 
 msgctxt "StandardErrorOfMeasurement|"
 msgid "CI"
-msgstr ""
+msgstr "KI"
 
 msgctxt "StandardErrorOfMeasurement|"
 msgid "Display cutoff score"
@@ -468,7 +468,7 @@ msgstr ""
 
 msgctxt "RaterAgreement|"
 msgid "Advanced Options"
-msgstr ""
+msgstr "Avancerade alternativ"
 
 msgctxt "RaterAgreement|"
 msgid "Options for confidence intervals and bootstrap settings."
@@ -476,7 +476,7 @@ msgstr "Alternativ för konfidensintervall och bootstrap."
 
 msgctxt "RaterAgreement|"
 msgid "Confidence interval"
-msgstr ""
+msgstr "Konfidensintervall"
 
 msgctxt "RaterAgreement|"
 msgid ""
@@ -696,7 +696,7 @@ msgstr ""
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Model"
-msgstr ""
+msgstr "Modell"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Second-order"
@@ -726,7 +726,7 @@ msgstr "Analys"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Credible interval"
-msgstr ""
+msgstr "Trovärdighetsintervall"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Width of the credible interval for the reliability coefficients."
@@ -939,7 +939,7 @@ msgstr "Residualvarianser: Invers gamma"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "shape"
-msgstr ""
+msgstr "form"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
@@ -950,7 +950,7 @@ msgstr ""
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "scale"
-msgstr ""
+msgstr "skala"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
@@ -965,7 +965,7 @@ msgstr "Laddningar: Normalfördelning"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "mean"
-msgstr ""
+msgstr "medelvärde"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Mean of the normal prior on the item factor loadings."
@@ -1084,7 +1084,7 @@ msgstr "MCMC-parametrar"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "No. samples"
-msgstr ""
+msgstr "Antal stickprov"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Total number of MCMC samples per chain, including burn-in."
@@ -1092,7 +1092,7 @@ msgstr "Totalt antal MCMC-dragningar per kedja, inklusive uppvärmningsfasen."
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "No. burnin samples"
-msgstr ""
+msgstr "Antal stickprov under inkörningsperioden"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Initial samples discarded while the chain converges to the posterior."
@@ -1126,11 +1126,11 @@ msgstr ""
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Diagnostics"
-msgstr ""
+msgstr "Diagnostik"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "R-hat"
-msgstr ""
+msgstr "R-hat"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
@@ -1154,11 +1154,11 @@ msgstr ""
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Repeatability"
-msgstr ""
+msgstr "Repeterbarhet"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Set seed"
-msgstr ""
+msgstr "Ange slumptalsfrö"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid ""
@@ -1168,7 +1168,7 @@ msgstr ""
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Samples"
-msgstr ""
+msgstr "Stickprov"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Disable saving samples"
@@ -1185,7 +1185,7 @@ msgstr ""
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Advanced Options"
-msgstr ""
+msgstr "Avancerade alternativ"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Posterior Point Estimate"
@@ -1201,11 +1201,11 @@ msgstr ""
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Mean"
-msgstr ""
+msgstr "Medelvärde"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Median"
-msgstr ""
+msgstr "Median"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Missing Values"
@@ -1226,11 +1226,11 @@ msgstr "Bayesiansk imputering"
 
 msgctxt "ReliabilityMultidimensionalBayesian|"
 msgid "Exclude cases listwise"
-msgstr ""
+msgstr "Uteslut fall med saknade värden listvis"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Variables"
-msgstr ""
+msgstr "Variabler"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
@@ -1256,7 +1256,7 @@ msgstr "Reliabilitetskoefficienter och beskrivande statistik för hela skalan."
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Credible interval"
-msgstr ""
+msgstr "Trovärdighetsintervall"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Width of the credible interval for scale reliability statistics."
@@ -1311,15 +1311,15 @@ msgstr ""
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Mean"
-msgstr ""
+msgstr "Medelvärde"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Variance"
-msgstr ""
+msgstr "Varians"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "SD"
-msgstr ""
+msgstr "SD"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
@@ -1521,7 +1521,7 @@ msgstr ""
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "No. samples"
-msgstr ""
+msgstr "Antal stickprov"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
@@ -1535,7 +1535,7 @@ msgstr ""
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "No. burnin samples"
-msgstr ""
+msgstr "Antal stickprov under inkörningsperioden"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Initial samples discarded while the chain converges to the posterior."
@@ -1569,7 +1569,7 @@ msgstr ""
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Diagnostics"
-msgstr ""
+msgstr "Diagnostik"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
@@ -1581,7 +1581,7 @@ msgstr ""
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "R-hat"
-msgstr ""
+msgstr "R-hat"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid ""
@@ -1617,7 +1617,7 @@ msgstr ""
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Repeatability"
-msgstr ""
+msgstr "Repeterbarhet"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Set a random seed to reproduce identical posterior samples across runs."
@@ -1627,11 +1627,11 @@ msgstr ""
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Set seed"
-msgstr ""
+msgstr "Ange slumptalsfrö"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Samples"
-msgstr ""
+msgstr "Stickprov"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Disable saving samples"
@@ -1707,7 +1707,7 @@ msgstr "Invers gamma:"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "shape"
-msgstr ""
+msgstr "form"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Shape parameter of the inverse gamma prior on residual variances."
@@ -1715,7 +1715,7 @@ msgstr "Formparameter för residualvariansernas inversa gammapriorfördelning."
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "scale"
-msgstr ""
+msgstr "skala"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Scale parameter of the inverse gamma prior on residual variances."
@@ -1727,7 +1727,7 @@ msgstr "Normalfördelning:"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "mean"
-msgstr ""
+msgstr "medelvärde"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Mean of the normal prior on factor loadings."
@@ -1735,7 +1735,7 @@ msgstr "Medelvärde för faktorladdningarnas normalpriorfördelning."
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Advanced Options"
-msgstr ""
+msgstr "Avancerade alternativ"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Missing Values"
@@ -1756,7 +1756,7 @@ msgstr "Bayesiansk imputering"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Exclude cases listwise"
-msgstr ""
+msgstr "Uteslut fall med saknade värden listvis"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "McDonald's ω Estimation"
@@ -1831,11 +1831,11 @@ msgstr ""
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Unstandardized"
-msgstr ""
+msgstr "Icke-standardiserad"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Standardized"
-msgstr ""
+msgstr "Standardiserad"
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Posterior Point Estimate"
@@ -1851,11 +1851,11 @@ msgstr ""
 
 msgctxt "ReliabilityUnidimensionalBayesian|"
 msgid "Median"
-msgstr ""
+msgstr "Median"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Variables"
-msgstr ""
+msgstr "Variabler"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
@@ -1881,7 +1881,7 @@ msgstr "Reliabilitetskoefficienter och beskrivande statistik för hela skalan."
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Confidence interval"
-msgstr ""
+msgstr "Konfidensintervall"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Coverage of the confidence intervals for scale reliability statistics."
@@ -1939,15 +1939,15 @@ msgstr ""
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Mean"
-msgstr ""
+msgstr "Medelvärde"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Variance"
-msgstr ""
+msgstr "Varians"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "SD"
-msgstr ""
+msgstr "SD"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
@@ -2043,11 +2043,11 @@ msgstr "Vanligt poängsatta uppgifter"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Advanced Options"
-msgstr ""
+msgstr "Avancerade alternativ"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Confidence intervals"
-msgstr ""
+msgstr "Konfidensintervall"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid ""
@@ -2124,7 +2124,7 @@ msgstr "Chi-två-baserat"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Non-parametric"
-msgstr ""
+msgstr "Icke-parametrisk"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "McDonald's ω Estimation"
@@ -2180,11 +2180,11 @@ msgstr ""
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Unstandardized"
-msgstr ""
+msgstr "Icke-standardiserad"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Standardized"
-msgstr ""
+msgstr "Standardiserad"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Missing Values"
@@ -2208,7 +2208,7 @@ msgstr "Exkludera listvis"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Repeatability"
-msgstr ""
+msgstr "Repeterbarhet"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Set a random seed to reproduce the same bootstrap results across runs."
@@ -2218,11 +2218,11 @@ msgstr ""
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Set seed"
-msgstr ""
+msgstr "Ange slumptalsfrö"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Samples"
-msgstr ""
+msgstr "Stickprov"
 
 msgctxt "ReliabilityUnidimensionalFrequentist|"
 msgid "Do not save samples"
