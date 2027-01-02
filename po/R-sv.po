@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspReliability 0.98.1\n"
 "POT-Creation-Date: 2026-12-19 03:28\n"
-"PO-Revision-Date: 2026-12-31 07:41+0000\n"
+"PO-Revision-Date: 2027-01-02 11:37+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/"
@@ -69,7 +69,7 @@ msgid "Mean difference + 1.96 SD"
 msgstr "Medelskillnad + 1,96 SD"
 
 msgid "Mean difference"
-msgstr "Medelskillnad"
+msgstr "Medelvärdesskillnad"
 
 msgid "Lower %s%% CI"
 msgstr "%s %% intervall, nedre gräns"
@@ -488,7 +488,7 @@ msgid "%1$s could not be computed for any rater pair: %2$s."
 msgstr "%1$s kunde inte beräknas för något bedömarpar: %2$s."
 
 msgid "%s%% Credible Interval"
-msgstr "%s %% trovärdighetsintervall"
+msgstr "%s %% kredibilitetsintervall"
 
 msgid "Observed agreement"
 msgstr "Observerad överensstämmelse"
@@ -592,7 +592,7 @@ msgid "Posterior median"
 msgstr "Posteriormedian"
 
 msgid "R-hat"
-msgstr "R-hatt"
+msgstr "R-hat"
 
 msgid "Please assign at least two factors with at least three items each."
 msgstr "Tilldela minst två faktorer med minst tre testuppgifter vardera."
@@ -825,7 +825,7 @@ msgid "RMSEA 90%% CI upper"
 msgstr "RMSEA: övre gräns för 90 %% KI"
 
 msgid "RMSEA p-value"
-msgstr "RMSEA: p-värde"
+msgstr "RMSEA:s p-värde"
 
 msgid "AIC"
 msgstr "AIC"
@@ -852,7 +852,7 @@ msgid "Item Loadings"
 msgstr "Testuppgifternas laddningar"
 
 msgid "General"
-msgstr "Allmän"
+msgstr "Allmänt"
 
 msgid "Group Factor Loadings on the General Factor"
 msgstr "Gruppfaktorernas laddningar på den allmänna faktorn"
@@ -1155,7 +1155,7 @@ msgstr ""
 "alla valda koefficienter för skalreliabilitet."
 
 msgid "Std. Error"
-msgstr "Medelfel"
+msgstr "Standardfel"
 
 msgid "Reverse scoring used the fixed range %1$s to %2$s."
 msgstr "Omvänd poängsättning använde det fasta intervallet %1$s till %2$s."
