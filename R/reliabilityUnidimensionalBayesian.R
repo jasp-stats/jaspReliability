@@ -74,15 +74,15 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
     itemDroppedSelectedItem = unlist(options[c("itemDeletedOmega", "itemDeletedAlpha", "itemDeletedLambda2", "itemDeletedSplithalf")]),
 
     namesEstimators     = list(
-      tables = c("McDonald's \u03C9", "Cronbach's \u03B1", "Guttman's \u03BB2", "Split-half coefficient",
-                 "Average interitem correlation", "Mean", "Variance", "SD"),
-      tables_item = c("McDonald's \u03C9", "Cronbach's \u03B1", "Guttman's \u03BB2", gettext("Split-half coefficient"),
+      tables = c(gettext("McDonald's \u03C9"), gettext("Cronbach's \u03B1"), gettext("Guttman's \u03BB2"), gettext("Split-half coefficient"),
+                 gettext("Average interitem correlation"), gettext("Mean"), gettext("Variance"), gettext("SD")),
+      tables_item = c(gettext("McDonald's \u03C9"), gettext("Cronbach's \u03B1"), gettext("Guttman's \u03BB2"), gettext("Split-half coefficient"),
                       gettext("Item-rest correlation"), gettext("Mean"), gettext("Variance"), gettext("SD")),
-      coefficients = c("McDonald's \u03C9", "Cronbach's \u03B1", "Guttman's \u03BB2", gettext("Split-half coefficient"),
+      coefficients = c(gettext("McDonald's \u03C9"), gettext("Cronbach's \u03B1"), gettext("Guttman's \u03BB2"), gettext("Split-half coefficient"),
                        gettext("Item-rest correlation")),
       # plain unicode, not expression(): plotmath cannot be serialized to plotly, so expressions
       # would make the interactive version of every greek-labelled plot fail to convert
-      plots = c("McDonald's \u03C9", "Cronbach's \u03B1", "Guttman's \u03BB\u2082",
+      plots = c(gettext("McDonald's \u03C9"), gettext("Cronbach's \u03B1"), gettext("Guttman's \u03BB\u2082"),
                 gettext("Split-half coefficient")),
       plotsNoGreek = c("omega", "alpha", "lambda2", "splithalf")
     )
@@ -1099,13 +1099,15 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
                                   "pointEstimate", "coefficientType", "inverseWishartPriorScale", "inverseWishartPriorDf",
                                   "inverseGammaPriorShape", "inverseGammaPriorScale", "normalPriorMean"))
 
-  pointEstimate <- gettextf("Posterior %s", options[["pointEstimate"]])
+  pointEstimate <- switch(options[["pointEstimate"]],
+                          "mean" = gettext("Posterior mean"),
+                          "median" = gettext("Posterior median"))
 
   scaleTable$addColumnInfo(name = "coefficient", title = gettext("Coefficient"), type = "string")
   scaleTable$addColumnInfo(name = "estimate", title = pointEstimate, type = "number")
   ci <- format(100 * options[["scaleCiLevel"]], digits = 3, drop0trailing = TRUE)
-  scaleTable$addColumnInfo(name = "lower", title = "Lower", type = "number", overtitle = gettextf("%s%% CI", ci))
-  scaleTable$addColumnInfo(name = "upper", title = "Upper", type = "number", overtitle = gettextf("%s%% CI", ci))
+  scaleTable$addColumnInfo(name = "lower", title = gettext("Lower"), type = "number", overtitle = gettextf("%s%% CI", ci))
+  scaleTable$addColumnInfo(name = "upper", title = gettext("Upper"), type = "number", overtitle = gettextf("%s%% CI", ci))
 
   if (options[["rHat"]]) {
     scaleTable$addColumnInfo(name = "rHat", title = gettext("R-hat"), type = "number")
@@ -1196,12 +1198,14 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
   if (!is.null(unlist(options[["reverseScaledItems"]])))
     footnote <- .addFootnoteReverseScaledItems(options)
 
-  pointEstimate <- gettextf("Posterior %s", options[["pointEstimate"]])
+  pointEstimate <- switch(options[["pointEstimate"]],
+                          "mean" = gettext("Posterior mean"),
+                          "median" = gettext("Posterior median"))
 
   fewItemProblem <- FALSE
   for (i in idxSelected) {
     if (estimators[i] %in% coefficients) {
-      if (estimators[i] == "Item-rest correlation") { # no item deleted for item rest cor
+      if (names(selected)[i] == "itemRestCorrelation") { # no item deleted for item rest cor
         itemTable$addColumnInfo(name = paste0("postMean", i), title = pointEstimate, type = "number",
                                 overtitle = gettext("Item-rest correlation"))
         itemTable$addColumnInfo(name = paste0("lower", i), title = gettextf("Lower %s%% CI", cred), type = "number",
@@ -1372,7 +1376,9 @@ reliabilityUnidimensionalBayesianInternal <- function(jaspResults, dataset, opti
   intervalLow <- gettextf("%s lower bound", cred)
   intervalUp <- gettextf("%s upper bound", cred)
 
-  pointEstimate <- gettextf("Posterior %s", options[["pointEstimate"]])
+  pointEstimate <- switch(options[["pointEstimate"]],
+                          "mean" = gettext("Posterior mean"),
+                          "median" = gettext("Posterior median"))
 
   if (options[["scaleOmega"]] && options[["omegaFitMeasures"]] && is.null(model[["empty"]])) {
 

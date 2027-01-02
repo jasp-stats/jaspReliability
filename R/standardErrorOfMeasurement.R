@@ -1066,7 +1066,7 @@ standardErrorOfMeasurementInternal <- function(jaspResults, dataset, options) {
                         funString = NA,
                         dependencies = NA)),
     lord2 = switch(as.character(nc),
-                   "2" = list(name = "Lord generalized",
+                   "2" = list(name = gettext("Lord generalized"),
                               funString = ".semLord2(dataset, as.numeric(options$lord2NumberOfSplits), scrs, options$minimumGroupSize)",
                               dependencies = c("lord2", "lord2NumberOfSplits", "minimumGroupSize")),
                    list(name = NA,

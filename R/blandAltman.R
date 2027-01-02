@@ -76,8 +76,8 @@ blandAltmanInternal <- function(jaspResults, dataset, options) {
 
   p <- ggplot2::ggplot(values, ggplot2::aes(x = m, y = d)) +
     ggplot2::geom_hline(yintercept = ba[["lines"]], linetype = 2, size = 1) +
-    ggplot2::xlab("Mean of Measurements") +
-    ggplot2::ylab("Difference of Measurements")
+    ggplot2::xlab(gettext("Mean of Measurements")) +
+    ggplot2::ylab(gettext("Difference of Measurements"))
 
   if (options[["ci"]]) {
     p <- p + ggplot2::geom_hline(yintercept = ba[["CiLines"]], linetype = 2, size = 0.5)
